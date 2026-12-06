@@ -358,7 +358,7 @@ export default function LaddboxBrfPage() {
               <Link
                 key={city.href}
                 href={city.href}
-                className="inline-flex items-center min-h-11 bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300"
+                className="block bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300"
               >
                 <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-brand-green-interactive mb-6 shadow-sm">
                   <MapPin className="w-6 h-6" />

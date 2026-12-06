@@ -118,7 +118,7 @@ export default function RelatedSolutions({ current }: { current?: SolutionKey })
             <Link
               key={item.href}
               href={item.href}
-              className="group flex flex-col bg-white border border-slate-200 rounded-3xl p-8 hover:border-[#00b182]/30 hover:shadow-lg transition-all duration-300 min-h-11"
+              className="group flex flex-col bg-white border border-slate-200 rounded-3xl p-8 hover:border-[#00b182]/30 hover:shadow-lg transition-all duration-300"
             >
               <h3 className="text-xl font-black text-slate-900 mb-3">{item.title}</h3>
               <p className="text-slate-500 text-sm leading-relaxed mb-6 flex-grow">{item.desc}</p>
