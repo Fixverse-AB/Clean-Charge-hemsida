@@ -54,7 +54,7 @@ export default function Page() {
     "title": "Så hjälper Clean Charge till",
     "paragraphs": [
       "Vi går igenom projektets förutsättningar och hjälper med produkt- och kostnadsunderlag, ansökan, kompletteringar och uppföljning enligt överenskommelse. Naturvårdsverket beslutar och stöd kan inte garanteras.",
-      "Installation och elarbete avtalas direkt med egen eller förmedlad installatör. Spara beslut, fakturor och projektdokumentation och följ villkoren i beslutet när ni begär utbetalning."
+      "Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar. Spara beslut, fakturor och projektdokumentation och följ villkoren i beslutet när ni begär utbetalning."
     ]
   }
 ],

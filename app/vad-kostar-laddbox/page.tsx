@@ -60,7 +60,7 @@ export default function Page() {
     },
     {
       "question": "Ingår installation i utrustningen?",
-      "answer": "Installation och elarbete avtalas direkt med er egen eller förmedlade installatör. Be om en separat installationskalkyl."
+      "answer": "Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar. Elektrikern lämnar en egen offert på installationen."
     }
   ],
   "sources": [

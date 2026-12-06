@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+import { applicationHref, quoteHref } from '@/lib/offering';
 
 interface NavbarProps {
   activeTab?: string;
@@ -43,7 +44,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const tailLinks = [
     { id: 'monta-main', label: 'Monta', href: '/monta' },
     { id: 'knowledge', label: 'Guider', href: '/kunskap' },
-    { id: 'customer', label: 'Kundansökan', href: '/kontakt?arende=kundansokan' },
     { id: 'contact', label: 'Kontakt', href: '/kontakt' },
   ];
 
@@ -305,6 +305,13 @@ const Navbar: React.FC<NavbarProps> = ({
             <span>019-760 42 90</span>
           </a>
 
+          <Link
+            href={quoteHref}
+            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center min-h-11 bg-brand-green-interactive hover:bg-[#00664c] text-white text-[15px] font-semibold px-5 rounded-full transition-colors"
+          >
+            Begär offert
+          </Link>
+
 
 
           <button
@@ -357,15 +364,28 @@ const Navbar: React.FC<NavbarProps> = ({
               key={tab.id}
               href={tab.href}
               onClick={() => setIsMenuOpen(false)}
-              className={tab.id === 'customer'
-                ? 'w-full max-w-sm block text-center bg-brand-green-interactive hover:bg-brand-green-interactive/90 text-white text-base font-black uppercase tracking-widest py-5 rounded-[2rem] shadow-xl shadow-brand-green-interactive/20 active:scale-95 transition-all'
-                : `text-2xl sm:text-3xl font-black uppercase tracking-tight inline-flex items-center min-h-[48px] px-4 ${
-                  isActive(tab.href) ? 'text-brand-green-interactive' : 'text-slate-800'
-                }`}
+              className={`text-2xl sm:text-3xl font-black uppercase tracking-tight inline-flex items-center min-h-[48px] px-4 ${
+                isActive(tab.href) ? 'text-brand-green-interactive' : 'text-slate-800'
+              }`}
             >
-              {tab.id === 'customer' ? 'Ansök om kundkonto' : tab.label}
+              {tab.label}
             </Link>
           ))}
+
+          <Link
+            href={quoteHref}
+            onClick={() => setIsMenuOpen(false)}
+            className="w-full max-w-sm block text-center bg-brand-green-interactive hover:bg-brand-green-interactive/90 text-white text-base font-black uppercase tracking-widest py-5 rounded-[2rem] shadow-xl shadow-brand-green-interactive/20 active:scale-95 transition-all"
+          >
+            Begär offert
+          </Link>
+          <Link
+            href={applicationHref}
+            onClick={() => setIsMenuOpen(false)}
+            className="inline-flex items-center min-h-11 px-4 text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-brand-green-interactive"
+          >
+            Ansök om kundkonto
+          </Link>
 
           {/* Lösningar group */}
           <div className="w-full flex flex-col items-center space-y-4">

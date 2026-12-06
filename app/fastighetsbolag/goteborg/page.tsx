@@ -32,7 +32,7 @@ export default function Page() {
     },
     {
       "title": "Installation med eget avtal",
-      "text": "Använd er egen installatör eller be oss förmedla en kontakt. Installation och elarbete avtalas direkt med installatören. Vi har vårt huvudkontor i Örebro."
+      "text": "Installationen görs av en behörig elektriker, antingen er egen eller en som vi förmedlar kontakt med. Elektrikern lämnar egen offert på elarbetet och ansvarar för det. Clean Charge levererar laddutrustningen och sätter upp betalhanteringen via Monta. Vi har vårt huvudkontor i Örebro."
     }
   ],
   "links": [

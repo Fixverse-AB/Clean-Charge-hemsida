@@ -44,7 +44,7 @@ const VALUES = [
   },
   {
     title: 'Tydligt ansvar',
-    body: 'Clean Charge är er kontakt för utrustning, betalhantering och bidragshjälp. Installation avtalas direkt med er egen eller förmedlade installatör.',
+    body: 'Clean Charge är er kontakt för utrustning, betalhantering och bidragshjälp. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.',
   },
   {
     title: 'Långsiktiga relationer',
@@ -122,7 +122,7 @@ export default function OmOssPage() {
                 Vårt erbjudande omfattar laddare från flera fabrikat, laddkablar och relevanta tillbehör. Vi hjälper kunden att formulera behov och välja utrustning utifrån anläggningens förutsättningar.
               </p>
               <p>
-                Vi arbetar med direktleverans från leverantör utan eget lager. Modeller, tillgänglighet och leveranstider bekräftas i dialog. Kunden anlitar egen installatör eller ber oss förmedla en kontakt; installationen avtalas direkt med installatören.
+                Vi arbetar med direktleverans från leverantör utan eget lager. Modeller, tillgänglighet och leveranstider bekräftas i dialog. Installationen görs av en behörig elektriker, kundens egen eller en som vi förmedlar, och elektrikern lämnar egen offert på elarbetet.
               </p>
               <p>
                 Monta är vår plattform för betalhantering idag. Vi hjälper också med bidragsbedömning, underlag, ansökan och uppföljning. Myndigheten beslutar om stödet. Kundansökan granskas manuellt och fakturakredit är ett separat beslut.
@@ -194,7 +194,7 @@ export default function OmOssPage() {
                   </div>
                   <div className="w-full min-w-0 flex-1">
                     <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-2">Teknik & Drift</p>
-                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">Ravon Eric Albin Strawder</h3>
+                    <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">Rávon Eric Albin Strawder</h3>
                     <div className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5">
                       <a href="tel:0722110026" className="inline-flex items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
                         <Phone className="w-4 h-4" />

@@ -103,7 +103,7 @@ const jsonLd = {
         height: 291,
       },
       foundingDate: '2021',
-      founders: [{ '@type': 'Person', name: 'Ravon Eric Albin Strawder' }],
+      founders: [{ '@type': 'Person', name: 'Rávon Eric Albin Strawder' }],
       employee: [
         { '@type': 'Person', name: 'Petra Lind', jobTitle: 'VD & Ekonomiansvarig' },
       ],

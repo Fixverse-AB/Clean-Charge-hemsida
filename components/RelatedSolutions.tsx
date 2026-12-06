@@ -65,7 +65,7 @@ const LINKS: Record<SolutionKey, SolutionLink> = {
   'hela-sverige': {
     title: 'Laddning i hela Sverige',
     href: '/hela-sverige',
-    desc: 'Utrustning och betalhantering nationellt. Installation avtalas direkt med installatören.',
+    desc: 'Utrustning och betalhantering nationellt. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.',
   },
   'lastbalansering-laddbox': {
     title: 'Guide: Lastbalansering',

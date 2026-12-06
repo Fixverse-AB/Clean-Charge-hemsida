@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
               </div>
             </div>
             <p className="text-slate-500 font-medium leading-relaxed max-w-xs">
-              Laddutrustning, betalhantering via Monta och bidragshjälp för organisationer i hela Sverige. Installation avtalas direkt med egen eller förmedlad installatör.
+              Laddutrustning, betalhantering via Monta och bidragshjälp för organisationer i hela Sverige. Zaptec-partner och Monta-operatör. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.
             </p>
             <div className="flex space-x-4">
               {[
@@ -115,7 +115,7 @@ const Footer: React.FC = () => {
               <li><a href="mailto:info@cleancharge.se" className="text-sm font-bold text-slate-500 hover:text-cc-green transition-colors block w-full min-w-0 py-3 min-h-[44px] [overflow-wrap:anywhere]">info@cleancharge.se</a></li>
               <li><a href="tel:0197604290" className="text-sm font-bold text-slate-500 hover:text-cc-green transition-colors inline-flex items-center min-h-[44px]">019-760 42 90</a></li>
               <li className="pt-4 space-y-1">
-                <p className="text-sm font-bold text-slate-800 leading-tight">Ravon Eric Albin Strawder</p>
+                <p className="text-sm font-bold text-slate-800 leading-tight">Rávon Eric Albin Strawder</p>
                 <p className="text-[12px] font-black text-cc-green uppercase tracking-widest">Teknik & Drift</p>
                 <a href="tel:0722110026" className="text-sm font-bold text-slate-500 hover:text-cc-green transition-colors flex items-center min-h-[44px]">072-211 00 26</a>
                 <a href="mailto:ravon.strawder@cleancharge.se" className="text-sm font-bold text-slate-500 hover:text-cc-green transition-colors block w-full min-w-0 py-3 min-h-[44px] [overflow-wrap:anywhere]">ravon.strawder@cleancharge.se</a>

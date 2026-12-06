@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { installationShort } from '@/lib/offering';
 
 export default function ProjectPaths() {
   return <section id="laddprojekt" className="py-16 sm:py-24 scroll-mt-28 bg-white">
@@ -12,7 +13,7 @@ export default function ProjectPaths() {
       <div className="grid md:grid-cols-2 gap-9 md:gap-20">
         {[['Laddning där ni arbetar.', 'Samordna utrustning och betalning för verksamhetsfordon, personal och besökare.', [['Företag','/foretag'],['Fastighetsbolag','/fastighetsbolag']]], ['Laddning där ni bor.', 'Ge styrelsen ett tydligt underlag för produktval, användning och betalhantering.', [['Bostadsrättsförening','/brf'],['Samfällighet','/samfallighet']]]].map(([title,description,links]) => <article key={title as string}><h3 className="text-2xl sm:text-3xl mb-4">{title as string}</h3><p className="text-slate-600 leading-relaxed max-w-lg mb-4">{description as string}</p><div className="flex flex-wrap gap-x-6 gap-y-1">{(links as string[][]).map(([label,href]) => <Link key={href} href={href} className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold underline underline-offset-4">{label}</Link>)}</div></article>)}
       </div>
-      <p className="text-xs text-slate-500 mt-8">Installation avtalas direkt med er egen eller förmedlade installatör.</p>
+      <p className="text-xs text-slate-500 mt-8">{installationShort}</p>
       <div className="mt-12 sm:mt-16 bg-[#f5f5f7] rounded-[28px] p-7 sm:p-10 grid md:grid-cols-[1fr_auto] gap-6 items-center"><div><h3 className="text-2xl sm:text-3xl mb-4">Ta bidragsfrågan från början.</h3><p className="text-slate-600 leading-relaxed max-w-2xl">Vi hjälper er med bedömning, underlag, ansökan och uppföljning. Kontrollera reglerna före bindande köp. Myndigheten beslutar om stöd.</p></div><Link href="/ladda-bilen-bidrag" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold underline underline-offset-4">Läs om bidragshjälp</Link></div>
     </div>
   </section>;

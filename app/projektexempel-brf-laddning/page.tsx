@@ -198,7 +198,7 @@ export default function BrfProjectExamplePage() {
             Vill ni få samma struktur för er fastighet?
           </h2>
           <p className="text-slate-500 text-lg mb-10">
-            Vi hjälper med utrustning, betalhantering och bidragsunderlag. Er egen eller förmedlade installatör bedömer elkapacitet och dimensionering; installationen avtalas direkt med dem.{' '}
+            Vi hjälper med utrustning, betalhantering och bidragsunderlag. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar, som också bedömer elkapacitet och dimensionering.{' '}
             <Link href="/brf" className="text-brand-green-interactive font-semibold underline">
               Laddlösning för er bostadsrättsförening
             </Link>

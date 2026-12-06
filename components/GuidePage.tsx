@@ -51,7 +51,7 @@ export default function GuidePage({ path, title, intro, sections, sources = [], 
     {children}
     <section className="py-12 sm:py-16 bg-[#f5f5f7]"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-[1.2fr_1fr] gap-7 lg:gap-16 items-center"><div>
       <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">{isGrant ? 'Ta bidragsfrågan från början.' : 'Nästa steg för er organisation'}</h2>
-      <p className="text-slate-600 leading-relaxed max-w-2xl">{isGrant ? 'Vi hjälper er med bedömning, underlag, ansökan och uppföljning. Stäm av reglerna före bindande köp. Myndigheten beslutar om stöd.' : 'Beskriv behov och förutsättningar så hjälper vi er vidare. Kundansökan granskas manuellt. Installation avtalas direkt med egen eller förmedlad installatör.'}</p>
+      <p className="text-slate-600 leading-relaxed max-w-2xl">{isGrant ? 'Vi hjälper er med bedömning, underlag, ansökan och uppföljning. Stäm av reglerna före bindande köp. Myndigheten beslutar om stöd.' : 'Beskriv behov och förutsättningar så hjälper vi er vidare. Kundansökan granskas manuellt. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.'}</p>
       <div className="flex flex-wrap gap-x-7 gap-y-1 mt-4">{links.map(link => <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive hover:underline underline-offset-4">{link.label}</Link>)}</div>
       </div><div className="md:justify-self-end"><Link href={contactHref} className="inline-flex min-h-[52px] items-center rounded-full bg-brand-green-interactive text-white px-6 py-3 font-bold hover:bg-[#00664c]">{isGrant ? 'Prata med oss om bidrag' : 'Prata med oss om ert projekt'}</Link></div>
     </div></section>

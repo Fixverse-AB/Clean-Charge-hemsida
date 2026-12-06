@@ -114,7 +114,7 @@ const steps = [
   },
   {
     title: 'Bidrag och installation',
-    desc: 'Kontrollera ansökningsordningen före bindande köp. Installation avtalas direkt med föreningens egen eller förmedlade installatör.',
+    desc: 'Kontrollera ansökningsordningen före bindande köp. Installationen görs av en behörig elektriker, föreningens egen eller en som vi förmedlar.',
   },
   {
     title: 'Debitering och drift',

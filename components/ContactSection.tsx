@@ -132,13 +132,13 @@ export default function ContactSection() {
         <ol className="space-y-0">{[
           ['Vi går igenom ert behov', 'En person hos Clean Charge läser ert ärende och stämmer av vad ni behöver hjälp med.'],
           ['Vi återkommer till er', 'Produktval, betalupplägg och leveransvillkor bekräftas i dialog. En förfrågan är ingen beställning.'],
-          ['Ni tar ställning till nästa steg', 'Kundansökningar granskas manuellt. Fakturakredit är ett separat beslut. Installation avtalas direkt med installatören.'],
+          ['Ni tar ställning till nästa steg', 'Kundansökningar granskas manuellt. Fakturakredit är ett separat beslut. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.'],
         ].map(([title,text],index) => <li key={title} className="border-t border-slate-300 py-5 flex gap-4"><span aria-hidden="true" className="text-sm font-semibold text-brand-green-interactive mt-1">{index+1}</span><div><h3 className="font-bold mb-2">{title}</h3><p className="text-sm text-slate-600 leading-relaxed">{text}</p></div></li>)}</ol>
         <div className="mt-7 bg-slate-950 text-white rounded-[28px] p-6 sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight mb-4">En kontakt.<br />Flera delar av laddningen.</h2><p className="text-sm text-slate-300 leading-relaxed mb-4">Utrustning, betalhantering via Monta och bidragshjälp för er organisation.</p>
           <a href="mailto:info@cleancharge.se" className="focus-on-dark inline-flex min-h-11 items-center font-semibold break-all hover:underline">info@cleancharge.se</a><p className="text-sm text-slate-300 leading-relaxed mt-3">Clean Charge AB<br />Mogatan 11A, 702 13 Örebro</p>
         </div>
-        <div className="mt-8 space-y-4 text-sm text-slate-600"><p>Teknik &amp; drift: Ravon Eric Albin Strawder<br /><a href="tel:0722110026" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold">072-211 00 26</a></p><p>Inköp: Elisabeth Lindh<br /><a href="tel:019333099" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold">019-33 30 99</a></p></div>
+        <div className="mt-8 space-y-4 text-sm text-slate-600"><p>Teknik &amp; drift: Rávon Eric Albin Strawder<br /><a href="tel:0722110026" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold">072-211 00 26</a></p><p>Inköp: Elisabeth Lindh<br /><a href="tel:019333099" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold">019-33 30 99</a></p></div>
       </aside>
     </div>
   </section>;

@@ -2,8 +2,13 @@ import type { FaqEntry } from './jsonld';
 
 export const applicationHref = '/kontakt?arende=kundansokan';
 
+export const quoteHref = '/kontakt#kontaktformular';
+
+export const installationShort =
+  'Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar. Vi levererar utrustningen och sätter upp betalhanteringen via Monta.';
+
 export const installationResponsibility =
-  'Ni väljer egen installatör eller ber oss förmedla en kontakt. Installation och elarbete avtalas direkt mellan er och installatören.';
+  'Installationen görs av en behörig elektriker, antingen er egen eller en som vi förmedlar kontakt med. Elektrikern lämnar egen offert på elarbetet och ansvarar för det. Clean Charge levererar laddutrustningen och sätter upp betalhanteringen via Monta.';
 
 export const manufacturerWarrantyFaq: FaqEntry = {
   question: 'Vilken garanti gäller för laddarna?',
