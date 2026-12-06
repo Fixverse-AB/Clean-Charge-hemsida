@@ -98,9 +98,9 @@ export default function IndividualBillingGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
 
       <article>
-        <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <section className="hero">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="hero-split"><div>
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -108,16 +108,17 @@ export default function IndividualBillingGuidePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
+            <p className="eyebrow mb-4">
               Guide för BRF, samfällighet & företag
             </p>
             <h1 className="font-black text-slate-900 mb-8">
               Individuell <span className="text-brand-green-interactive">debitering</span> av laddbox – så fungerar det.
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="hero-lead">
               När flera personer delar en laddanläggning behöver varje laddsession kunna kopplas till rätt användare. Med individuell debitering kan kostnaden fördelas efter faktisk användning i stället för med en generell schablon.
             </p>
-            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
+            <p className="text-sm text-slate-600 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
+            </div></div>
           </div>
         </section>
 

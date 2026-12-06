@@ -7,7 +7,7 @@ export default function MontaHubSection() {
     <section className="bg-[#003dff] text-white pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={[{ name: 'Betallösning med Monta', href: '/monta' }]} variant="dark" />
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-9 lg:gap-14 items-center">
+        <div className="hero-split">
           <div>
             <Image src="/images/brand/monta-logo.svg" alt="Monta" width={164} height={49} unoptimized className="h-9 sm:h-11 w-auto brightness-0 invert mb-7" />
             <h1 className="font-[800] mb-6">Betalning för laddning.<br />Med Monta.</h1>

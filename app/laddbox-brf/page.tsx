@@ -10,7 +10,6 @@ import {
   ClipboardList,
   Users,
   MapPin,
-  ShieldCheck,
 } from 'lucide-react';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
@@ -179,10 +178,9 @@ export default function LaddboxBrfPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
       />
 
-      <section className="relative bg-white pt-40 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl">
+      <section className="hero">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="hero-split"><div>
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -190,16 +188,13 @@ export default function LaddboxBrfPage() {
               ]}
               variant="light"
             />
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-8">
-              <ShieldCheck className="w-4 h-4" />
-              Guide för styrelser och fastighetsägare
-            </div>
+            <p className="eyebrow mb-4">Guide för styrelser och fastighetsägare</p>
             <h1 className="font-black text-slate-900 mb-8">
               Laddbox till{' '}
               <span className="text-brand-green-interactive">BRF</span>
               {' '}– lastbalansering, debitering och bidrag.
             </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed mb-7 max-w-2xl">
+            <p className="hero-lead">
               En villa-laddbox i ett föreningsgarage blir snabbt orättvis och dyr. Här är hur ni tar beslut, delar effekten och ser till att varje medlem betalar sin egen laddning.
             </p>
             <ArticleMeta published={PUBLISHED_DATE} modified={MODIFIED_DATE} />
@@ -219,7 +214,7 @@ export default function LaddboxBrfPage() {
                 019-760 42 90
               </a>
             </div>
-          </div>
+          </div></div>
         </div>
       </section>
 

@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 export default function PrivatPage() {
   return <ClientLayout>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([{ name: 'Ladda hemma', path: '/privat' }])) }} />
-    <section className="pt-32 sm:pt-40 pb-20 bg-white">
+    <section className="hero">
       <div className="container mx-auto max-w-4xl px-4 sm:px-6">
         <Breadcrumbs items={[{ name: 'Ladda hemma', href: '/privat' }]} variant="light" />
         <h1 className="font-bold mb-6">Laddbox hemma – för dig som privatperson</h1>
-        <p className="text-lg text-slate-600 leading-relaxed mb-6">Clean Charges försäljning av laddutrustning riktar sig nu till företag, BRF:er, samfälligheter och fastighetsbolag. Är du befintlig privatkund hjälper vi dig vidare med frågor om din utrustning.</p>
+        <p className="hero-lead">Clean Charges försäljning av laddutrustning riktar sig nu till företag, BRF:er, samfälligheter och fastighetsbolag. Är du befintlig privatkund hjälper vi dig vidare med frågor om din utrustning.</p>
         <Link href="/support" className="btn btn-primary">Kontakta support</Link>
         <div className="border-t border-slate-200 mt-12 pt-10 space-y-5 text-slate-600 leading-relaxed">
           <h2 className="text-2xl font-bold text-slate-900">Produktköp och installation har olika villkor</h2>

@@ -99,9 +99,9 @@ export default function LoadBalancingGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
 
       <article>
-        <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-          <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <section className="hero">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="hero-split"><div>
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -109,16 +109,17 @@ export default function LoadBalancingGuidePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
+            <p className="eyebrow mb-4">
               Guide till effektstyrning
             </p>
             <h1 className="font-black text-slate-900 mb-8">
               Lastbalansering för <span className="text-brand-green-interactive">laddbox</span> – så fungerar det.
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="hero-lead">
               Lastbalansering gör att laddningen använder den effekt som faktiskt finns tillgänglig i fastigheten. Det är ofta nyckeln till att kunna installera fler laddpunkter utan att dimensionera allt för maximal samtidig laddning.
             </p>
-            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
+            <p className="text-sm text-slate-600 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
+            </div></div>
           </div>
         </section>
 

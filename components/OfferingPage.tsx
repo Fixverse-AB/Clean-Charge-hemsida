@@ -28,16 +28,18 @@ export default function OfferingPage({ path, title, heading, intro, cards, links
   return (
     <ClientLayout>
       {schemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
-      <section className="bg-white pt-32 sm:pt-40 pb-16 sm:pb-24">
+      <section className="hero">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="hero-split"><div>
           <Breadcrumbs items={[{ name: title, href: path }]} variant="light" />
-          <p className="text-brand-green-interactive font-semibold mb-5">Laddutrustning för organisationer i hela Sverige</p>
-          <h1 className="font-bold max-w-4xl text-balance mb-6">{heading}</h1>
-          <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-8">{intro}</p>
+          <p className="eyebrow mb-4">Laddutrustning för organisationer i hela Sverige</p>
+          <h1 className="font-bold mb-6">{heading}</h1>
+          <p className="hero-lead">{intro}</p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link href={primaryLink.href} className="btn btn-primary">{primaryLink.label}</Link>
             <Link href={applicationHref} className="btn btn-secondary">Ansök om kundkonto</Link>
           </div>
+          </div></div>
         </div>
       </section>
       <section className="bg-slate-50 border-y border-slate-100 py-16 sm:py-20">

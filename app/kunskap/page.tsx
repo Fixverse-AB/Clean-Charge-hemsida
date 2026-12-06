@@ -106,9 +106,9 @@ export default function KnowledgePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
 
-      <section className="pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20 bg-white"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
+      <section className="hero"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={[{ name: 'Kunskapsbank', href: '/kunskap' }]} />
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-center"><div><h1 className="font-[800] mb-6">Guider som gör valet av laddbox enklare.</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">Börja med frågan ni behöver lösa. Här finns underlag för produktval, laddprojekt, betalhantering och bidragsbedömning.</p></div><figure><div className="relative aspect-[16/10] lg:aspect-[6/5] overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Miljöbild med elbil, kabel och laddstolpe vid en byggnad" fill priority sizes="(max-width: 1023px) 95vw, 43vw" className="object-cover object-[45%_50%]" /></div></figure></div>
+        <div className="hero-split"><div><h1 className="font-[800] mb-6">Guider som gör valet av laddbox enklare.</h1><p className="hero-lead">Börja med frågan ni behöver lösa. Här finns underlag för produktval, laddprojekt, betalhantering och bidragsbedömning.</p></div><figure><div className="relative aspect-[16/10] lg:aspect-[6/5] overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Miljöbild med elbil, kabel och laddstolpe vid en byggnad" fill priority sizes="(max-width: 1023px) 95vw, 43vw" className="object-cover object-[45%_50%]" /></div></figure></div>
       </div></section>
       <section className="pb-14 sm:pb-20" aria-labelledby="guides-heading"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id="guides-heading" className="font-bold mb-8 sm:mb-11">Våra guider och projektexempel</h2>
