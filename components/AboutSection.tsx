@@ -40,27 +40,27 @@ const AboutSection: React.FC = () => {
           <div className="w-full lg:w-1/2">
             <span className="text-brand-green-interactive font-bold tracking-wider uppercase text-sm mb-3 block">Varför Clean Charge?</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary tracking-tight mb-4 sm:mb-6 leading-tight">
-              Vi bygger infrastrukturen för imorgon.
+              Utrustning och kunskap för ert nästa steg.
             </h2>
             <p className="text-text-secondary text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 max-w-prose">
-              För oss handlar elbilsladdning inte bara om hårdvara, utan om en sömlös helhetsupplevelse. Som oberoende experter arbetar vi med etablerade märken och system för lastbalansering, uppdateringar och debitering.
+              Clean Charge hjälper organisationer att välja laddutrustning från flera fabrikat. Vi arbetar med direktleverans från leverantör, betalhantering via Monta och bidragshjälp. Ni väljer installatör och avtalar installationen direkt med dem.
             </p>
             
             <div className="grid grid-cols-2 gap-4 sm:gap-8 pt-6 sm:pt-8 border-t border-slate-200">
               <div className="stat-item">
-                <span className="block text-2xl sm:text-4xl font-bold text-text-primary mb-1">Behöriga</span>
-                <span className="text-sm font-semibold text-text-secondary uppercase">Installatörer</span>
+                <span className="block text-2xl sm:text-4xl font-bold text-text-primary mb-1">Egen eller förmedlad</span>
+                <span className="text-sm font-semibold text-text-secondary uppercase">Installatör</span>
               </div>
               <div className="stat-item">
-                <span className="block text-2xl sm:text-4xl font-bold text-brand-green-interactive mb-1">Löpande</span>
-                <span className="text-sm font-semibold text-text-secondary uppercase">Support & Drift</span>
+                <span className="block text-2xl sm:text-4xl font-bold text-brand-green-interactive mb-1">Monta</span>
+                <span className="text-sm font-semibold text-text-secondary uppercase">Betalhantering</span>
               </div>
             </div>
           </div>
 
           <div className="w-full lg:w-1/2">
              <div className="bg-white p-6 sm:p-10 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-100">
-                <h3 className="text-center text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-widest mb-6 sm:mb-10">Våra Hårdvaru & Mjukvarupartners</h3>
+                <h3 className="text-center text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-widest mb-6 sm:mb-10">Fabrikat och betalplattform</h3>
                 <div className="grid grid-cols-2 gap-4 sm:gap-8 items-center justify-items-center opacity-70">
                    <div className="stat-item grayscale hover:grayscale-0 transition-all duration-300">
                       <svg width="100" height="30" viewBox="0 0 55 16" fill="none" xmlns="http://www.w3.org/2000/svg">

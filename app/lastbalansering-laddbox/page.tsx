@@ -63,7 +63,7 @@ const article = articleJsonLd({
   description:
     'Praktisk guide till dynamisk och statisk lastbalansering för laddboxar i villa, BRF, samfällighet och företag.',
   datePublished: '2026-09-08',
-  dateModified: '2026-09-08',
+  dateModified: '2026-11-04',
   imagePath: '/opengraph-image',
 });
 
@@ -99,9 +99,9 @@ export default function LoadBalancingGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
 
       <article>
-        <section className="relative bg-white pt-40 pb-24 overflow-hidden">
+        <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-          <div className="relative max-w-5xl mx-auto px-6">
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -112,18 +112,18 @@ export default function LoadBalancingGuidePage() {
             <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
               Guide till effektstyrning
             </p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
               Lastbalansering för <span className="text-[#00b182]">laddbox</span> – så fungerar det.
             </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               Lastbalansering gör att laddningen använder den effekt som faktiskt finns tillgänglig i fastigheten. Det är ofta nyckeln till att kunna installera fler laddpunkter utan att dimensionera allt för maximal samtidig laddning.
             </p>
-            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 8 september 2026</p>
+            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
           </div>
         </section>
 
         <section className="py-24 bg-white">
-          <div className="max-w-5xl mx-auto px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-14 items-start">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-14 items-start">
             <div className="space-y-10 text-lg text-slate-600 leading-relaxed">
               <div>
                 <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">Varför behövs lastbalansering?</h2>
@@ -168,8 +168,8 @@ export default function LoadBalancingGuidePage() {
         </section>
 
         <section className="py-24 bg-slate-50 border-y border-slate-100">
-          <div className="max-w-7xl mx-auto px-6">
-            <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-12">Lastbalansering i olika miljöer</h2>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-12">Lastbalansering i olika miljöer</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {audiences.map(({ icon: Icon, title, text, href, link }) => (
                 <div key={href} className="bg-white border border-slate-200 rounded-3xl p-8">
@@ -188,10 +188,10 @@ export default function LoadBalancingGuidePage() {
         <FaqSection entries={faqEntries} />
 
         <section className="py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-6 text-center">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <Zap className="w-10 h-10 text-[#00b182] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni veta hur mycket effekt ni faktiskt behöver?</h2>
-            <p className="text-lg text-slate-600 mb-10">Vi går igenom anläggningen och dimensionerar laddningen efter dagens behov och framtida utbyggnad.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni veta hur mycket effekt ni faktiskt behöver?</h2>
+            <p className="text-lg text-slate-600 mb-10">Vi hjälper med produktval utifrån dagens behov och planerad utbyggnad. Installatören bedömer elkapacitet och dimensionering enligt ert separata avtal.</p>
             <Link href="/kontakt" className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black uppercase tracking-wider">
               Boka kostnadsfri genomgång <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>

@@ -1,119 +1,30 @@
-'use client';
-
-import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { PRODUCTS } from '../constants';
-import { Product } from '../types';
-import { ShieldCheck, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { PRODUCTS, quoteHref } from '@/lib/catalog';
+import type { Product } from '@/types';
 
-interface ProductCardProps {
-  product: Product;
-}
-
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const isPremium = product.category === 'laddbox' || product.category === 'snabbladdare';
-
-  return (
-    <div
-      id={product.id}
-      className={`group relative transition-all duration-700 scroll-mt-32 ${isPremium ? 'magic-border p-[1px] rounded-[2.5rem]' : ''}`}
-    >
-      <div className="bg-white rounded-[2.5rem] p-5 pb-8 border border-slate-100 group-hover:border-cc-green/20 group-hover:shadow-[0_40px_80px_-15px_rgba(0,177,130,0.15)] transition-all duration-500 flex flex-col h-full relative overflow-hidden">
-        
-        {/* Magic Shine Overlay */}
-        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-1000 shine-glass"></div>
-
-        <div className="relative aspect-square mb-6 overflow-hidden rounded-[2rem] bg-slate-50/50 flex items-center justify-center p-6 transition-all group-hover:bg-white">
-          <Image
-            src={product.image}
-            alt={`${product.name} – ${product.category === 'laddbox' ? 'AC-laddbox' : 'DC-snabbladdare'}${product.features?.[0] ? `, ${product.features[0]}` : ''}`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-contain group-hover:scale-110 group-hover:rotate-2 transition-all duration-700 relative z-10 drop-shadow-2xl"
-          />
-          
-          {/* Badge Overlay */}
-          <div className="absolute top-4 left-4 flex flex-col gap-2 z-20">
-            {isPremium && (
-              <div className="glass-card px-4 py-1.5 rounded-full shadow-lg flex items-center space-x-2 border border-white/50 animate-float">
-                <ShieldCheck className="w-3.5 h-3.5 text-cc-green" />
-                <span className="text-[12px] font-black uppercase tracking-widest text-slate-800">Premium Choice</span>
-              </div>
-            )}
-          </div>
-
-          {/* Hover Glow */}
-          <div className="absolute inset-0 bg-cc-green/5 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity duration-700"></div>
+export default function ProductGrid({ products = PRODUCTS, limit }: { products?: Product[]; limit?: number }) {
+  const visible = limit ? products.slice(0, limit) : products;
+  return <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-8 lg:gap-x-10">
+    {visible.map(product => {
+      const charger = product.category === 'laddare';
+      const image = product.image || product.modelImage?.src;
+      const cableImage = product.category === 'laddkablar' && Boolean(image);
+      return <article id={product.id} key={product.id} data-product-id={product.id} className={`scroll-mt-32 min-w-0 py-6 sm:py-7 ${charger ? 'flex flex-col' : 'md:col-span-2 xl:col-span-3 grid sm:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.1fr_1fr_auto] gap-5 sm:gap-x-10 border-t border-slate-200'}`}>
+        <div className="min-w-0">
+          {(charger || image) && <>
+            <div className={cableImage ? "relative aspect-[5/3] w-44 max-w-full mb-3 overflow-hidden bg-white" : charger ? "relative h-40 mb-3 overflow-hidden" : "relative h-28 w-36 max-w-full mb-3 overflow-hidden"}>{image ? <Image src={image} alt={product.image ? `${product.name}, ${product.variant}` : product.modelImage!.alt} fill sizes={cableImage ? "176px" : charger ? "(max-width: 767px) 90vw, (max-width: 1279px) 45vw, 30vw" : "144px"} className={cableImage ? 'object-cover object-center' : `object-contain ${product.brand === 'Zaptec' ? 'scale-[1.2]' : ''}`} /> : <div className="h-full flex flex-col justify-center bg-[#f5f5f7] rounded-[28px] px-7"><p className="text-sm text-slate-600 mb-2">{product.brand}</p><p className="font-display text-3xl font-medium">{product.model}</p><p className="text-sm text-slate-600 mt-2">{product.variant}</p></div>}</div>
+          </>}
+          <p className="text-xs sm:text-sm font-medium text-slate-600 mb-2">{product.brand || 'Montage'}{product.kind === 'paket' ? ' · Paket' : ''}</p>
+          <h3 className="text-xl sm:text-2xl tracking-tight leading-tight"><Link href={`/produkter/${product.id}`} className="hover:text-brand-green-interactive">{product.name}</Link></h3>
+          <p className="text-sm text-slate-600 leading-relaxed mt-2">{product.variant}</p>
         </div>
-
-        <div className="flex flex-col flex-1 px-2 space-y-4 relative z-10">
-          <div className="flex justify-between items-start gap-2">
-            <div>
-              <h2 className="text-xl font-black text-slate-900 tracking-tight leading-none group-hover:text-cc-green transition-colors">{product.name}</h2>
-              <p className="text-[12px] font-black text-slate-400 uppercase tracking-widest mt-2">{product.category === 'snabbladdare' ? 'DC Snabbladdare' : 'AC Laddbox'}</p>
-            </div>
-            <div className="flex flex-col items-end shrink-0">
-               <span className="text-[12px] font-bold text-slate-400 uppercase tracking-tighter">Verifierad</span>
-            </div>
-          </div>
-
-          <p className="text-slate-500 text-sm font-medium leading-relaxed" style={{ minHeight: '2.8rem', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-            {product.description}
-          </p>
-
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 pt-1">
-            {product.features?.slice(0, 2).map((f, i) => (
-              <span key={i} className="text-[12px] font-black uppercase tracking-widest text-slate-400 border border-slate-100 px-2 py-1 rounded-lg group-hover:border-cc-green/20 transition-colors">
-                {f}
-              </span>
-            ))}
-          </div>
-
-          {/* Price + CTA pinned to bottom */}
-          <div className="pt-6 flex items-center justify-between border-t border-slate-50 mt-auto">
-            <div className="space-y-1">
-              {product.price > 0 ? (
-                <>
-                  <p className="text-[12px] font-black text-slate-400 uppercase tracking-[0.2em] opacity-80">Pris inkl. rot</p>
-                  <p className="text-2xl font-black text-slate-900 tracking-tighter">{product.price.toLocaleString()} kr</p>
-                </>
-              ) : (
-                <p className="text-[12px] font-black text-slate-400 uppercase tracking-[0.2em] opacity-80">Pris på förfrågan</p>
-              )}
-            </div>
-            <Link
-              href={`/kontakt?product=${encodeURIComponent(product.name)}`}
-              className="shimmer-btn bg-slate-900 text-white px-6 py-3.5 rounded-2xl font-black uppercase tracking-widest text-[12px] flex items-center gap-3 hover:bg-cc-green hover:shadow-2xl hover:shadow-cc-green/30 transition-all active:scale-95 group/btn"
-              aria-label="Begär Offert"
-            >
-              Begär Offert
-              <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+        <div className={`min-w-0 ${charger ? 'mt-5' : ''}`}><p className="text-sm text-slate-600 leading-relaxed max-w-lg">{product.description}</p><ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium mt-3">{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
+        <div className={`${charger ? 'mt-auto pt-4' : 'sm:col-span-2 xl:col-span-1 xl:self-center xl:flex-col'} flex flex-wrap gap-x-6 gap-y-1 items-start`}>
+          <Link href={`/produkter/${product.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-slate-900 underline underline-offset-4 hover:text-brand-green-interactive">Specifikationer</Link>
+          <Link href={quoteHref(product.id)} aria-label={`Begär offert på ${product.name}`} className="inline-flex items-center min-h-11 text-sm font-semibold text-brand-green-interactive underline underline-offset-4 hover:text-[#00664c]">Begär offert</Link>
         </div>
-      </div>
-    </div>
-  );
-};
-
-interface ProductGridProps {
-  limit?: number;
+      </article>;
+    })}
+  </div>;
 }
-
-const ProductGrid: React.FC<ProductGridProps> = ({ limit }) => {
-  const displayedProducts = limit ? PRODUCTS.slice(0, limit) : PRODUCTS;
-
-  return (
-    <div className="container mx-auto px-6 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
-        {displayedProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default ProductGrid;

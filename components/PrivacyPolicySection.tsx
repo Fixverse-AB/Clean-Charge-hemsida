@@ -11,15 +11,15 @@ const PrivacyPolicySection: React.FC = () => {
 
   return (
     <div className="bg-white font-monta animate-in fade-in duration-500">
-      <section className="bg-slate-900 text-white py-24 relative overflow-hidden">
+      <section className="bg-slate-900 text-white pt-32 pb-16 sm:pt-40 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cc-green/10 rounded-full blur-[120px]"></div>
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <Breadcrumbs items={[{ name: 'Integritetspolicy', href: '/integritetspolicy' }]} variant="dark" />
           <div className="inline-flex items-center space-x-2 text-cc-green mb-6 border border-cc-green/20 bg-cc-green/10 px-4 py-2 rounded-full backdrop-blur-md">
             <Shield className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-widest">GDPR & Säkerhet</span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-8 tracking-tighter">Integritetspolicy</h1>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-8 tracking-tighter">Integritetspolicy</h1>
           <p className="text-xl text-slate-400 max-w-2xl leading-relaxed">
             Vi värnar om din personliga integritet. Här beskriver vi hur Clean Charge AB samlar in, använder och skyddar dina personuppgifter.
           </p>
@@ -27,7 +27,7 @@ const PrivacyPolicySection: React.FC = () => {
       </section>
 
       <section className="py-24 bg-white">
-        <div className="container mx-auto px-6 max-w-4xl">
+        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
           <div className="prose prose-lg prose-slate max-w-none">
             
             <div className="mb-12">
@@ -36,10 +36,10 @@ const PrivacyPolicySection: React.FC = () => {
                 1. Personuppgiftsansvarig
               </h2>
               <p className="text-slate-500">
-                Clean Charge AB (Org.nr: 559321-XXXX) är personuppgiftsansvarig för behandlingen av dina personuppgifter på denna webbplats och i samband med våra tjänster.
+                Clean Charge AB är personuppgiftsansvarig för behandlingen av dina personuppgifter på denna webbplats och i samband med våra tjänster.
                 <br /><br />
                 <strong>Kontaktuppgifter:</strong><br />
-                Dialoggatan 12B, 703 74 Örebro<br />
+                Mogatan 11A, 702 13 Örebro<br />
                 Email: info@cleancharge.se
               </p>
             </div>
@@ -49,12 +49,13 @@ const PrivacyPolicySection: React.FC = () => {
                 <FileText className="w-6 h-6 text-cc-green" />
                 2. Vilka uppgifter samlar vi in?
               </h2>
-              <p className="text-slate-500 mb-4">Vi samlar in uppgifter för att kunna leverera och installera din laddbox samt hantera ROT/Grön Teknik-avdrag. Detta inkluderar:</p>
+              <p className="text-slate-500 mb-4">Vi behandlar uppgifter för att hantera kontakt, offert, kundansökan och support. Kundansökan skickas via vår befintliga e-posttjänst Resend till Clean Charge för manuell granskning. Detta omfattar:</p>
               <ul className="list-disc pl-6 space-y-2 text-slate-500">
-                <li><strong>Identitetsuppgifter:</strong> Namn, personnummer (krävs för skatteavdrag).</li>
+                <li><strong>Identitetsuppgifter:</strong> Namn på kontaktperson. Skicka inte personnummer i formuläret.</li>
                 <li><strong>Kontaktuppgifter:</strong> Adress, e-post, telefonnummer.</li>
-                <li><strong>Fastighetsuppgifter:</strong> Fastighetsbeteckning och anläggningsID (för installation).</li>
-                <li><strong>Teknisk data:</strong> IP-adress och webbläsarhistorik via cookies.</li>
+                <li><strong>Organisationsuppgifter:</strong> Organisationsnamn, svenskt organisationsnummer och organisationstyp vid kundansökan.</li>
+                <li><strong>Ärendeuppgifter:</strong> Ämne, meddelande och eventuell produktförfrågan.</li>
+                <li><strong>Teknisk data:</strong> Uppgifter om webbplatsens användning enligt dina cookieval. Läs vår cookiepolicy.</li>
               </ul>
             </div>
 
@@ -65,10 +66,10 @@ const PrivacyPolicySection: React.FC = () => {
               </h2>
               <p className="text-slate-500">Vi behandlar dina uppgifter för följande ändamål:</p>
               <ul className="list-disc pl-6 space-y-2 text-slate-500 mt-4">
-                <li>För att fullgöra vårt avtal med dig (leverans och installation).</li>
-                <li>För att ansöka om Skattereduktion för Grön Teknik hos Skatteverket.</li>
+                <li>För att hantera förfrågningar, pröva kundansökningar och fullgöra avtal om utrustning och tjänster.</li>
+                <li>För att ta fram överenskomna underlag för bidragsansökan.</li>
                 <li>För att ge kundservice och support.</li>
-                <li>För att skicka relevant information och erbjudanden (du kan alltid avregistrera dig).</li>
+                <li>Uppgifterna i formuläret används för ditt ärende; bekräftelsen av integritetsinformationen är inte en prenumeration på marknadsföring.</li>
               </ul>
             </div>
 
@@ -86,7 +87,7 @@ const PrivacyPolicySection: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-400 italic">
-              Senast uppdaterad: 2024-02-20. Vi förbehåller oss rätten att ändra denna policy för att följa lagkrav.
+              Senast uppdaterad: 4 november 2026. Vi förbehåller oss rätten att ändra denna policy för att följa lagkrav.
             </p>
 
           </div>

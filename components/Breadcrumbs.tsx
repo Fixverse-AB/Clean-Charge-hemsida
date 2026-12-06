@@ -15,7 +15,8 @@ interface BreadcrumbsProps {
 }
 
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, variant = 'light', className = '' }) => {
-  const muted = variant === 'dark' ? 'text-white/60' : 'text-slate-400';
+  const muted = variant === 'dark' ? 'text-white/80' : 'text-slate-600';
+  const separator = variant === 'dark' ? 'text-white/50' : 'text-slate-400';
   const hover = variant === 'dark' ? 'hover:text-white' : 'hover:text-cc-green';
   const current = variant === 'dark' ? 'text-white' : 'text-slate-700';
 
@@ -31,7 +32,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, variant = 'light', cla
           const isLast = i === items.length - 1;
           return (
             <li key={item.href} className="flex items-center gap-1.5">
-              <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${muted}`} aria-hidden="true" />
+              <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${separator}`} aria-hidden="true" />
               {isLast ? (
                 <span className={current} aria-current="page">
                   {item.name}

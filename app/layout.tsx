@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     template: '%s | Clean Charge AB',
   },
   description:
-    'Clean Charge AB levererar, konfigurerar och driftar laddboxar för företag och fastighetsbolag. Zaptec-partner och Monta-operatör. Ring 019-760 42 90.',
+    'Laddutrustning, betalhantering via Monta och bidragshjälp för företag, BRF:er, samfälligheter och fastighetsbolag i hela Sverige.',
   keywords: [
     'laddbox företag',
     'laddstation fastighetsbolag',
-    'AC laddbox installation',
+    'AC laddbox företag',
     'DC laddstation',
-    'Monta installation',
+    'Monta betalhantering',
     'laddbox konfiguration',
     'elbilsladdning Sverige',
     'Clean Charge',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: 'Clean Charge AB',
     title: 'Clean Charge AB | Laddbox för Företag & Fastighetsbolag',
     description:
-      'Vi levererar, konfigurerar och driftar er laddinfrastruktur – helt klart. Zaptec-partner och Monta-operatör.',
+      'Laddare från flera fabrikat, laddkablar och tillbehör för organisationer. Betalhantering via Monta och hjälp med bidragsansökan.',
     images: openGraphImages(),
   },
   // Endast korttypen sätts globalt – title/description utelämnas medvetet så
@@ -103,7 +103,7 @@ const jsonLd = {
         height: 291,
       },
       foundingDate: '2021',
-      founders: [{ '@type': 'Person', name: 'Ravon Eric Albin Strawder' }],
+      founders: [{ '@type': 'Person', name: 'Rávon Eric Albin Strawder' }],
       employee: [
         { '@type': 'Person', name: 'Petra Lind', jobTitle: 'VD & Ekonomiansvarig' },
       ],
@@ -130,12 +130,12 @@ const jsonLd = {
       telephone: '+46197604290',
       email: 'info@cleancharge.se',
       description:
-        'Zaptec-partner och Monta-operatör som installerar och driftar laddboxar för företag och fastighetsbolag i Sverige.',
+        'Leverantör av laddutrustning, betalhantering via Monta och bidragshjälp för organisationskunder i hela Sverige.',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Dialoggatan 12B',
+        streetAddress: 'Mogatan 11A',
         addressLocality: 'Örebro',
-        postalCode: '70374',
+        postalCode: '70213',
         addressCountry: 'SE',
       },
       openingHoursSpecification: {

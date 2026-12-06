@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PreFooterCTA from '@/components/PreFooterCTA';
-import LiveImpactWidget from '@/components/LiveImpactWidget';
 import ScrollToTop from '@/components/ScrollToTop';
 import PageTransition from '@/components/PageTransition';
 
@@ -35,16 +34,15 @@ export default function ClientLayout({ children }: ClientLayoutProps) {
     <>
       <a
         href="#main"
-        className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-28 focus-visible:left-4 focus-visible:z-[210] focus-visible:bg-white focus-visible:text-slate-900 focus-visible:px-5 focus-visible:py-3 focus-visible:rounded-full focus-visible:shadow-lg focus-visible:font-bold focus-visible:text-sm"
+        className="sr-only !fixed focus-visible:not-sr-only focus-visible:!absolute focus-visible:top-28 focus-visible:left-4 focus-visible:max-w-[calc(100vw-2rem)] focus-visible:z-[210] focus-visible:bg-white focus-visible:text-slate-900 focus-visible:px-5 focus-visible:py-3 focus-visible:rounded-full focus-visible:shadow-lg focus-visible:font-bold focus-visible:text-sm"
       >
         Hoppa till innehåll
       </a>
-      <LiveImpactWidget />
       <ScrollToTop />
       <Navbar
         activeTab={getActiveTab()}
       />
-      <main id="main" tabIndex={-1} className="flex-grow">
+      <main id="main" tabIndex={-1} className="cc-gallery flex-grow">
         <PageTransition>
           {children}
         </PageTransition>

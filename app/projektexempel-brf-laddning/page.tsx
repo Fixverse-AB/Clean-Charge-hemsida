@@ -34,7 +34,7 @@ const article = articleJsonLd({
   description:
     'Illustrativt projektexempel för hur en BRF kan planera 20 parkeringsplatser med skalbar laddinfrastruktur, lastbalansering och individuell debitering.',
   datePublished: '2026-09-08',
-  dateModified: '2026-09-08',
+  dateModified: '2026-11-04',
   imagePath: '/opengraph-image',
 });
 
@@ -81,9 +81,9 @@ export default function BrfProjectExamplePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
 
-      <section className="relative bg-white pt-40 pb-24 overflow-hidden">
+      <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-4xl">
             <Breadcrumbs
               items={[
@@ -95,10 +95,10 @@ export default function BrfProjectExamplePage() {
             <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
               Illustrativt projektexempel
             </p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
               Så kan en BRF planera <span className="text-[#00b182]">20 laddplatser</span> utan att låsa sig från start.
             </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               Det här är ett transparent projektexempel som visar hur ett typiskt BRF-upplägg kan struktureras. Det är inte ett påstående om ett namngivet, slutfört kundprojekt.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -121,9 +121,9 @@ export default function BrfProjectExamplePage() {
       </section>
 
       <section className="py-24 bg-white" aria-labelledby="project-heading">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mb-14">
-            <h2 id="project-heading" className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">
+            <h2 id="project-heading" className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">
               Från parkeringsyta till driftsatt system
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed">
@@ -146,10 +146,10 @@ export default function BrfProjectExamplePage() {
       </section>
 
       <section className="py-24 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16 items-start">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.22em] text-[#00b182] mb-5">Styrelseunderlag</p>
-            <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
               Sex frågor att lösa innan föreningen beställer.
             </h2>
             <p className="text-slate-400 text-lg leading-relaxed mb-8">
@@ -177,8 +177,8 @@ export default function BrfProjectExamplePage() {
       </section>
 
       <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-6">
             Varför ett projektexempel är bättre än ett påhittat kundcase
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed mb-6">
@@ -193,12 +193,15 @@ export default function BrfProjectExamplePage() {
       <RelatedSolutions current="projektexempel-brf-laddning" />
 
       <section className="py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-6">
             Vill ni få samma struktur för er fastighet?
           </h2>
           <p className="text-slate-500 text-lg mb-10">
-            Vi går igenom parkering, elkapacitet, utbyggnadstakt och debitering innan ni låser er vid en teknisk lösning.
+            Vi hjälper med utrustning, betalhantering och bidragsunderlag. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar, som också bedömer elkapacitet och dimensionering.{' '}
+            <Link href="/brf" className="text-brand-green-interactive font-semibold underline">
+              Laddlösning för er bostadsrättsförening
+            </Link>
           </p>
           <Link
             href="/kontakt"

@@ -4,11 +4,15 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "tsc --noEmit --incremental false",
     "typecheck": "tsc --noEmit --incremental false",
-    "seo:check": "node scripts/seo-regression.mjs"
+    "seo:check": "node scripts/seo-regression.mjs",
+    "test:contact": "node scripts/contact-regression.mjs",
+    "test:b2b": "node scripts/b2b-regression.mjs",
+    "test:catalog": "node scripts/catalog-regression.mjs && node scripts/catalog-browser.mjs",
+    "test:home": "node scripts/home-visual-regression.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.40.0",

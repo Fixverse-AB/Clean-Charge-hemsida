@@ -1,160 +1,31 @@
-'use client';
-
-import React, { useState } from 'react';
-import { FileText, Wrench, AlertTriangle, Download, ChevronRight, CheckCircle2, Search } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { installationResponsibility } from '@/lib/offering';
 
-const SupportSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'manuals' | 'installation' | 'error'>('manuals');
-
-  const manuals = [
-    { name: "Zaptec Go - Användarmanual", size: "1.2 MB", type: "PDF" },
-    { name: "Zaptec Go - Installationsmanual", size: "2.4 MB", type: "PDF" },
-    { name: "Zaptec Pro - Produktblad", size: "0.8 MB", type: "PDF" },
-    { name: "Easee Charge Lite - Manual", size: "1.5 MB", type: "PDF" },
-    { name: "Autel DC Fast Charger - Specifikation", size: "3.1 MB", type: "PDF" },
-    { name: "Monta App - Kom igång guide", size: "0.5 MB", type: "PDF" }
-  ];
-
-  return (
-    <div className="bg-white font-monta min-h-screen animate-in fade-in duration-500">
-      {/* Header */}
-      <section className="bg-slate-900 text-white pt-28 pb-16 sm:py-24 lg:py-32 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#003DFF]/20 rounded-full blur-[150px]"></div>
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <Breadcrumbs items={[{ name: 'Support', href: '/support' }]} variant="dark" className="text-left" />
-          <p className="text-cc-green font-black uppercase tracking-[0.2em] mb-4">Clean Charge Support</p>
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 tracking-tighter">Hur kan vi <br/><span className="text-[#003DFF]">hjälpa dig?</span></h1>
-          
-          <div className="max-w-xl mx-auto relative">
-            <input 
-              type="text" 
-              placeholder="Sök manualer eller felkoder..." 
-              className="w-full py-5 px-8 rounded-full bg-white/10 border border-white/10 backdrop-blur-md text-white placeholder-slate-400 focus:outline-none focus:bg-white/20 focus:border-cc-green transition-all"
-            />
-            <Search className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
-          </div>
-        </div>
-      </section>
-
-      {/* Navigation Tabs */}
-      <div className="border-b border-slate-100 sticky top-20 bg-white/95 backdrop-blur-md z-40">
-        <div className="container mx-auto px-6 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <div className="flex justify-start sm:justify-center space-x-2 md:space-x-8 overflow-x-auto py-4 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide">
-            {[
-              { id: 'manuals', label: 'Manualer & Dokument', icon: FileText },
-              { id: 'installation', label: 'Installationsprocess', icon: Wrench },
-              { id: 'error', label: 'Felanmälan', icon: AlertTriangle }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center space-x-1.5 sm:space-x-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
-                  activeTab === tab.id 
-                    ? 'bg-slate-900 text-white shadow-lg' 
-                    : 'text-slate-500 hover:bg-slate-50'
-                }`}
-              >
-                <tab.icon className="w-4 h-4" />
-                <span>{tab.label}</span>
-              </button>
-            ))}
-          </div>
+export default function SupportSection() {
+  return <div className="bg-white">
+    <section className="pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <Breadcrumbs items={[{ name: 'Support', href: '/support' }]} />
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-14 items-center">
+          <div><h1 className="text-[2.4rem] sm:text-5xl lg:text-[3.5rem] font-[800] tracking-tighter leading-[1.05] mb-6">Support för laddutrustning och betalhantering.</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-6">Beskriv vad som händer och vilken utrustning ni har. Vi hjälper er vidare med produkt- och Monta-frågor.</p><Link href="/kontakt?arende=support#kontaktformular" className="inline-flex min-h-[52px] items-center rounded-full bg-brand-green-interactive text-white px-7 py-3 font-bold hover:bg-[#00664c]">Skicka supportärende</Link><a href="#garanti" className="inline-flex min-h-11 items-center ml-0 sm:ml-6 mt-3 sm:mt-0 font-semibold text-brand-green-interactive underline underline-offset-4">Garanti på laddaren</a></div>
+          <figure className="min-w-0"><div className="relative aspect-[4/3] lg:aspect-[6/5] overflow-hidden rounded-[28px]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Miljöbild med ansluten elbil, laddkabel och laddstolpe" fill priority sizes="(max-width: 1023px) 95vw, 48vw" className="object-cover object-[45%_50%]" /></div></figure>
         </div>
       </div>
-
-      {/* Content Area */}
-      <section className="py-14 sm:py-24 bg-slate-50 min-h-[400px] sm:min-h-[600px]">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl 2xl:max-w-6xl 3xl:max-w-7xl">
-          
-          {/* MANUALS TAB */}
-          {activeTab === 'manuals' && (
-            <div className="grid md:grid-cols-2 gap-6 animate-in slide-in-from-bottom-4 duration-500">
-              {manuals.map((manual, i) => (
-                <div key={i} className="bg-white p-6 rounded-3xl border border-slate-100 hover:border-cc-green/30 hover:shadow-lg transition-all group flex items-center justify-between cursor-pointer">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center group-hover:bg-cc-green group-hover:text-white transition-colors text-slate-400">
-                      <FileText className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-800 group-hover:text-cc-green transition-colors">{manual.name}</h3>
-                      <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">{manual.type} • {manual.size}</p>
-                    </div>
-                  </div>
-                  <Download className="w-5 h-5 text-slate-300 group-hover:text-cc-green transition-colors" />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* INSTALLATION TAB */}
-          {activeTab === 'installation' && (
-            <div className="space-y-12 animate-in slide-in-from-bottom-4 duration-500">
-              <div className="bg-white p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[3rem] border border-slate-100 shadow-sm text-center">
-                <h2 className="text-3xl font-black text-slate-800 mb-4">Så går en installation till</h2>
-                <p className="text-slate-500 max-w-2xl mx-auto">Från beställning till första laddning. Vi sköter allt det tekniska och administrativa.</p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-4 sm:gap-8">
-                {[
-                  { step: "01", title: "Beställning & Granskning", desc: "När du lagt din order kontaktar vi dig för att stämma av förutsättningarna (säkring, kabeldragning)." },
-                  { step: "02", title: "Installation & Konfiguration", desc: "Vår certifierade elektriker monterar laddboxen, drar kabel och konfigurerar lastbalansering." },
-                  { step: "03", title: "Igångkörning & App", desc: "Vi hjälper dig komma igång med appen (Monta/Easee/Zaptec) och visar hur allt fungerar." }
-                ].map((item, i) => (
-                  <div key={i} className="relative p-5 sm:p-8 bg-white rounded-[1.5rem] sm:rounded-[2.5rem] border border-slate-100">
-                    <span className="text-6xl font-black text-slate-100 absolute top-4 right-6">{item.step}</span>
-                    <div className="relative z-10">
-                      <div className="w-10 h-10 bg-cc-green rounded-full flex items-center justify-center text-white mb-6">
-                        <CheckCircle2 className="w-5 h-5" />
-                      </div>
-                      <h3 className="text-xl font-black text-slate-900 mb-3">{item.title}</h3>
-                      <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* ERROR REPORT TAB */}
-          {activeTab === 'error' && (
-            <div className="max-w-2xl mx-auto bg-white p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[3rem] shadow-xl border border-slate-100 animate-in slide-in-from-bottom-4 duration-500">
-              <div className="text-center mb-10">
-                <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <AlertTriangle className="w-8 h-8" />
-                </div>
-                <h2 className="text-3xl font-black text-slate-800">Felanmälan</h2>
-                <p className="text-slate-500 mt-2">Beskriv problemet så återkommer vår tekniska support inom 24h.</p>
-              </div>
-
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-[12px] font-black uppercase tracking-widest text-slate-400 ml-4">Serienummer (Laddbox)</label>
-                    <input type="text" className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 font-medium focus:outline-none focus:border-red-400 transition-all" placeholder="T.ex. ZAP-12345" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[12px] font-black uppercase tracking-widest text-slate-400 ml-4">Telefon</label>
-                    <input type="tel" className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 font-medium focus:outline-none focus:border-red-400 transition-all" placeholder="Ditt nummer" />
-                  </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-[12px] font-black uppercase tracking-widest text-slate-400 ml-4">Beskrivning av felet</label>
-                  <textarea className="w-full bg-slate-50 border border-slate-100 rounded-2xl px-6 py-4 font-medium h-32 resize-none focus:outline-none focus:border-red-400 transition-all" placeholder="Lyser laddboxen rött? Vad hände innan felet uppstod?" />
-                </div>
-
-                <button className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-red-500 transition-colors shadow-lg">
-                  Skicka Felanmälan
-                </button>
-              </form>
-            </div>
-          )}
-
-        </div>
-      </section>
-    </div>
-  );
-};
-
-export default SupportSection;
+    </section>
+    <section className="pb-14 sm:pb-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-20">
+      <div id="manuals" className="scroll-mt-32"><h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-6">Rätt uppgifter.<br />Enklare att hjälpa.</h2><p className="text-slate-600 leading-relaxed max-w-lg mb-6">Ta gärna med följande i ert ärende. Ange aldrig lösenord eller betalningsuppgifter i meddelandet.</p><dl>{[
+        ['Utrustningen', 'Fabrikat, modell, version och serienummer om det finns tillgängligt.'],
+        ['Det som händer', 'Felmeddelande, när problemet började och vilka laddpunkter som berörs.'],
+        ['Anläggningen', 'Adress, kontaktperson och om frågan gäller laddaren, appen eller betalningen.'],
+      ].map(([term,text]) => <div key={term} className="grid sm:grid-cols-[8rem_1fr] gap-2 sm:gap-5 border-t border-slate-200 py-5"><dt className="font-bold">{term}</dt><dd className="text-slate-600 leading-relaxed">{text}</dd></div>)}</dl><h3 className="text-xl font-bold mt-6 mb-3">Manualer och produktunderlag</h3><p className="text-slate-600 leading-relaxed">Vi hjälper er hitta tillverkarens dokumentation för rätt modell och version. Utför inga egna elarbeten.</p><Link href="/kontakt?arende=support#kontaktformular" className="inline-flex min-h-11 items-center mt-3 font-semibold text-brand-green-interactive underline underline-offset-4">Be om rätt dokumentation</Link></div>
+      <aside id="error" className="scroll-mt-32 bg-slate-950 text-white rounded-[28px] p-6 sm:p-9 self-start"><h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-5">Prata med oss.</h2><p className="text-slate-300 mb-4">Vardagar 09:00–17:00</p><a href="tel:0197604290" className="focus-on-dark block min-h-11 py-2 text-xl font-bold hover:underline">019-760 42 90</a><a href="mailto:info@cleancharge.se" className="focus-on-dark block min-h-11 py-2 font-semibold break-all hover:underline">info@cleancharge.se</a><p className="text-sm text-slate-300 leading-relaxed border-t border-white/20 pt-5 mt-5">Omfattningen av avtalade supporttjänster framgår av ert avtal. Vid akut fara: avbryt användningen och kontakta relevant jour eller räddningstjänst.</p></aside>
+    </div></section>
+    <section id="garanti" aria-labelledby="support-garanti" className="scroll-mt-32 pb-14 sm:pb-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-20">
+      <div><h2 id="support-garanti" className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">Hjälp med tillverkargarantin</h2><p className="text-slate-600 leading-relaxed">Zaptec Go, Zaptec Pro MID och Easee Charge Pro har fem års tillverkargaranti på laddaren enligt respektive tillverkares villkor. För Pro MID-paketets bakplatta och övriga tillbehör bekräftas villkoren separat.</p><div className="flex flex-wrap gap-x-6 gap-y-1 mt-3"><a href="https://www.zaptec.com/guarantee" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Zaptecs garantivillkor</a><a href="https://easee.com/sv/produkter/elbilsladdare/charge-pro/" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Easees information om Charge Pro</a></div></div>
+      <div className="border-t border-slate-200 pt-6"><h3 className="text-xl font-bold mb-4">Börja med att kontakta oss</h3><p className="text-slate-600 leading-relaxed">Ange ordernummer, serienummer och felbeskrivning. Ha även originalkvitto eller faktura till hands. Vi hjälper er vidare med tillverkaren eller leverantören. Retur behöver godkännas i förväg; eventuellt arbete och frakt bedöms enligt garantivillkoren.</p><Link href="/kontakt?arende=support#kontaktformular" className="inline-flex min-h-11 items-center mt-3 font-semibold text-brand-green-interactive underline underline-offset-4">Skicka garantiärende</Link></div>
+    </div></section>
+    <section id="installation" className="scroll-mt-32 bg-[#f5f5f7] py-12 sm:py-16"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 lg:gap-16"><div><h2 className="text-3xl font-bold tracking-tight mb-5">Installation och ansvar</h2><p className="text-slate-600 leading-relaxed">{installationResponsibility} Kontakta installatören om elarbete, elsäkerhet eller fel i installationen.</p></div><div><h2 className="text-3xl font-bold tracking-tight mb-5">Frågor om Monta?</h2><p className="text-slate-600 leading-relaxed">Vi går igenom er utrustning och ert betalupplägg. Funktioner och supportens omfattning behöver stämmas av mot ert avtal.</p><Link href="/monta" className="inline-flex min-h-11 items-center mt-3 font-semibold text-brand-green-interactive underline underline-offset-4">Betallösning med Monta</Link></div></div></section>
+  </div>;
+}

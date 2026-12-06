@@ -57,6 +57,8 @@ const VideoSection: React.FC = () => {
           ref={videoRef}
           className="w-full h-full object-cover rounded-3xl md:rounded-[2.5rem]"
           loop
+          controls={!prefersReducedMotion}
+          aria-label="Film som visar elbilsladdning"
           muted
           playsInline
           preload="none"
@@ -84,10 +86,10 @@ const VideoSection: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-slate-900/20 pointer-events-none" />
         
         {/* Subtle Brand Accent */}
-        <div className="absolute bottom-6 right-6 md:bottom-10 md:right-10">
+        <div className="absolute top-6 right-6 md:top-10 md:right-10">
           <div className="flex items-center space-x-3 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full">
             <div className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
-            <span className="text-xs font-bold text-white uppercase tracking-widest">Live Experience</span>
+            <span className="text-xs font-bold text-white uppercase tracking-widest">Elbilsladdning</span>
           </div>
         </div>
       </div>

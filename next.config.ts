@@ -70,7 +70,6 @@ const nextConfig: NextConfig = {
       // CDX + Googles index 2026-07-13). Relansen till Next.js släppte alla
       // gamla paths till 404 — dessa behåller länkkraft och fångar besökare
       // från gamla SERP-träffar. Specifika regler före wildcard (första träff vinner).
-      { source: '/brf', destination: '/fastighetsbolag', permanent: true },
       { source: '/kommersiellt', destination: '/foretag', permanent: true },
       { source: '/kopvillkor', destination: '/villkor', permanent: true },
       { source: '/gdpr', destination: '/integritetspolicy', permanent: true },

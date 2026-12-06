@@ -8,7 +8,7 @@ import { openGraphBase, openGraphImages } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Allmänna Villkor',
   description:
-    'Allmänna villkor för Clean Charge AB – köp, leverans, installation och garanti för laddboxar och laddtjänster till företag, fastighetsbolag och privatpersoner.',
+    'Information om kundansökan, offert, direktleverans och ansvar för organisationskunder. Installation avtalas separat med installatören.',
   alternates: { canonical: 'https://www.cleancharge.se/villkor' },
   openGraph: {
     ...openGraphBase,
@@ -30,7 +30,7 @@ export default function VillkorPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <div className="pt-32">
+      <div>
         <TermsSection />
       </div>
       <RelatedSolutions />

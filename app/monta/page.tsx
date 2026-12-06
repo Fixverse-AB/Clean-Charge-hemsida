@@ -7,9 +7,9 @@ import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Monta för Laddbox – Betallösning & Drift',
+  title: 'Betallösning med Monta för organisationer',
   description:
-    'Clean Charge är Monta-operatör för företag, BRF och publika laddstationer. Vi sköter konfiguration, automatisk debitering, betalning, fjärrövervakning och drift.',
+    'Clean Charge hjälper företag, BRF och fastighetsbolag med betalhantering av laddningen via Monta. Funktioner och kompatibilitet stäms av för er anläggning.',
   keywords: [
     'Monta operatör',
     'Monta laddbox',
@@ -22,57 +22,31 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.cleancharge.se/monta' },
   openGraph: {
     ...openGraphBase,
-    title: 'Monta för Laddbox – Betallösning & Drift | Clean Charge AB',
+    title: 'Betallösning med Monta för organisationer | Clean Charge AB',
     description:
-      'Automatisk debitering, betalning och fjärrdrift för företag, BRF och publika laddstationer via Monta.',
+      'Betalhantering via Monta för boende, personal och besökare. Omfattning och kompatibilitet bekräftas för er anläggning.',
     url: 'https://www.cleancharge.se/monta',
-    images: openGraphImages('Monta för laddbox — betalning, debitering och fjärrdrift'),
+    images: openGraphImages('Monta för laddning — betalhantering genom Clean Charge'),
   },
 };
 
 const breadcrumb = breadcrumbJsonLd([
-  { name: 'Monta & IT-drift', path: '/monta' },
+  { name: 'Betallösning med Monta', path: '/monta' },
 ]);
 
 const jsonLd = serviceJsonLd({
-  name: 'Monta-operatör för betalning, debitering och drift',
+  name: 'Betalhantering via Monta',
   path: '/monta',
   description:
-    'Monta-konfiguration, automatisk debitering, betalplattform, fjärrövervakning och löpande drift för laddboxar och laddstationer.',
-  serviceType: 'EV Charging Payment Platform Configuration and Operations',
+    'Betalhantering via Monta för organisationskunders laddutrustning. Kompatibilitet, funktioner och tjänstens omfattning bekräftas i dialog.',
+  serviceType: 'Betalhantering för elbilsladdning',
 });
 
 const faqEntries = [
-  {
-    question: 'Vad är Monta och varför använder Clean Charge det?',
-    answer:
-      'Monta är plattformen som kopplar ihop laddboxen med betalsystem, energimarknaden och Europas publika laddnätverk. Vi integrerar Monta som standard i våra installationer eftersom det ger dig betalning, fjärrstyrning och statistik i en och samma app – oavsett om du är privatperson, BRF eller företag.',
-  },
-  {
-    question: 'Måste jag betala en abonnemangsavgift för att använda Monta?',
-    answer:
-      'För hemmabruk kan du komma igång med Montas kostnadsfria nivå och bara betala för den el du laddar. För BRF:er och företag tillkommer en löpande plattformsavgift per laddpunkt som täcker debitering, support och drift. Vi går igenom vilken nivå som passar er i offerten.',
-  },
-  {
-    question: 'Kan jag ladda vid publika laddstationer med Monta-appen?',
-    answer:
-      'Ja. Via Montas roaming får du tillgång till över 500 000 publika laddpunkter i Europa direkt i appen. Du använder samma app hemma och borta och ser priset innan du startar laddningen.',
-  },
-  {
-    question: 'Hur fungerar betalning och debitering via Monta?',
-    answer:
-      'Du betalar enkelt i appen med kort, Apple Pay eller Google Pay, och vi kan även installera fysiska kortterminaler för drop-in-laddning. För BRF:er och företag sköter Monta automatisk debitering per användare med dynamisk prissättning (spotpris plus påslag) och utbetalningar utan manuell handpåläggning.',
-  },
-  {
-    question: 'Vad är SmartCharge och hur sparar det pengar?',
-    answer:
-      'Med SmartCharge anger du när bilen ska vara färdigladdad, så laddar Monta automatiskt under dygnets billigaste timmar utifrån spotpriset. Du behöver inte göra något själv – bilen är laddad till morgonen och du betalar mindre för elen.',
-  },
-  {
-    question: 'Sköter ni driften om en laddare slutar fungera?',
-    answer:
-      'Ja. Vi konfigurerar och fjärrövervakar laddarna via Monta och agerar proaktivt vid driftstörningar. Många fel kan vi felsöka och åtgärda på distans, och vid behov bokar vi servicebesök för att minska avbrottstiden.',
-  },
+  { question: 'Vem är vår kontakt för betalhanteringen?', answer: 'Clean Charge är er kontakt. Vi använder Monta som plattform för betalhantering av laddningen idag och går igenom ert behov av användarhantering, tariffer och uppföljning.' },
+  { question: 'Fungerar alla laddare med Monta?', answer: 'Kompatibilitet behöver verifieras för exakt laddarmodell, version och önskade funktioner. Vi lovar inte generellt stöd för alla laddare eller ett fritt byte mellan plattformar.' },
+  { question: 'Vad kostar betalhanteringen?', answer: 'Plattformsavgifter och tjänstens omfattning bekräftas i offert och avtal för er anläggning. Det är skilt från priset för själva laddutrustningen.' },
+  { question: 'Utför Clean Charge installationen?', answer: 'Installationen görs av en behörig elektriker, antingen er egen eller en som vi förmedlar kontakt med. Elektrikern lämnar egen offert på elarbetet och ansvarar för det. Clean Charge levererar laddutrustningen och sätter upp betalhanteringen via Monta.' },
 ];
 
 const faq = faqJsonLd(faqEntries);
