@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { validateContact } from '@/lib/contact';
+import { getProduct } from '@/lib/catalog';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -18,42 +20,38 @@ function escapeHtml(s: string) {
 
 export async function POST(req: Request) {
   try {
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      console.error('RESEND_API_KEY saknas');
-      return NextResponse.json({ error: 'Kunde inte skicka just nu.' }, { status: 500 });
+    const raw = await req.text();
+    if (raw.length > 16000) {
+      return NextResponse.json({ error: 'Meddelandet är för stort.' }, { status: 413 });
     }
-    const resend = new Resend(apiKey);
-
-    const body = await req.json();
-    const { name, email, phone, subject, message, website } = body ?? {};
-
-    if (website) {
-      return NextResponse.json({ ok: true });
-    }
-
-    if (typeof name !== 'string' || typeof email !== 'string' || typeof message !== 'string') {
+    let body: unknown;
+    try { body = JSON.parse(raw); } catch {
       return NextResponse.json({ error: 'Ogiltig data.' }, { status: 400 });
     }
-
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-
-    if (trimmedName.length < 2 || trimmedName.length > 120) {
-      return NextResponse.json({ error: 'Ange ditt namn.' }, { status: 400 });
+    if (body && typeof body === 'object' && 'website' in body && body.website) {
+      return NextResponse.json({ ok: true });
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail) || trimmedEmail.length > 254) {
-      return NextResponse.json({ error: 'Ange en giltig e-postadress.' }, { status: 400 });
+    const result = validateContact(body);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error, field: result.field }, { status: 400 });
     }
-    if (trimmedMessage.length < 5 || trimmedMessage.length > 5000) {
-      return NextResponse.json({ error: 'Meddelandet är för kort eller för långt.' }, { status: 400 });
+    const { name: trimmedName, email: trimmedEmail, phone, subject, message: trimmedMessage, organization, organizationNumber, organizationType, productId, quantity } = result.data;
+    const product = getProduct(productId);
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.error('Kontaktflödets e-posttjänst är inte konfigurerad');
+      return NextResponse.json({ error: 'Kunde inte skicka just nu. Ring 019-760 42 90 eller mejla info@cleancharge.se.' }, { status: 500 });
     }
+    const resend = new Resend(apiKey);
 
     const safeName = escapeHtml(trimmedName);
     const safeEmail = escapeHtml(trimmedEmail);
     const safePhone = escapeHtml((phone ?? '').toString().trim().slice(0, 40));
     const safeSubject = escapeHtml((subject ?? 'Ingen kategori').toString().trim().slice(0, 200));
+    const safeOrganization = escapeHtml(organization);
+    const safeOrganizationNumber = escapeHtml(organizationNumber);
+    const safeOrganizationType = escapeHtml(organizationType);
+    const safeProduct = product ? escapeHtml(`${product.name} — ${product.variant} (${product.id})`) : '';
     const safeMessage = escapeHtml(trimmedMessage).replace(/\n/g, '<br>');
 
     const html = `
@@ -62,6 +60,10 @@ export async function POST(req: Request) {
           <p style="margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:#10b981;">Nytt lead — cleancharge.se</p>
           <h1 style="margin:0 0 24px;font-size:22px;font-weight:800;color:#0f172a;">${safeSubject}</h1>
           <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            ${safeProduct ? `<tr><td style="padding:8px 0;color:#64748b;">Produktförfrågan</td><td style="padding:8px 0;">${safeProduct}<br>Antal: ${quantity}</td></tr>` : ''}
+            ${safeOrganization ? `<tr><td style="padding:8px 0;color:#64748b;">Organisation</td><td style="padding:8px 0;">${safeOrganization}</td></tr>` : ''}
+            ${safeOrganizationNumber ? `<tr><td style="padding:8px 0;color:#64748b;">Organisationsnummer</td><td style="padding:8px 0;">${safeOrganizationNumber}</td></tr>` : ''}
+            ${safeOrganizationType ? `<tr><td style="padding:8px 0;color:#64748b;">Organisationstyp</td><td style="padding:8px 0;">${safeOrganizationType}</td></tr>` : ''}
             <tr><td style="padding:8px 0;color:#64748b;width:120px;">Namn</td><td style="padding:8px 0;font-weight:600;">${safeName}</td></tr>
             <tr><td style="padding:8px 0;color:#64748b;">E-post</td><td style="padding:8px 0;font-weight:600;"><a href="mailto:${safeEmail}" style="color:#10b981;text-decoration:none;">${safeEmail}</a></td></tr>
             ${safePhone ? `<tr><td style="padding:8px 0;color:#64748b;">Telefon</td><td style="padding:8px 0;font-weight:600;"><a href="tel:${safePhone}" style="color:#10b981;text-decoration:none;">${safePhone}</a></td></tr>` : ''}
@@ -79,7 +81,7 @@ export async function POST(req: Request) {
       from: FROM,
       to: [TO],
       replyTo: trimmedEmail,
-      subject: `[Lead] ${safeSubject} — ${safeName}`,
+      subject: `[${subject === 'Kundansökan' ? 'Kundansökan' : 'Kontakt'}] ${subject} — ${trimmedName}`,
       html,
     });
 

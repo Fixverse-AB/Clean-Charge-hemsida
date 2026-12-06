@@ -1,59 +1,34 @@
+import Link from 'next/link';
+import { PRODUCTS } from '@/lib/catalog';
+import ProjectPaths from '@/components/ProjectPaths';
 import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
-import HeroSegments from '@/components/HeroSegments';
-import VideoSection from '@/components/VideoSection';
-import FeaturesBento from '@/components/FeaturesBento';
+import ProductVisual from '@/components/ProductVisual';
+
+import { businessFaq } from '@/lib/offering';
 import MontaSection from '@/components/MontaSection';
-import StatsStrip from '@/components/StatsStrip';
-import SolutionsSection from '@/components/SolutionsSection';
-import AboutSection from '@/components/AboutSection';
+
 import FaqSection from '@/components/FaqSection';
 import ClientLayout from '@/app/ClientLayout';
 import { faqJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Clean Charge AB | Laddbox för Företag & Fastighetsbolag' },
+  title: { absolute: 'Clean Charge AB | Laddutrustning och betalhantering i Sverige' },
   description:
-    'Clean Charge AB levererar, konfigurerar och driftar laddboxar för företag och fastighetsbolag i Sverige. Zaptec-partner och Monta-operatör. Få offert idag.',
+    'Laddutrustning för företag, BRF:er, samfälligheter och fastighetsbolag i hela Sverige. Betalhantering via Monta, bidragshjälp och manuell kundansökan.',
   alternates: { canonical: 'https://www.cleancharge.se' },
   openGraph: {
     ...openGraphBase,
-    title: 'Clean Charge AB | Laddbox för Företag & Fastighetsbolag',
+    title: 'Clean Charge AB | Laddutrustning och betalhantering i Sverige',
     description:
-      'Vi levererar, konfigurerar och driftar er laddinfrastruktur – från offert till färdig drift. Zaptec-partner och Monta-operatör.',
+      'Laddare från flera fabrikat, laddkablar och tillbehör. Clean Charge hjälper er med betalhantering via Monta och bidragsansökan.',
     url: 'https://www.cleancharge.se',
     images: openGraphImages(),
   },
 };
 
-const faqEntries = [
-  {
-    question: 'Vad gör Clean Charge AB?',
-    answer:
-      'Vi levererar, konfigurerar och driftar laddboxar och laddstationer för företag, fastighetsbolag och privatpersoner – från offert och projektering till installation av behörig elektriker och löpande drift. Vi arbetar som Zaptec-partner och Monta-operatör.',
-  },
-  {
-    question: 'Installerar ni laddboxar i hela Sverige?',
-    answer:
-      'Ja, vi projekterar och installerar laddboxar och DC-laddstationer i hela Sverige via vårt nätverk av behöriga elektriker. Kontakta oss så tar vi fram en kostnadsfri offert utifrån er plats och era behov.',
-  },
-  {
-    question: 'Vilka märken av laddboxar arbetar ni med?',
-    answer:
-      'Vi erbjuder AC- och DC-laddboxar från Zaptec, Easee och Autel, uppkopplade via Monta. Vi handplockar hårdvaran för driftsäkerhet, säkerhet och design och hjälper er välja rätt laddbox för företag, fastighet eller hem.',
-  },
-  {
-    question: 'Vad kostar det att installera en laddbox?',
-    answer:
-      'Priset beror på antal laddpunkter, elnätets förutsättningar och vald hårdvara. Vi tar alltid fram en kostnadsfri offert. Som privatperson kan du dessutom få 50 % grönt teknik-avdrag på material och arbete – avdraget dras direkt på fakturan.',
-  },
-  {
-    question: 'Sköter ni drift och support efter installationen?',
-    answer:
-      'Ja. Efter installationen ansvarar vi för konfiguration, uppkoppling mot Monta och löpande drift. Vår support når du måndag–fredag om du behöver hjälp med din laddbox eller laddstation.',
-  },
-];
+const faqEntries = businessFaq;
 
 const faq = faqJsonLd(faqEntries);
 
@@ -66,13 +41,25 @@ export default function HomePage() {
       />
       <div className="min-h-screen flex flex-col bg-white">
         <Hero />
-        <HeroSegments />
-        <VideoSection />
-        <StatsStrip />
-        <FeaturesBento />
+        <section className="py-16 sm:py-24">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-5 sm:mb-7">
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">Laddare och paket</h2>
+              <Link href="/produkter" className="inline-flex items-center min-h-11 font-semibold text-brand-green-interactive underline underline-offset-4">Utforska hela sortimentet</Link>
+            </div>
+            <div className="grid md:grid-cols-3 md:gap-8">
+              {PRODUCTS.slice(0, 3).map(product => <Link href={`/produkter/${product.id}`} key={product.id} className="group py-5 sm:py-6 min-w-0">
+                <ProductVisual product={product} compact />
+                <p className="text-sm text-slate-500 mt-4 mb-2">{product.kind === 'paket' ? 'Laddarpaket' : product.variant}</p>
+                <h3 className="text-xl font-bold tracking-tight group-hover:text-brand-green-interactive mb-3">{product.name}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{product.features.join(' · ')}</p>
+                <span className="inline-flex items-center min-h-11 mt-2 text-sm font-semibold text-brand-green-interactive group-hover:underline">Se produktunderlag</span>
+              </Link>)}
+            </div>
+          </div>
+        </section>
         <MontaSection />
-        <SolutionsSection />
-        <AboutSection />
+        <ProjectPaths />
       </div>
       <FaqSection entries={faqEntries} />
     </ClientLayout>

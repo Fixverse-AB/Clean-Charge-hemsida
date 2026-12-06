@@ -8,6 +8,6 @@ export default async function Image() {
   return createOgImage({
     title: 'Vad kostar en laddbox 2026?',
     subtitle:
-      'Riktpriser för villa, BRF, samfällighet och företag – inklusive installation.',
+      'Utrustning, separat installationsavtal och betalhantering i er kalkyl.',
   });
 }

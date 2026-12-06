@@ -1,294 +1,170 @@
 import type { Metadata } from 'next';
-import ClientLayout from '@/app/ClientLayout';
 import Link from 'next/link';
-import { CheckCircle2, Phone, ArrowRight, Trophy, Home, Building2, Zap, ShieldCheck } from 'lucide-react';
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
+import GuidePage from '@/components/GuidePage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
-import RelatedSolutions from '@/components/RelatedSolutions';
-import FaqSection from '@/components/FaqSection';
-import Breadcrumbs from '@/components/Breadcrumbs';
-import ArticleMeta from '@/components/ArticleMeta';
-import EditorialSources from '@/components/EditorialSources';
 
-const PUBLISHED_DATE = '2026-07-03';
-const MODIFIED_DATE = '2026-08-13';
+const models = [
+  {
+    name: 'Zaptec Go (original)',
+    href: '/produkter/zaptec-go',
+    included: 'Laddbox i färgen Asphalt Black med Typ 2-uttag. Montage och tillbehör specificeras separat.',
+    meter: 'Inbyggd energimätare.',
+    payment: 'Om ni kräver MID-mätning, ange det i offertförfrågan och bekräfta mätlösningen.',
+  },
+  {
+    name: 'Zaptec Pro MID',
+    href: '/produkter/zaptec-pro-mid',
+    included: 'Paket med laddare och Pro-bakplatta.',
+    meter: 'MID-mätare i klass B och display som visar total energi i kWh.',
+    payment: 'Kontrollera hur varje laddning kopplas till rätt användare på delad parkering.',
+  },
+  {
+    name: 'Easee Charge Pro',
+    href: '/produkter/easee-charge-pro',
+    included: 'Svart laddare. Tillbehör och leveransomfattning bekräftas i offerten.',
+    meter: 'Inbyggd MID-mätare i klass B. Laddaren har även RFID/NFC-läsare för identifiering.',
+    payment: 'Kontrollera att brickorna och betalplattformen kan koppla varje laddning till rätt konto.',
+  },
+];
 
 export const metadata: Metadata = {
-  title: 'Bästa Laddboxen 2026 – Jämförelse',
-  description:
-    'Vilken är bästa laddboxen 2026? Vi jämför Zaptec Go, Zaptec Pro och Easee utifrån behov – villa, BRF eller företag. Ärlig guide från auktoriserad installatör.',
-  keywords: [
-    'bästa laddboxen 2026',
-    'laddbox bäst i test',
-    'zaptec eller easee',
-    'zaptec go test',
-    'jämför laddbox',
-    'vilken laddbox ska jag välja',
-  ],
-  openGraph: {
-    ...openGraphBase,
-    title: 'Bästa laddboxen 2026 – jämförelse från installatör',
-    description: 'Zaptec Go, Zaptec Pro, Easee eller Autel? Vi installerar alla – här är vår ärliga rekommendation per behov.',
-    url: 'https://www.cleancharge.se/basta-laddboxen',
-    images: openGraphImages(
-      'Bästa laddboxen 2026 — Zaptec, Easee och Autel jämförda',
-      '/basta-laddboxen/opengraph-image',
-    ),
-    type: 'article',
-    publishedTime: PUBLISHED_DATE,
-    modifiedTime: MODIFIED_DATE,
-    authors: ['Clean Charge AB'],
+  "title": "Bästa laddboxen 2026 – välj efter anläggningens behov",
+  "description": "Den bästa laddboxen beror på fordon, antal användare, elförutsättningar och betalhantering. Jämför funktioner som faktiskt behövs i er organisation före ett produktval.",
+  "alternates": {
+    "canonical": "https://www.cleancharge.se/basta-laddboxen"
   },
-  alternates: { canonical: 'https://www.cleancharge.se/basta-laddboxen' },
+  openGraph: { ...openGraphBase, type: 'article', title: "Bästa laddboxen 2026 – välj efter anläggningens behov", description: "Den bästa laddboxen beror på fordon, antal användare, elförutsättningar och betalhantering. Jämför funktioner som faktiskt behövs i er organisation före ett produktval.", url: "https://www.cleancharge.se/basta-laddboxen", images: openGraphImages(undefined, "/basta-laddboxen/opengraph-image"), publishedTime: '2026-07-03', modifiedTime: '2026-11-23', authors: ['Clean Charge AB'] },
 };
 
-const breadcrumb = breadcrumbJsonLd([
-  { name: 'Bästa laddboxen 2026', path: '/basta-laddboxen' },
-]);
-
-const article = articleJsonLd({
-  headline: 'Bästa Laddboxen 2026 – Zaptec, Easee & Autel',
-  path: '/basta-laddboxen',
-  description:
-    'Vilken är bästa laddboxen 2026? Vi jämför Zaptec Go, Zaptec Pro och Easee utifrån behov – villa, BRF eller företag. Ärlig guide från auktoriserad installatör.',
-  datePublished: PUBLISHED_DATE,
-  dateModified: MODIFIED_DATE,
-});
-
-const faqEntries = [
-  {
-    question: 'Vilken laddbox är bäst i test 2026?',
-    answer:
-      'Zaptec Go har utsetts till bäst i test i flera oberoende jämförelser flera år i rad, tack vare sin kompakta design, 22 kW-kapacitet och Zaptec-appens smarta funktioner som schemaläggning och elprisoptimering. Det är också den laddbox vi oftast rekommenderar för villor.',
-  },
-  {
-    question: 'Vad är skillnaden mellan Zaptec Go och Zaptec Pro?',
-    answer:
-      'Zaptec Go är byggd för hemmet – enkel, kompakt och snabbinstallerad. Zaptec Pro är byggd för flera användare: den har RFID-identifiering, stöd för många laddpunkter på samma elanslutning och avancerad lastbalansering, vilket gör den till standardvalet för BRF:er, samfälligheter och företag.',
-  },
-  {
-    question: 'Ska jag välja Zaptec eller Easee?',
-    answer:
-      'Båda är nordiska kvalitetsmärken som vi installerar. Zaptec Go vinner de flesta oberoende tester och har mycket stabil mjukvara. Easee Charge Lite är ett prisvärt alternativ med smidig app. Står du mellan dem hjälper vi dig välja utifrån din elcentral, bil och budget.',
-  },
-  {
-    question: 'Behöver jag en laddbox med 22 kW?',
-    answer:
-      'De flesta elbilar laddar med högst 11 kW växelström, och många villor har inte effektutrymme för mer. En 22 kW-kapabel laddbox som Zaptec Go är ändå smart – den är framtidssäker och lastbalanseringen anpassar effekten automatiskt efter husets förbrukning.',
-  },
-  {
-    question: 'Vilken laddbox passar företag och BRF bäst?',
-    answer:
-      'Zaptec Pro är vårt standardval: den hanterar många laddpunkter på delad kapacitet, identifierar användare med RFID och integreras med Monta för automatisk debitering per användare. För publika miljöer och snabbladdning rekommenderar vi DC-laddare från Autel.',
-  },
-  {
-    question: 'Ingår installation när jag köper laddbox av er?',
-    answer:
-      'Ja, vi levererar alltid nyckelfärdigt – laddbox, installation av behörig elektriker och uppkoppling mot appen. Som privatperson får du 50 % Grön Teknik-avdrag på både material och arbete, draget direkt på fakturan.',
-  },
-];
-
-const faq = faqJsonLd(faqEntries);
-
-const boxes = [
-  {
-    icon: <Trophy className="w-6 h-6" />,
-    badge: 'Testvinnaren',
-    name: 'Zaptec Go',
-    price: '7 862 kr inkl. rot',
-    bestFor: 'Villa & radhus',
-    points: ['Bäst i test flera år i rad', 'Upp till 22 kW, 1- och 3-fas', 'Elprisoptimering i appen', 'Kompakt nordisk design'],
-  },
-  {
-    icon: <Building2 className="w-6 h-6" />,
-    badge: 'Proffsvalet',
-    name: 'Zaptec Pro',
-    price: 'Pris på förfrågan',
-    bestFor: 'BRF, samfällighet & företag',
-    points: ['Byggd för många laddpunkter', 'RFID & användaridentifiering', 'Avancerad lastbalansering', 'Full Monta-integration'],
-  },
-  {
-    icon: <Home className="w-6 h-6" />,
-    badge: 'Prisvärd',
-    name: 'Easee Charge Lite',
-    price: '6 995 kr inkl. rot',
-    bestFor: 'Villa med budgetfokus',
-    points: ['Lägst pris i vårt sortiment', 'Smidig app och design', 'Dynamisk lastbalansering', 'Nordiskt kvalitetsmärke'],
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    badge: 'Snabbast',
-    name: 'Autel MaxiCharger DC',
-    price: 'Pris på förfrågan',
-    bestFor: 'Publik & kommersiell laddning',
-    points: ['DC-snabbladdning', 'För publika anläggningar', 'Betalterminal möjlig', 'Drift via Monta'],
-  },
-];
-
-export default function BastaLaddboxenPage() {
-  return (
-    <ClientLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
-      />
-
-      {/* Hero */}
-      <section className="relative bg-white pt-40 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <Breadcrumbs items={[{ name: 'Bästa laddboxen 2026', href: '/basta-laddboxen' }]} variant="light" />
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-8">
-              <ShieldCheck className="w-4 h-4" />
-              Jämförelse från auktoriserad installatör
-            </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.05] mb-8">
-              Bästa{' '}
-              <span className="text-[#00b182]">laddboxen</span>{' '}
-              2026 – vi jämför det vi själva installerar.
-            </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed mb-7 max-w-2xl">
-              Vi säljer inte allt – vi har handplockat Zaptec, Easee och Autel för att de håller. Här är vår ärliga rekommendation för vilken laddbox som passar villa, förening och företag 2026.
-            </p>
-            <ArticleMeta published={PUBLISHED_DATE} modified={MODIFIED_DATE} />
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/produkter"
-                className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
-              >
-                Se alla produkter
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <a
-                href="tel:0197604290"
-                className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
-              >
-                <Phone className="w-5 h-5" />
-                019-760 42 90
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Comparison */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-4">
-            Fyra laddare – fyra olika behov
-          </h2>
-          <p className="text-slate-500 text-lg mb-16 max-w-xl">
-            &quot;Bäst&quot; beror på var och hur du laddar. Så här väljer vi åt våra kunder.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {boxes.map((b, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-100 rounded-3xl p-8 flex flex-col hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-[#00b182] shadow-sm">
-                    {b.icon}
-                  </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full">
-                    {b.badge}
-                  </span>
-                </div>
-                <h3 className="text-xl font-black text-slate-900 mb-1">{b.name}</h3>
-                <p className="text-[#00b182] font-black mb-1">{b.price}</p>
-                <p className="text-[12px] font-bold text-slate-400 uppercase tracking-widest mb-6">{b.bestFor}</p>
-                <ul className="space-y-3 flex-1">
-                  {b.points.map((p, j) => (
-                    <li key={j} className="flex items-start gap-3 text-slate-600 text-sm font-medium">
-                      <CheckCircle2 className="w-4 h-4 text-[#00b182] shrink-0 mt-0.5" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+export default function Page() {
+  return <GuidePage {...{
+  "title": "Bästa laddboxen 2026 – välj efter anläggningens behov",
+  "intro": "Den bästa laddboxen beror på fordon, antal användare, elförutsättningar och betalhantering. Jämför funktioner som faktiskt behövs i er organisation före ett produktval.",
+  "sections": [
+    {
+      "title": "AC eller DC utifrån parkeringstid",
+      "paragraphs": [
+        "AC-laddning kan passa fordon som står parkerade längre tid, till exempel på arbetsplats eller i ett föreningsgarage. DC-laddning kan vara relevant när kortare laddstopp kräver högre effekt.",
+        "Den angivna maxeffekten är inte en garanti för faktisk laddning. Fordonet, elanslutningen och konfigurationen begränsar vad anläggningen kan leverera."
+      ]
+    },
+    {
+      "title": "Jämför laddare med samma kravbild",
+      "paragraphs": [
+        "Katalogen beskriver Zaptec Go, paketet Zaptec Pro MID med bakplatta och Easee Charge Pro. Där finns separata produktsidor, specifikationer och länkar till produktunderlag. Modeller och paket ska jämföras utifrån samma kravbild.",
+        "Jämför bland annat laddtyp, önskat användningsområde, mätning och betalhantering. För paket behöver även innehåll och separata tillbehör stämmas av. Ett modellnamn är inte ett generellt kompatibilitetslöfte."
+      ]
+    },
+    {
+      "title": "Kontrollera hela betalflödet",
+      "paragraphs": [
+        "Krav på identifiering, individuell debitering och administration bör finnas med från början. Clean Charge använder Monta som betalplattform idag.",
+        "Att ett fabrikat är känt innebär inte att varje modell eller funktion stöds. Vi kontrollerar kompatibilitet och version för ert behov innan ett upplägg bekräftas."
+      ]
+    },
+    {
+      "title": "Installatören bedömer anläggningen",
+      "paragraphs": [
+        "Låt installatören bedöma elkapacitet, kabelvägar, lastbalansering och elsäkerhet. Ni avtalar installationen direkt med egen eller förmedlad installatör.",
+        "Clean Charge hjälper till med produktval, direktleverans från leverantör, betalhantering och bidragshjälp. Tillgänglighet och leveranstid bekräftas i dialog."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Vilken laddbox är bäst för vår BRF eller vårt företag?",
+      "answer": "Det avgörs av elförutsättningar, antal användare, parkeringstid och kraven på debitering. Vi hjälper med produktval och verifiering av funktioner tillsammans med era förutsättningar."
+    },
+    {
+      "question": "Är Easee Charge Lite en 22 kW-laddare?",
+      "answer": "Nej. Tillverkarens produktblad anger upp till 11 kW vid trefas TN och 7,4 kW vid enfas. Jämför alltid exakt modell och version."
+    }
+  ],
+  "sources": [
+    { "label": "Zaptec – produktblad för Zaptec Go (original)", "href": "https://help.zaptec.com/objects/sa-migration-assets/aaffa4be-5f88-4e9a-9a9e-c16298de05c7/6ca5df38770187c2cf11854d4a8e9b9fcf17e0ede3959d14592db330005d02cd.pdf" },
+    { "label": "Zaptec – produktblad för Zaptec Pro MID", "href": "https://help.zaptec.com/objects/sa-migration-assets/aaffa4be-5f88-4e9a-9a9e-c16298de05c7/8a4a72ced8e73071ff49c4ef2db962225b1c5d68dfca7266ce39afe98c95c726.pdf" },
+    { "label": "Easee – Charge Pro", "href": "https://easee.com/sv/produkter/elbilsladdare/charge-pro/" },
+    {
+      "label": "Monta – Zaptec Go",
+      "href": "https://monta.com/en/supported-charging-stations/zaptec-go/"
+    },
+    {
+      "label": "Monta – Zaptec Pro",
+      "href": "https://monta.com/en/supported-charging-stations/zaptec-pro/"
+    },
+    {
+      "label": "Easee – Charge Lite produktblad",
+      "href": "https://download.easee.com/m/edc82efb940da79/original/EN_Charge_Lite_Productsheet.pdf"
+    },
+    {
+      "label": "Autel – DH-serien",
+      "href": "https://autelenergy.com/eu/product/dh-series"
+    }
+  ],
+  "links": [
+    {
+      "label": "Modellöversikt",
+      "href": "/produkter"
+    },
+    {
+      "label": "Information för privatpersoner",
+      "href": "/privat"
+    },
+    {
+      "label": "Företag",
+      "href": "/foretag"
+    },
+    {
+      "label": "Kostnadsguide",
+      "href": "/vad-kostar-laddbox"
+    }
+  ],
+  "path": "/basta-laddboxen",
+  "dateModified": "2026-11-23"
+}} afterIntro={(
+    <section aria-labelledby="modelljamforelse" className="mt-10">
+      <h2 id="modelljamforelse" className="scroll-mt-32 text-2xl sm:text-3xl font-bold tracking-tight mb-4">
+        Jämför tre laddboxar
+      </h2>
+      <p className="max-w-3xl text-slate-600 leading-relaxed mb-5">
+        Kilowattimmar (kWh) anger hur mycket energi som har levererats. EU:s mätinstrumentdirektiv
+        (MID) ställer krav på själva mätaren. För individuell betalning behöver ni också identifiera vem som laddar och koppla
+        laddningen till rätt konto. Inför offert bekräftar vi exakt stöd för identifiering och
+        individuell betalning i Monta.
+      </p>
+      <p className="mb-2 text-sm text-slate-600 lg:hidden">
+        På smala skärmar kan ni rulla tabellen i sidled för att läsa alla kolumner.
+      </p>
+      <div role="region" aria-labelledby="modelljamforelse" tabIndex={0}
+        className="overflow-x-auto rounded-2xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+        <table className="w-full min-w-[42rem] border-collapse text-left text-sm leading-relaxed">
+          <caption className="px-4 py-3 text-left font-semibold text-slate-800">
+            Vad som ingår, hur elen mäts och vad ni behöver stämma av
+          </caption>
+          <thead className="bg-slate-50 text-slate-900">
+            <tr>
+              <th scope="col" className="px-4 py-3">Modell</th>
+              <th scope="col" className="px-4 py-3">Det här ingår</th>
+              <th scope="col" className="px-4 py-3">Energimätning och identifiering</th>
+              <th scope="col" className="px-4 py-3">Stäm av inför individuell betalning</th>
+            </tr>
+          </thead>
+          <tbody className="text-slate-600">
+            {models.map(({ name, href, included, meter, payment }) => (
+              <tr key={href} className="border-t border-slate-200 align-top">
+                <th scope="row" className="px-4 py-4 font-semibold">
+                  <Link href={href} className="inline-flex min-h-11 items-center text-brand-green-interactive underline underline-offset-4">
+                    {name}
+                  </Link>
+                </th>
+                <td className="px-4 py-4">{included}</td>
+                <td className="px-4 py-4">{meter}</td>
+                <td className="px-4 py-4">{payment}</td>
+              </tr>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Recommendation */}
-      <section className="py-24 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
-              Vår rekommendation?{' '}
-              <span className="text-[#00b182]">Den som passar din el.</span>
-            </h2>
-            <p className="text-slate-400 text-lg leading-relaxed mb-6">
-              Testvinnare i all ära – rätt laddbox avgörs av din elcentral, din bil och hur ni laddar. En villa med modern trefas har andra förutsättningar än en samfällighet med tjugo platser på delad kapacitet.
-            </p>
-            <p className="text-slate-400 text-lg leading-relaxed mb-8">
-              Därför börjar vi alltid med en kostnadsfri besiktning och rekommenderar därefter – ärligt, även när det billigare alternativet räcker. Nyfiken på vad det kostar? Läs vår{' '}
-              <Link href="/vad-kostar-laddbox" className="text-[#00b182] font-bold hover:underline">
-                prisguide för laddbox 2026
-              </Link>
-              .
-            </p>
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors"
-            >
-              Få en ärlig rekommendation
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <EditorialSources
-            sources={[
-              { label: 'Zaptec Go – produktegenskaper och effekt', href: 'https://www.zaptec.com/sv/laddningslosningar/hemmaladdning/zaptec-go' },
-              { label: 'Zaptec – dynamisk fas- och lastbalansering', href: 'https://help.zaptec.com/using-products/about-zaptec-s-dynamic-phase-and-load-balancing' },
-              { label: 'Elsäkerhetsverket – installera laddningspunkt', href: 'https://www.elsakerhetsverket.se/privatpersoner/din-elanlaggning/bygga-och-renovera/installation-av-elbilsladdare/installera-din-laddningspunkt/' },
-            ]}
-          />
-        </div>
-      </section>
-
-      <FaqSection entries={faqEntries} />
-
-      <RelatedSolutions />
-
-      {/* CTA */}
-      <section className="py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
-            Redo att välja laddbox?
-          </h2>
-          <p className="text-slate-500 text-lg mb-10">
-            Berätta hur du laddar så rekommenderar vi rätt modell – och installerar nyckelfärdigt.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
-            >
-              Skicka offertförfrågan
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href="tel:0197604290"
-              className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
-            >
-              <Phone className="w-5 h-5" />
-              Ring direkt
-            </a>
-          </div>
-        </div>
-      </section>
-    </ClientLayout>
-  );
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )} />;
 }

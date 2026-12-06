@@ -7,20 +7,20 @@ import { Building2, Building, Home, ArrowRight } from 'lucide-react';
 const SEGMENTS = [
   {
     label: 'För Företag',
-    desc: 'Laddning för anställda och besökare. Skalbar drift, automatisk debitering.',
+    desc: 'Laddning för anställda och besökare. Utrustning och betalhantering via Monta.',
     href: '/foretag',
     icon: Building2,
   },
   {
     label: 'För BRF & Fastighet',
-    desc: 'Helhetslösning för bostadsrättsföreningar och fastighetsbolag.',
+    desc: 'Utrustning och betalhantering för boende och hyresgäster.',
     href: '/fastighetsbolag',
     icon: Building,
   },
   {
-    label: 'För Villa & Radhus',
-    desc: 'Laddbox hemma med installation, lastbalansering och 50 % Grön Teknik-avdrag.',
-    href: '/privat',
+    label: 'För Samfälligheter',
+    desc: 'Laddutrustning och bidragshjälp för gemensamma parkeringar.',
+    href: '/samfallighet',
     icon: Home,
   },
 ];

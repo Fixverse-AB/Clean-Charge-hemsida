@@ -1,272 +1,109 @@
 import type { Metadata } from 'next';
-import ClientLayout from '@/app/ClientLayout';
-import Link from 'next/link';
-import { CheckCircle2, Phone, ArrowRight, Zap, Timer, Globe, ShieldCheck } from 'lucide-react';
-import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
+import Image from 'next/image';
+import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
-import RelatedSolutions from '@/components/RelatedSolutions';
-import FaqSection from '@/components/FaqSection';
-import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'DC Laddstation – Snabbladdare Publik Drift',
-  description:
-    'Clean Charge AB installerar DC-snabbladdare för publika och kommersiella anläggningar. OCPP-kompatibelt med betalning och drift. Ring 019-760 42 90 för offert.',
-  keywords: [
-    'DC laddstation installation',
-    'snabbladdare installation',
-    'publikt laddnätverk',
-    'kommersiell laddstation',
-    'snabbladdare företag',
-    'DC-laddare Sverige',
-    'CCS laddstation',
-    'laddnätverk operatör',
-  ],
-  openGraph: {
-    ...openGraphBase,
-    title: 'DC Laddstation & Snabbladdare – Clean Charge AB',
-    description: 'Installation av DC-snabbladdare för publika och kommersiella anläggningar. OCPP och betalning ingår.',
-    url: 'https://www.cleancharge.se/dc-laddstation',
-    images: openGraphImages('DC-laddstation och snabbladdare — publik drift med betalning och OCPP'),
-    type: 'website',
+  "title": "DC-laddstation för företag",
+  "description": "DC-snabbladdning kräver att effektbehov, nätanslutning, plats och betalhantering bedöms tillsammans.",
+  "alternates": {
+    "canonical": "https://www.cleancharge.se/dc-laddstation"
   },
-  alternates: { canonical: 'https://www.cleancharge.se/dc-laddstation' },
+  openGraph: { ...openGraphBase, title: "DC-laddstation för företag", description: "DC-snabbladdning kräver att effektbehov, nätanslutning, plats och betalhantering bedöms tillsammans.", url: "https://www.cleancharge.se/dc-laddstation", images: openGraphImages() },
 };
 
-const jsonLd = serviceJsonLd({
-  name: 'DC Laddstation Installation',
-  path: '/dc-laddstation',
-  description: 'Installation och drift av DC-snabbladdare för publik och kommersiell användning.',
-  serviceType: 'DC EV Fast Charging Installation',
-});
-
-const breadcrumb = breadcrumbJsonLd([
-  { name: 'DC Laddstation', path: '/dc-laddstation' },
-]);
-
-const faqEntries = [
-  {
-    question: 'Hur snabbt laddar en DC-snabbladdare?',
-    answer:
-      'En DC-snabbladdare på 50–360 kW laddar ett genomsnittligt elbilsbatteri till cirka 80 % på 20–40 minuter, beroende på laddarens effekt och bilmodell.',
-  },
-  {
-    question: 'Vilka laddstandarder och betalsätt stöds?',
-    answer:
-      'Våra DC-laddare stöder CCS och CHAdeMO och är OCPP-kompatibla. Betalning kan ske via app, kreditkort eller RFID, och systemet fungerar med nätverk som Monta, Recharge, Mer och ZapMap.',
-  },
-  {
-    question: 'Kan vi tjäna pengar på en publik laddstation?',
-    answer:
-      'Ja. Ni sätter er egen prissättning och tar betalt via app eller kort, så anläggningen kan generera intäkter från dag ett. Vi hjälper er att sätta upp intäktsmodellen och prissättningen.',
-  },
-  {
-    question: 'Vad ingår i en DC-installation?',
-    answer:
-      'Vi levererar nyckelfärdigt: behovsanalys och nätanslutningsutredning, projektering inklusive elnäts- och bygganmälan, installation av DC-laddare (50–360 kW), konfiguration i OCPP-backend, betalningslösning, skyltning, driftsättning samt fjärrövervakning och driftsupport.',
-  },
-  {
-    question: 'Var passar DC-snabbladdare bäst?',
-    answer:
-      'DC-snabbladdare passar publika parkeringar, handelsplatser, köpcentrum och motorvägsrastplatser – platser där bilar ska laddas snabbt under en kort stunds besök.',
-  },
-];
-
-const faq = faqJsonLd(faqEntries);
-
-const benefits = [
-  {
-    icon: <Timer className="w-6 h-6" />,
-    title: 'Snabbladdning 50–360 kW',
-    desc: 'DC-snabbladdare laddar ett genomsnittligt elbilsbatteri till 80% på 20–40 minuter.',
-  },
-  {
-    icon: <Globe className="w-6 h-6" />,
-    title: 'OCPP & bakåtkompatibelt',
-    desc: 'Öppet protokoll som stöds av alla större nätverk – Monta, Recharge, Mer och ZapMap.',
-  },
-  {
-    icon: <ShieldCheck className="w-6 h-6" />,
-    title: 'Betalning & intäktsmodell',
-    desc: 'Sätt upp din prissättning, ta betalt via app eller kreditkort och generera intäkter från dag ett.',
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    title: 'Komplett nyckelhantering',
-    desc: 'Vi projekterar elnätsanslutning, transformatorer och jordning – allt enligt gällande krav.',
-  },
-];
-
-const included = [
-  'Behovsanalys & nätanslutningsutredning',
-  'Projektering inkl. elnätsanmälan & bygganmälan',
-  'Installation av DC-snabbladdare (50–360 kW)',
-  'Konfiguration i OCPP-backend (Monta eller annan)',
-  'Betalningslösning (kort, app, RFID)',
-  'Skyltning och markeringar',
-  'Driftsättning & provkörning',
-  'Fjärrövervakning & driftsupport',
-];
-
-export default function DcLaddstationPage() {
-  return (
-    <ClientLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }}
-      />
-
-      {/* Hero */}
-      <section className="relative bg-white pt-40 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/30 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <Breadcrumbs items={[{ name: 'DC Laddstation', href: '/dc-laddstation' }]} variant="light" />
-            <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-8">
-              <Zap className="w-4 h-4" />
-              DC Snabbladdning – Publik & Kommersiell
-            </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.05] mb-8">
-              DC-laddstation{' '}
-              <span className="text-[#00b182]">installation</span>{' '}
-              – nyckel­färdigt.
-            </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed mb-12 max-w-2xl">
-              Clean Charge AB installerar och driftar DC-snabbladdare för publika parkeringar, handelsplatser, köpcentrum och motorvägsrastplatser. Vi tar hela ansvaret – från nätanslutning till intäktsmodell.
+export default function Page() {
+  return <OfferingPage {...{
+  "path": "/dc-laddstation",
+  "title": "DC-laddstation för företag",
+  "heading": "DC-laddstation för publika och kommersiella anläggningar",
+  "intro": "DC-snabbladdning kräver att effektbehov, nätanslutning, plats och betalhantering bedöms tillsammans. Clean Charge hjälper er med val av utrustning och offert; installationen avtalas separat med installatören.",
+  "cards": [
+    {
+      "title": "Behov före modell",
+      "text": "Beskriv fordon, trafikmönster, önskad effekt och tillgänglig nätkapacitet. Er installatör och nätägare behöver bekräfta anläggningens förutsättningar."
+    },
+    {
+      "title": "Utrustning och leverans",
+      "text": "Beskriv ert effektbehov och önskade utförande. Vi undersöker lämplig DC-utrustning och återkommer med produktunderlag. Modell, tillbehör och leveransvillkor bekräftas i offert.",
+      "href": "/kontakt?product=DC-snabbladdning#kontaktformular"
+    },
+    {
+      "title": "Betalning för laddning",
+      "text": "Monta är vår plattform idag. Vi verifierar den exakta modellen och önskade betalningsfunktioner innan ett upplägg bekräftas.",
+      "href": "/monta"
+    }
+  ],
+  "links": [
+    {
+      "label": "Publik laddning",
+      "href": "/publik"
+    },
+    {
+      "label": "Företag",
+      "href": "/foretag"
+    }
+  ]
+}}>
+    <section className="py-14 sm:py-20 bg-slate-50" aria-labelledby="ac-eller-dc">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="ac-eller-dc" className="scroll-mt-32 text-3xl sm:text-4xl font-bold tracking-tight mb-5">
+          När räcker AC och när behövs DC-snabbladdning?
+        </h2>
+        <p className="max-w-3xl text-slate-600 leading-relaxed">
+          Börja med hur många kilowattimmar varje fordon behöver fylla på till nästa körning och hur
+          länge det står parkerat. Dela energibehovet i kWh med laddtiden i timmar för att uppskatta
+          vilken genomsnittlig effekt i kW fordonet behöver, före laddförluster.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <article className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="text-xl font-bold mb-3">Servicebilar som står över natten</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Om en servicebil behöver fylla på 24 kWh på åtta timmar motsvarar det i snitt 3 kW
+              före laddförluster. Med den parkeringstiden kan AC räcka om fordonen och anläggningen
+              klarar att leverera energin innan bilarna ska ut igen.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/kontakt"
-                className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
-              >
-                Begär offert
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <a
-                href="tel:0197604290"
-                className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
-              >
-                <Phone className="w-5 h-5" />
-                019-760 42 90
-              </a>
-            </div>
-          </div>
+          </article>
+          <article className="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 className="text-xl font-bold mb-3">Korta stopp mellan arbetspass</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Behöver samma bil fylla på 24 kWh på en halvtimme krävs i snitt 48 kW före
+              laddförluster. Då kan DC vara relevant. Kontrollera vilken effekt bilen kan ta emot
+              under stoppet och hur effekten fördelas om flera fordon laddar samtidigt.
+            </p>
+          </article>
         </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="bg-slate-950 py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { value: '50–360', unit: 'kW', label: 'Effektintervall' },
-              { value: 'CCS', unit: '+ CHAdeMO', label: 'Standarder' },
-              { value: '99,5%', unit: '', label: 'Drifttid (uptime)' },
-              { value: '24/7', unit: '', label: 'Fjärrövervakning' },
-            ].map((s, i) => (
-              <div key={i}>
-                <div className="text-3xl font-black text-white">{s.value}<span className="text-[#00b182] ml-1 text-xl font-bold">{s.unit}</span></div>
-                <div className="text-slate-500 text-sm font-semibold mt-1 uppercase tracking-wider">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-4">
-            Komplett DC-lösning för er anläggning
-          </h2>
-          <p className="text-slate-500 text-lg mb-16 max-w-xl">
-            Vi har erfarenhet av allt från enstaka snabbladdare till hela laddparker med multipla DC-units.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((b, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300">
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-[#00b182] mb-6 shadow-sm">
-                  {b.icon}
-                </div>
-                <h3 className="text-lg font-black text-slate-900 mb-3">{b.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Included */}
-      <section className="py-24 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
-                Nyckelfärdigt.{' '}
-                <span className="text-[#00b182]">Redo att tjäna pengar.</span>
-              </h2>
-              <p className="text-slate-400 text-lg leading-relaxed mb-8">
-                Från tillståndsansökan och nätanslutning till betalningslösning och drift – vi levererar en komplett DC-lösning redo att generera intäkter från dag ett.
-              </p>
-              <Link
-                href="/kontakt"
-                className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors"
-              >
-                Kontakta oss
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </div>
-            <ul className="space-y-4">
-              {included.map((item, i) => (
-                <li key={i} className="flex items-center gap-4 text-slate-300 font-medium">
-                  <CheckCircle2 className="w-5 h-5 text-[#00b182] shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <FaqSection entries={faqEntries} />
-
-      <RelatedSolutions current="dc-laddstation" />
-
-      {/* CTA */}
-      <section className="py-24 bg-white">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
-            Planerar ni en publik laddanläggning?
-          </h2>
-          <p className="text-slate-500 text-lg mb-10">
-            Kontakta oss för en kostnadsfri diskussion om er specifika situation och potential.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/kontakt"
-              className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
-            >
-              Skicka offertförfrågan
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href="tel:0197604290"
-              className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
-            >
-              <Phone className="w-5 h-5" />
-              Ring direkt
-            </a>
-          </div>
-        </div>
-      </section>
-    </ClientLayout>
-  );
+        <p className="mt-6 max-w-3xl text-slate-600 leading-relaxed">
+          Räkna på hur många fordon som behöver ladda samtidigt och vilken effekt som finns kvar
+          när övrig verksamhet använder el. Er installatör verifierar elanslutning, tillgänglig
+          kapacitet och dimensionering, vid behov tillsammans med nätägaren.
+        </p>
+      </div>
+    </section>
+    <section className="py-14 sm:py-20" aria-labelledby="evlink-pro-dc-heading">
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-14 items-start">
+      <div>
+        <p className="text-sm font-bold uppercase tracking-widest text-cc-green mb-3">DC-laddning · offertprodukt</p>
+        <h2 id="evlink-pro-dc-heading" className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">Schneider Electric EVlink Pro DC 60 kW</h2>
+        <p className="text-slate-600 leading-relaxed mb-5">DC-laddstation med två CCS2-anslutningar och 5 m långa kablar. Enhetens maximala totaleffekt är 60 kW. Effektfördelningen mellan anslutningarna och faktisk laddeffekt stäms av utifrån nätkapacitet och fordon.</p>
+        <a href={`/kontakt?product=${encodeURIComponent('Schneider Electric EVlink Pro DC 60 kW')}#kontaktformular`} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-cc-green px-6 py-3 font-bold text-slate-950 hover:bg-cc-green/90 transition-colors">Begär offert på EVlink Pro DC 60 kW</a>
+        <a href="https://www.se.com/se/sv/product-range/103807887-evlink-pro-dc-60/" className="mt-3 flex min-h-11 items-center text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-slate-950">Modellinformation hos Schneider Electric</a>
+      </div>
+      <div className="space-y-6">
+        <figure>
+          <Image src="/images/products/schneider-evlink-pro-dc-60-kw.webp" alt="Schneider Electric EVlink Pro DC 60 kW med laddkablar och kabelhantering." width={1080} height={1080} sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 767px) 420px, (max-width: 1023px) 45vw, 420px" className="mx-auto h-auto w-full max-w-[420px] object-contain" />
+          <figcaption className="mt-3 text-sm text-slate-600 leading-relaxed">Bilden visar kabelhantering som tillval.</figcaption>
+        </figure>
+      <div className="rounded-3xl bg-slate-50 p-6 sm:p-8">
+        <h3 className="text-xl font-bold tracking-tight mb-5">Utförande och förutsättningar</h3>
+        <dl className="space-y-4 text-sm">
+          <div className="flex flex-wrap justify-between gap-2 border-b border-slate-200 pb-4"><dt className="text-slate-600">Anslutningar</dt><dd className="font-semibold text-slate-900">Två CCS2</dd></div>
+          <div className="flex flex-wrap justify-between gap-2 border-b border-slate-200 pb-4"><dt className="text-slate-600">Maximal totaleffekt</dt><dd className="font-semibold text-slate-900">60 kW för enheten</dd></div>
+          <div className="flex flex-wrap justify-between gap-2"><dt className="text-slate-600">Kabellängd</dt><dd className="font-semibold text-slate-900">5 m</dd></div>
+        </dl>
+        <p className="mt-6 text-slate-600 leading-relaxed">Nätkapacitet, effektfördelning, montage, betalflöde, eventuell kortterminal och leveranstid stäms av i offert. Modellen listas av Monta; stödet för valt betalflöde och eventuell kortterminal behöver bekräftas för exakt utförande.</p>
+      </div>
+      </div>
+    </div>
+  </section></OfferingPage>;
 }

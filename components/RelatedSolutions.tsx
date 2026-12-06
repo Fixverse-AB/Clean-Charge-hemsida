@@ -25,7 +25,7 @@ const LINKS: Record<SolutionKey, SolutionLink> = {
   privat: {
     title: 'Ladda hemma',
     href: '/privat',
-    desc: 'Laddbox för villa och radhus – nyckelfärdigt med 50% Grön Teknik-avdrag.',
+    desc: 'Information för privatpersoner och support för befintliga kunder.',
   },
   foretag: {
     title: 'Laddbox för företag',
@@ -50,7 +50,7 @@ const LINKS: Record<SolutionKey, SolutionLink> = {
   'dc-laddstation': {
     title: 'DC-snabbladdning',
     href: '/dc-laddstation',
-    desc: 'Snabbladdare 50–360 kW för publika och kommersiella anläggningar.',
+    desc: 'Utrustning för DC-laddning. Modell och förutsättningar bedöms i dialog.',
   },
   monta: {
     title: 'Smart laddning med Monta',
@@ -65,7 +65,7 @@ const LINKS: Record<SolutionKey, SolutionLink> = {
   'hela-sverige': {
     title: 'Laddning i hela Sverige',
     href: '/hela-sverige',
-    desc: 'Vi levererar och driftar nationellt – er lokala elektriker installerar.',
+    desc: 'Utrustning och betalhantering nationellt. Installation avtalas direkt med installatören.',
   },
   'lastbalansering-laddbox': {
     title: 'Guide: Lastbalansering',
@@ -111,7 +111,7 @@ export default function RelatedSolutions({ current }: { current?: SolutionKey })
           Utforska fler lösningar
         </h2>
         <p className="text-slate-500 text-lg mb-12 max-w-xl">
-          Vi täcker hela kedjan – hitta laddlösningen eller guiden som passar ditt behov.
+          Hitta utrustning, betalhantering och kunskap som passar organisationens behov.
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {items.map((item) => (

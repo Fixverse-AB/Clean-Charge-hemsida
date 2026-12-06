@@ -30,9 +30,7 @@ export default function IntegritetspolicyPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <div className="pt-32">
-        <PrivacyPolicySection />
-      </div>
+      <PrivacyPolicySection />
       <RelatedSolutions />
     </ClientLayout>
   );

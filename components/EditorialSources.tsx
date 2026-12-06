@@ -17,7 +17,7 @@ export default function EditorialSources({ sources }: { sources: Source[] }) {
         </h2>
       </div>
       <p className="text-slate-600 leading-relaxed mb-5 max-w-3xl">
-        Guiden bygger på vår praktiska erfarenhet av laddinstallationer och uppgifter från följande primärkällor.
+        Läs de tekniska uppgifterna och aktuella villkoren hos följande primärkällor.
       </p>
       <ul className="grid sm:grid-cols-2 gap-3">
         {sources.map((source) => (

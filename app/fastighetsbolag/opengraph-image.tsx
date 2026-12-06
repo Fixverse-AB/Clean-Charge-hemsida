@@ -8,6 +8,6 @@ export default async function Image() {
   return createOgImage({
     title: 'Laddbox för BRF & fastighet.',
     subtitle:
-      'Projektering, installation och individuell debitering – nyckelfärdigt.',
+      'Laddutrustning, betalhantering via Monta och bidragshjälp.',
   });
 }

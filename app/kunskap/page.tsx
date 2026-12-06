@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BadgePercent, Calculator, Trophy, Building2, BriefcaseBusiness, Home, Gauge, CreditCard } from 'lucide-react';
+import Image from 'next/image';
 import ClientLayout from '@/app/ClientLayout';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { breadcrumbJsonLd, SITE_URL } from '@/lib/jsonld';
@@ -26,60 +26,59 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: '/ratt-till-laddpunkt-brf',
+    title: 'Rätt till laddpunkt i BRF – checklista för styrelsen',
+    description: 'Ta emot en boendes begäran: avtal, tekniskt underlag, kostnadsansvar och beslut.',
+    label: 'Styrelseguide',
+  },
+  {
     href: '/laddbox-brf',
     title: 'Laddbox till BRF',
     description: 'Lastbalansering, individuell debitering och underlag till styrelsen.',
     label: 'BRF-guide',
-    icon: Building2,
   },
   {
     href: '/projektexempel-brf-laddning',
     title: 'Projektexempel: BRF med 20 platser',
     description: 'Så kan effekt, stegvis utbyggnad, lastbalansering och debitering planeras tillsammans.',
     label: 'Projektexempel',
-    icon: Building2,
   },
   {
     href: '/lastbalansering-laddbox',
     title: 'Lastbalansering för laddbox',
     description: 'Så används fastighetens tillgängliga effekt smartare mellan en eller flera laddpunkter.',
     label: 'Teknikguide',
-    icon: Gauge,
   },
   {
     href: '/individuell-debitering-laddbox',
     title: 'Individuell debitering av laddbox',
-    description: 'Så fungerar användaridentifiering, mätning, prissättning och automatiserad betalning.',
+    description: 'Användare, mätning och betalhantering via Monta.',
     label: 'Driftguide',
-    icon: CreditCard,
   },
   {
     href: '/vad-kostar-laddbox',
     title: 'Vad kostar en laddbox 2026?',
-    description: 'Riktpriser för villa, BRF, samfällighet, företag och DC-snabbladdning.',
+    description: 'Kostnadsposter och offertunderlag för utrustning, installation och betalhantering.',
     label: 'Prisguide',
-    icon: Calculator,
   },
   {
     href: '/ladda-bilen-bidrag',
     title: 'Ladda bilen-bidraget 2026',
-    description: 'Stödnivåer, krav och ansökningsprocess för företag och föreningar.',
+    description: 'Bidragsbedömning, rätt ansökningsordning och hjälp med underlag.',
     label: 'Bidragsguide',
-    icon: BadgePercent,
   },
   {
     href: '/basta-laddboxen',
     title: 'Bästa laddboxen för ditt behov',
-    description: 'Vår praktiska jämförelse av Zaptec, Easee och Autel för olika miljöer.',
+    description: 'Jämför behov, laddeffekt, montering och önskat betalupplägg.',
     label: 'Jämförelse',
-    icon: Trophy,
   },
 ];
 
 const audiences = [
-  { href: '/privat', title: 'Villa & radhus', description: 'Laddbox hemma med Grön Teknik-avdrag.', icon: Home },
-  { href: '/fastighetsbolag', title: 'BRF & fastighet', description: 'Skalbar laddning och individuell debitering.', icon: Building2 },
-  { href: '/foretag', title: 'Företag', description: 'Laddning för anställda, besökare och fordonsflottor.', icon: BriefcaseBusiness },
+  { href: '/privat', title: 'Villa & radhus', description: 'Information och support för befintliga privatkunder.' },
+  { href: '/fastighetsbolag', title: 'BRF & fastighet', description: 'Skalbar laddning och individuell debitering.' },
+  { href: '/foretag', title: 'Företag', description: 'Laddning för anställda, besökare och fordonsflottor.' },
 ];
 
 const breadcrumb = breadcrumbJsonLd([{ name: 'Kunskapsbank', path: '/kunskap' }]);
@@ -107,71 +106,16 @@ export default function KnowledgePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
 
-      <section className="relative bg-white pt-40 pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="max-w-4xl">
-            <Breadcrumbs items={[{ name: 'Kunskapsbank', href: '/kunskap' }]} variant="light" />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
-              Kunskap från laddprojekt
-            </p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
-              Guider som gör valet av <span className="text-[#00b182]">laddbox</span> enklare.
-            </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl">
-              Här samlar vi faktagranskade råd och tydligt märkta projektexempel om pris, stöd, installation, lastbalansering, debitering och produktval för hem, föreningar och företag.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-white" aria-labelledby="guides-heading">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 id="guides-heading" className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-4">
-            Våra guider och projektexempel
-          </h2>
-          <p className="text-lg text-slate-500 mb-14 max-w-2xl">
-            Börja med frågan du vill lösa. Varje sida leder vidare till rätt lösning och rådgivning.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {guides.map(({ href, title, description, label, icon: Icon }) => (
-              <article key={href} className="flex flex-col bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-colors">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-[#00b182]" aria-hidden="true" />
-                  </div>
-                  <span className="text-[11px] font-black uppercase tracking-widest text-emerald-700">{label}</span>
-                </div>
-                <h3 className="text-2xl font-black text-slate-900 tracking-tight mb-4">{title}</h3>
-                <p className="text-slate-600 leading-relaxed mb-8 flex-grow">{description}</p>
-                <Link href={href} className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider text-[#00b182]">
-                  Läs mer <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-slate-50 border-y border-slate-100" aria-labelledby="audiences-heading">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 id="audiences-heading" className="text-4xl font-black text-slate-900 tracking-tighter mb-12">
-            Eller välj efter ert behov
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {audiences.map(({ href, title, description, icon: Icon }) => (
-              <Link key={href} href={href} className="group bg-white border border-slate-200 rounded-3xl p-7 hover:border-[#00b182]/40 hover:shadow-lg transition-all">
-                <Icon className="w-7 h-7 text-[#00b182] mb-5" aria-hidden="true" />
-                <h3 className="text-xl font-black text-slate-900 mb-2">{title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed mb-5">{description}</p>
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-[#00b182]">
-                  Se lösningen <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <section className="pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20 bg-white"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <Breadcrumbs items={[{ name: 'Kunskapsbank', href: '/kunskap' }]} />
+        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-center"><div><h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl font-[800] tracking-tighter leading-[1.05] mb-6">Guider som gör valet av laddbox enklare.</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">Börja med frågan ni behöver lösa. Här finns underlag för produktval, laddprojekt, betalhantering och bidragsbedömning.</p></div><figure><div className="relative aspect-[16/10] lg:aspect-[6/5] overflow-hidden rounded-[1.5rem] sm:rounded-[2.5rem]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Miljöbild med elbil, kabel och laddstolpe vid en byggnad" fill priority sizes="(max-width: 1023px) 95vw, 43vw" className="object-cover object-[45%_50%]" /></div></figure></div>
+      </div></section>
+      <section className="pb-14 sm:pb-20" aria-labelledby="guides-heading"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="guides-heading" className="text-3xl sm:text-4xl font-bold tracking-tight mb-8 sm:mb-11">Våra guider och projektexempel</h2>
+        <div className="grid md:grid-cols-2 gap-x-10 lg:gap-x-20">{guides.map(({href,title,description,label}) => <article key={href} className="border-t border-slate-200 py-6 sm:py-7"><p className="text-sm font-semibold text-brand-green-interactive mb-3">{label}</p><h3 className="text-2xl font-bold tracking-tight mb-3"><Link href={href} className="hover:text-brand-green-interactive">{title}</Link></h3><p className="text-slate-600 leading-relaxed max-w-lg">{description}</p><Link href={href} className="inline-flex min-h-11 items-center mt-2 font-semibold text-brand-green-interactive underline underline-offset-4" aria-label={`Läs ${title}`}>Läs guiden</Link></article>)}</div>
+      </div></section>
+      <section className="bg-[#003dff] text-white py-12 sm:py-16"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-[1.2fr_1fr] gap-7 lg:gap-16 items-center"><div><h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.08] mb-5">Betalningen är en del av laddlösningen.</h2><p className="text-blue-50 leading-relaxed max-w-xl">Vilka ska ladda och vem ska betala? Clean Charge hjälper er med betalhantering via Monta. Vi stämmer av modell, funktioner och avtal för er anläggning.</p></div><div className="md:justify-self-end"><Link href="/monta" className="focus-on-dark inline-flex min-h-[52px] items-center rounded-full bg-white text-[#003dff] px-6 py-3 font-bold hover:bg-blue-50">Betallösning med Monta</Link></div></div></section>
+      <section className="py-14 sm:py-20" aria-labelledby="audiences-heading"><div className="container mx-auto max-w-7xl px-4 sm:px-6"><h2 id="audiences-heading" className="text-3xl sm:text-4xl font-bold tracking-tight mb-8">Utgå från er situation.</h2><div className="grid md:grid-cols-3 gap-8 lg:gap-12">{audiences.map(({href,title,description}) => <div key={href} className="border-t border-slate-200 pt-5"><h3 className="text-xl font-bold mb-3">{title}</h3><p className="text-slate-600 leading-relaxed mb-3">{description}</p><Link href={href} className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold underline underline-offset-4">Läs mer för er</Link></div>)}</div></div></section>
     </ClientLayout>
   );
 }

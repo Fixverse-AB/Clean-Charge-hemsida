@@ -1,223 +1,66 @@
-'use client';
-
-import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Globe, Zap, CreditCard, ArrowLeft, Check } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
-const MontaHubSection: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  return (
-    <div className="bg-white font-monta animate-in fade-in duration-500">
-      
-      {/* Hero Section */}
-      <section className="relative bg-[#003DFF] text-white py-32 overflow-hidden">
-        <div className="absolute top-0 right-0 w-2/3 h-full bg-white/5 rounded-l-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-2/3 bg-cc-green/20 rounded-tr-full blur-3xl pointer-events-none"></div>
-
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <Breadcrumbs items={[{ name: 'Monta & IT-drift', href: '/monta' }]} variant="dark" />
-          <Link
-            href="/"
-            className="group flex items-center space-x-2 text-blue-200 hover:text-white mb-8 transition-colors text-sm font-bold uppercase tracking-widest"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Tillbaka till start</span>
-          </Link>
-
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <div className="inline-flex items-center space-x-3 bg-white/10 border border-white/20 px-5 py-2 rounded-full backdrop-blur-md">
-                <Image
-                  src="/images/brand/monta-logo.svg"
-                  alt="Monta-logotyp"
-                  width={80}
-                  height={16}
-                  unoptimized
-                  className="h-4 w-auto brightness-0 invert"
-                />
-                <span className="text-[12px] font-bold uppercase tracking-widest border-l border-white/20 pl-3">Powered by Clean Charge</span>
-              </div>
-              
-              <h1 className="text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter leading-tight">
-                Monta – operativsystemet <br />
-                <span className="text-blue-300">för din laddbox.</span>
-              </h1>
-              
-              <p className="text-base sm:text-xl text-blue-100 font-medium leading-relaxed max-w-xl">
-                Monta Hub är mer än bara en app. Det är plattformen som kopplar ihop din laddbox med energimarknaden, betalsystem och hela Europas laddnätverk.
-              </p>
-            </div>
-
-            <div className="relative">
-              <div className="relative z-10 rounded-[1.5rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-2 sm:border-4 border-white/10 aspect-video group">
-                <Image
-                  src="/images/brand/Charge_2.png"
-                  alt="Monta-appens dashboard för elbilsladdning"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#003DFF]/80 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8">
-                  <div className="bg-white/10 backdrop-blur-md p-3 sm:p-6 rounded-xl sm:rounded-3xl border border-white/20">
-                    <div className="flex justify-between items-end gap-4">
-                      <div>
-                        <p className="text-blue-200 text-[12px] sm:text-xs font-bold uppercase tracking-widest mb-1">Status</p>
-                        <p className="text-white font-black text-base sm:text-2xl">SmartCharge Aktiv</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-blue-200 text-[12px] sm:text-xs font-bold uppercase tracking-widest mb-1">Sparat idag</p>
-                        <p className="text-cc-green font-black text-base sm:text-2xl">-42 kr</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+export default function MontaHubSection() {
+  return <div className="bg-white">
+    <section className="bg-[#003dff] text-white pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <Breadcrumbs items={[{ name: 'Betallösning med Monta', href: '/monta' }]} variant="dark" />
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-9 lg:gap-14 items-center">
+          <div>
+            <Image src="/images/brand/monta-logo.svg" alt="Monta" width={164} height={49} unoptimized className="h-9 sm:h-11 w-auto brightness-0 invert mb-7" />
+            <h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl font-[800] tracking-tighter leading-[1.05] mb-6">Betalning för laddning.<br />Med Monta.</h1>
+            <p className="text-base sm:text-lg text-white leading-relaxed mb-7 max-w-lg">Clean Charge är er kontakt för betalhanteringen. Monta är plattformen vi använder idag för användare, tariffer och debitering av laddningen. Exempel från Monta Charge. Funktioner och tillgång beror på ert avtal och vald utrustning.</p>
+            <Link href="/kontakt?arende=monta#kontaktformular" className="focus-on-dark inline-flex min-h-[52px] items-center rounded-full bg-white text-[#003dff] px-6 sm:px-7 py-3 font-bold text-sm sm:text-base hover:bg-blue-50">Prata med oss om betalhantering</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Feature Grid */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-4 sm:px-6 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-20">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-800 uppercase tracking-tight mb-4 sm:mb-6">Varför välja Monta?</h2>
-            <p className="text-slate-500 text-base sm:text-lg font-medium">Vi integrerar Monta som standard i våra installationer för att ge dig full frihet och kontroll.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-            {[
-              {
-                icon: Zap,
-                color: "bg-yellow-400",
-                title: "SmartCharge",
-                desc: "Ställ in när bilen ska vara färdigladdad. Monta sköter resten och laddar automatiskt när elpriset är som lägst på dygnet."
-              },
-              {
-                icon: Globe,
-                color: "bg-blue-400",
-                title: "Roaming",
-                desc: "Få tillgång till över 500 000 publika laddpunkter i Europa direkt i appen. En app för hemma och borta."
-              },
-              {
-                icon: CreditCard,
-                color: "bg-purple-400",
-                title: "Betalning & Terminaler",
-                desc: "Vi erbjuder fysiska kortläsare för drop-in laddning, samt fullt stöd för Apple Pay och Google Pay i appen."
-              }
-            ].map((feat, i) => (
-              <div key={i} className="bg-white p-6 sm:p-10 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div className={`w-14 h-14 ${feat.color} rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg`}>
-                  <feat.icon className="w-7 h-7" />
-                </div>
-                <h3 className="text-xl font-black text-slate-900 mb-4">{feat.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{feat.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* For BRF/Companies - Monta Style */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <div className="bg-[#020817] rounded-[1.5rem] sm:rounded-[3rem] p-6 sm:p-12 md:p-24 text-white relative overflow-hidden">
-            {/* Background Gradient */}
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#003DFF]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-            
-            <div className="grid lg:grid-cols-2 gap-10 sm:gap-20 relative z-10 items-center">
-              <div>
-                <h2 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 sm:mb-8 leading-[1.1] tracking-tight">
-                  Full kontroll på <br/>flottan.
-                </h2>
-                
-                <p className="text-slate-400 text-base sm:text-lg mb-8 sm:mb-12 leading-relaxed max-w-lg">
-                  För BRF:er och företag erbjuder Monta en kraftfull portal. Hantera användare, sätt priser och få automatiska utbetalningar utan manuell handpåläggning.
-                </p>
-                
-                <ul className="space-y-3 sm:space-y-5 mb-8 sm:mb-12">
-                  {[
-                    "Automatisk debitering av medlemmar",
-                    "Fysiska kortterminaler för gäster",
-                    "Dynamisk prissättning (Spotpris + påslag)",
-                    "Gästbetalning via QR-kod"
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-center space-x-4 group">
-                      <div className="w-5 h-5 flex items-center justify-center rounded-full border border-[#00C28A]/30 text-[#00C28A] group-hover:bg-[#00C28A] group-hover:text-[#020817] transition-all">
-                        <Check className="w-3 h-3" />
-                      </div>
-                      <span className="font-bold text-slate-300 group-hover:text-white transition-colors">{item}</span>
-                    </li>
-                  ))}
-                  <li className="flex items-center space-x-4 group">
-                      <div className="w-5 h-5 flex items-center justify-center rounded-full border border-[#00C28A]/30 text-[#00C28A] group-hover:bg-[#00C28A] group-hover:text-[#020817] transition-all">
-                        <Check className="w-3 h-3" />
-                      </div>
-                      <span className="font-bold text-slate-300 group-hover:text-white transition-colors">Lastbalansering i molnet</span>
-                  </li>
-                </ul>
-
-                <Link 
-                  href="/foretag"
-                  className="inline-block bg-[#00C28A] text-[#020817] px-8 sm:px-10 py-4 sm:py-5 rounded-full font-black uppercase tracking-widest hover:bg-white transition-all transform hover:scale-105 shadow-xl hover:shadow-[#00C28A]/20 text-sm sm:text-base"
-                >
-                  Läs mer för Företag
-                </Link>
-              </div>
-
-              <div className="relative group">
-                <div className="relative z-10 p-2 bg-gradient-to-b from-slate-700 to-slate-900 rounded-[2.8rem] shadow-2xl">
-                    <div className="rounded-[2.5rem] overflow-hidden bg-[#0a0f1c] border border-slate-800">
-                      <Image
-                        src="/images/brand/Charge_1.png"
-                        alt="Monta admin-dashboard för drift av laddstationer"
-                        width={600}
-                        height={400}
-                        className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                </div>
-                
-                {/* Floating badge aligned to screenshot */}
-                <div className="absolute top-6 right-6 z-20 bg-[#00C28A] text-[#020817] px-4 py-2 rounded-lg font-black text-[12px] uppercase tracking-wider shadow-lg animate-pulse">
-                  Live Dashboard
-                </div>
-              </div>
+          <figure className="min-w-0">
+            <div className="relative aspect-[6/5] lg:aspect-square overflow-hidden rounded-[28px] ">
+              <Image src="/images/brand/Charge_2.png" alt="Exempel från Monta Charge-appen med laddning och betalning i mobilen" fill priority sizes="(max-width: 1023px) 190vw, 95vw" className="object-cover object-right origin-right scale-[1.45] lg:scale-[1.2]" />
             </div>
-          </div>
+          </figure>
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 bg-slate-50 border-t border-slate-200 text-center">
-        <div className="container mx-auto px-4 sm:px-6 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 mb-6 sm:mb-8 uppercase tracking-tight">Redo att komma igång?</h2>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-                <Link 
-                    href="/produkter"
-                    className="inline-block bg-[#003DFF] text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:bg-slate-900 transition-all shadow-xl hover:shadow-blue-900/20"
-                >
-                    Se kompatibla boxar
-                </Link>
-                <a 
-                    href="https://monta.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block bg-white text-slate-900 border-2 border-slate-200 px-10 py-5 rounded-full font-black uppercase tracking-widest hover:border-slate-900 transition-all"
-                >
-                    Besök Monta.com
-                </a>
-            </div>
+      </div>
+    </section>
+    <section id="pris-och-betalning" aria-labelledby="monta-upplagg" className="scroll-mt-32 bg-white py-14 text-slate-900 sm:py-20">
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="monta-upplagg" className="max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
+          Pris och betalning för BRF och arbetsplatser
+        </h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          En behörig administratör kan sätta olika laddpriser för medlemmar och andra förare i Monta.
+          Laddpunktens åtkomst avgör vilka som kan använda den.
+        </p>
+        <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-12">
+          <article className="border-t border-slate-300 pt-6">
+            <h3 className="text-xl font-bold mb-3">För en BRF</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Samla de boende som ska ladda i en prisgrupp och ge dem ett fast pris per kWh.
+              Om föreningen även erbjuder publik laddning kan förare som inte är medlemmar i
+              anläggningens Monta-konto få ett separat publikt pris.
+            </p>
+          </article>
+          <article className="border-t border-slate-300 pt-6">
+            <h3 className="text-xl font-bold mb-3">För en arbetsplats</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Lägg personal som betalar för sin laddning i en egen prisgrupp. Bestäm vilka laddpunkter
+              personalen får använda och vem som står för kostnaden när verksamhetens fordon laddas.
+            </p>
+          </article>
         </div>
-      </section>
-    </div>
-  );
-};
-
-export default MontaHubSection;
+        <p className="mt-8 max-w-3xl text-slate-600 leading-relaxed">
+          Vi stämmer av åtkomst, identifiering, betalsätt och uppföljning för just er anläggning.
+          Modell, version, kommunikation och önskade funktioner kontrolleras innan upplägget bekräftas.
+        </p>
+        <a href="https://monta.com/help/en_US/monta-hub-charge-points-pricing-access/price-groups-ev-drivers" className="mt-3 inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">
+          Så fungerar prisgrupper enligt Monta
+        </a>
+      </div>
+    </section>
+    <section className="bg-[#f5f5f7] py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-9 lg:gap-20">
+      <div><h2 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.08] mb-6">Har ni redan laddare?</h2><p className="text-slate-600 leading-relaxed max-w-lg mb-5">Skicka exakt modell, version och ert nuvarande upplägg. Vi undersöker vad som är möjligt innan vi bekräftar kompatibilitet eller ett plattformsbyte.</p><Link href="/kontakt?arende=monta#kontaktformular" className="inline-flex min-h-12 items-center rounded-full bg-brand-green-interactive text-white px-6 py-3 font-bold hover:bg-[#00664c]">Gå igenom er anläggning</Link></div>
+      <div className="border-t border-slate-300 pt-6 lg:pt-0 lg:border-t-0"><h3 className="text-xl font-bold mb-4">Ta med till samtalet</h3><ul className="space-y-0">{['Fabrikat, modell, version och antal laddpunkter.', 'Vilka som ska få ladda och önskat betalningsansvar.', 'Befintlig operatör, kommunikation och kontaktperson.'].map(item => <li key={item} className="border-b border-slate-300 py-4 text-slate-700 leading-relaxed">{item}</li>)}</ul></div>
+    </div></section>
+    <section className="py-12 sm:py-16"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 lg:gap-16"><div><h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Produktval och installation</h2><p className="text-slate-600 leading-relaxed">Vi hjälper er med utrustningen och betalhanteringen. Installation avtalas direkt med er egen eller förmedlade installatör.</p><Link href="/produkter" className="inline-flex min-h-11 items-center mt-3 font-semibold text-brand-green-interactive underline underline-offset-4">Se modellöversikten</Link></div><div><h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Fördjupa er hos Monta</h2><p className="text-slate-600 leading-relaxed mb-2">Montas plattform omfattar flera produkter och tjänster. Det betyder inte att allt ingår i Clean Charges upplägg.</p><a href="https://monta.com/en/supported-charging-stations/" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Montas lista över laddare</a><br /><a href="https://monta.com/en/products/hub-charge-point-management-system/" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Läs om Monta Hub hos Monta</a></div></div></section>
+  </div>;
+}

@@ -161,7 +161,7 @@ export default function CookieBanner() {
               <CategoryRow
                 icon={<Settings className="w-5 h-5" />}
                 title="Inställningar"
-                description="Sparar dina visningsval (t.ex. om du valt att stänga miljörapporten)."
+                description="Sparar dina val för webbplatsens visning när en funktion använder valfria inställningar."
                 checked={preferences}
                 onChange={setPreferences}
               />

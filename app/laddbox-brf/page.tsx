@@ -21,7 +21,7 @@ import ArticleMeta from '@/components/ArticleMeta';
 import EditorialSources from '@/components/EditorialSources';
 
 const PUBLISHED_DATE = '2026-08-17';
-const MODIFIED_DATE = '2026-08-17';
+const MODIFIED_DATE = '2026-11-04';
 
 export const metadata: Metadata = {
   title: 'Laddbox till BRF – Lastbalansering & Debitering',
@@ -77,22 +77,22 @@ const faqEntries = [
   {
     question: 'Hur betalar medlemmarna för sin egen laddning?',
     answer:
-      'Varje användare identifieras (app eller RFID) och Monta debiterar den faktiska förbrukningen. Föreningen slipper dela elkostnaden schablonmässigt, och den som inte har elbil betalar inte för andras laddning.',
+      'Vi går igenom identifiering, tariffer och individuell debitering via Monta. Tillgängliga funktioner, mätning och villkor beror på exakt modell, version och avtal. Föreningen beslutar om kostnadsfördelningen.',
   },
   {
     question: 'Kan vi börja med några platser och bygga ut senare?',
     answer:
-      'Ja. Det vanliga är att förbereda stammar och lastbalansering för fler platser än ni sätter första året. Då blir nästa etapp en ny laddare på befintlig infrastruktur, inte en ny elentreprenad.',
+      'Planera möjliga framtida etapper med installatören från början. Vad som kan återanvändas beror på dimensionering, valda produkter och framtida behov. En utbyggnad är inte garanterat möjlig utan ytterligare elarbete.',
   },
   {
     question: 'Vilken laddbox passar BRF bäst?',
     answer:
-      'Zaptec Pro är vårt standardval i föreningsgarage: den är byggd för många laddpunkter på delad kapacitet, har RFID och går att koppla mot Monta för debitering. Easee och Autel används när förutsättningarna kräver det. Villa-boxar som Zaptec Go är sällan rätt i ett gemensamt garage.',
+      'Utgå från antal platser, elförutsättningar och önskad betalhantering. Katalogen innehåller bland annat paketet Zaptec Pro MID med bakplatta och Easee Charge Pro. Vi hjälper er att kontrollera exakt version och Monta-stöd innan produktvalet bekräftas.',
   },
   {
     question: 'Kan BRF:en få Ladda bilen-bidrag?',
     answer:
-      'För laddpunkter till boende och medlemmar söks Ladda bilen på samma sätt som tidigare. Sätter föreningen däremot laddare för lokalhyresgäster eller andra externa användare räknas den som företag, och då gäller de nya 2026-reglerna med ansökan före installation. Läs vår bidragsguide för nivåerna.',
+      'Villkoren beror på organisation och vilka som ska ladda. Vi hjälper med bidragsbedömning, underlag, ansökan och uppföljning; Naturvårdsverket beslutar. Stäm av reglerna innan bindande köp, särskilt vid ekonomisk verksamhet.',
   },
   {
     question: 'Vad behöver styrelsen för att fatta beslut?',
@@ -114,11 +114,11 @@ const steps = [
   },
   {
     title: 'Bidrag och installation',
-    desc: 'Ansökan där den krävs, sedan installation av behörig elektriker. Huvudkontoret sitter i Örebro – montaget görs av vårt nätverk på plats.',
+    desc: 'Kontrollera ansökningsordningen före bindande köp. Installation avtalas direkt med föreningens egen eller förmedlade installatör.',
   },
   {
     title: 'Debitering och drift',
-    desc: 'Monta kopplas på, medlemmarna loggar in, och ni har en kontakt om något strular. Inte tre leverantörer att jaga.',
+    desc: 'Vi kontrollerar Monta-stöd för vald utrustning och stämmer av debitering och support enligt överenskommelse. Installatören ansvarar för elarbetet.',
   },
 ];
 
@@ -194,7 +194,7 @@ export default function LaddboxBrfPage() {
               <ShieldCheck className="w-4 h-4" />
               Guide för styrelser och fastighetsägare
             </div>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.05] mb-8">
+            <h1 className="text-[clamp(2rem,9.75vw,2.375rem)] md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.05] mb-8">
               Laddbox till{' '}
               <span className="text-[#00b182]">BRF</span>
               {' '}– lastbalansering, debitering och bidrag.
@@ -258,18 +258,22 @@ export default function LaddboxBrfPage() {
             <span className="text-[#00b182]">inte en extragrej.</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed mb-6 max-w-3xl">
-            Tio platser à 11 kW är 110 kW. De flesta föreningsgarage har inte den marginalen mot hiss, tvättstuga och lägenheter. Utan lastbalansering tvingas ni antingen bygga ut abonnemanget i onödan, eller sätta så få laddare att kön aldrig tar slut.
+            Laddarna delar elkapacitet med fastighetens övriga förbrukning. Installatören behöver bedöma hur mycket effekt som finns tillgänglig och hur laddningen ska dimensioneras. Lastbalansering kan vara en del av lösningen.
           </p>
           <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-3xl">
-            Dynamisk lastbalansering läser av fastighetens förbrukning och ger bilarna det som blir över – mer på natten, mindre när spisen och hissen går. Zaptec Pro är byggd för just det, med flera laddpunkter på samma anslutning.
+            Dynamisk lastbalansering använder mätning för att anpassa laddningen till tillgänglig effekt. Exakt laddare, mätutrustning och integration måste kontrolleras tillsammans; stödet kan skilja mellan modeller och versioner.
           </p>
           <Link
             href="/basta-laddboxen"
             className="inline-flex items-center gap-3 text-[#00b182] font-black text-sm uppercase tracking-wider hover:gap-4 transition-all"
           >
-            Zaptec Pro jämfört med Easee och Autel
+            Så jämför ni laddare för anläggningen
             <ArrowRight className="w-4 h-4" />
           </Link>
+          <div className="mt-5 flex flex-wrap gap-6">
+            <Link href="/produkter/zaptec-pro-mid" className="focus-on-dark inline-flex min-h-11 items-center text-white font-semibold underline">Zaptec Pro MID med bakplatta</Link>
+            <Link href="/produkter/easee-charge-pro" className="focus-on-dark inline-flex min-h-11 items-center text-white font-semibold underline">Easee Charge Pro</Link>
+          </div>
         </div>
       </section>
 
@@ -284,7 +288,7 @@ export default function LaddboxBrfPage() {
                 Om elen till garaget går på föreningens abonnemang utan mätning per användare betalar den utan elbil för grannens pendling. Det är det vanligaste skälet till att stämmor säger nej.
               </p>
               <p className="text-slate-600 text-lg leading-relaxed mb-8">
-                Med Monta identifieras varje medlem och faktureras för sin förbrukning. Föreningen ser driftstatus, ni slipper manuella avläsningar, och gästladdning kan slås på senare utan att bygga om.
+                Med rätt utrustning och konfiguration kan Monta hantera användare och individuell debitering. Funktioner och eventuella framtida ändringar behöver kontrolleras för den valda modellen.
               </p>
               <Link
                 href="/monta"
@@ -299,7 +303,7 @@ export default function LaddboxBrfPage() {
                 Bidraget är inte samma som för villa
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed mb-6">
-                Privatpersoner har Grön Teknik. BRF söker Ladda bilen. För laddpunkter till boende gäller i stort sett samma ansökan som tidigare. Sätter ni laddare för lokalhyresgäster eller externa användare räknas föreningen som företag – då måste ansökan in <strong>före</strong> installationen, med stöd 20–50 % beroende på storlek och max 15 000 kr per laddpunkt.
+                Ladda bilen för organisationer är skilt från privatpersoners grön teknik. Villkoren beror på organisationen och vilka som ska använda laddarna. Vid ekonomisk verksamhet ska ansökan komma in före påbörjad åtgärd; bindande avtal får inte tecknas före ansökan enligt Naturvårdsverkets FAQ.
               </p>
               <p className="text-slate-600 text-lg leading-relaxed mb-8">
                 Vi tar fram kalkylen ni skickar in. Siffrorna och villkoren ligger i bidragsguiden, inte här – de ändras, och ni ska inte fatta beslut på en föråldrad procentsats i en annan artikel.
@@ -347,7 +351,7 @@ export default function LaddboxBrfPage() {
             Samma modell i tre storstäder
           </h2>
           <p className="text-slate-500 text-lg mb-16 max-w-xl">
-            Vi har inget extra kontor i varje stad. Projekteringen sitter i Örebro, installationen görs av behöriga elektriker på plats.
+            Vi har vårt huvudkontor i Örebro och säljer utrustning rikstäckande. Föreningen avtalar installationen direkt med egen eller förmedlad installatör.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             {cities.map((city) => (
@@ -381,7 +385,7 @@ export default function LaddboxBrfPage() {
               },
               {
                 label: 'Zaptec – dynamisk lastbalansering',
-                href: 'https://help.zaptec.com/using-products/about-zaptec-s-dynamic-phase-and-load-balancing',
+                href: 'https://help.zaptec.com/using-products/what-is-dynamic-phase-and-load-balancing-with-zaptec-pro?lang=en-GB',
               },
             ]}
           />
@@ -398,7 +402,10 @@ export default function LaddboxBrfPage() {
             Behöver styrelsen ett underlag?
           </h2>
           <p className="text-slate-500 text-lg mb-10">
-            Skicka adress och ungefärligt antal platser. Vi återkommer med en genomgång av elen – utan att ni först måste veta vilken box ni vill ha.
+            Skicka adress och ungefärligt antal platser. Vi återkommer om produktval och betalhantering. Installatören bedömer elförutsättningarna.{' '}
+            <Link href="/brf" className="text-brand-green-interactive font-semibold underline">
+              Laddlösning för er bostadsrättsförening
+            </Link>
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

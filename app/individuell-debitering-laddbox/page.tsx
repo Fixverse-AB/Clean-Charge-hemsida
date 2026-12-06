@@ -63,7 +63,7 @@ const article = articleJsonLd({
   description:
     'Praktisk guide till mätning, användaridentifiering, prissättning och automatisk debitering av elbilsladdning.',
   datePublished: '2026-09-08',
-  dateModified: '2026-09-08',
+  dateModified: '2026-11-04',
   imagePath: '/opengraph-image',
 });
 
@@ -98,9 +98,9 @@ export default function IndividualBillingGuidePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
 
       <article>
-        <section className="relative bg-white pt-40 pb-24 overflow-hidden">
+        <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-          <div className="relative max-w-5xl mx-auto px-6">
+          <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -111,19 +111,19 @@ export default function IndividualBillingGuidePage() {
             <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
               Guide för BRF, samfällighet & företag
             </p>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
               Individuell <span className="text-[#00b182]">debitering</span> av laddbox – så fungerar det.
             </h1>
-            <p className="text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               När flera personer delar en laddanläggning behöver varje laddsession kunna kopplas till rätt användare. Med individuell debitering kan kostnaden fördelas efter faktisk användning i stället för med en generell schablon.
             </p>
-            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 8 september 2026</p>
+            <p className="text-sm text-slate-500 font-semibold">Faktagranskad av Clean Charge AB · Uppdaterad 4 november 2026</p>
           </div>
         </section>
 
         <section className="py-24 bg-white">
-          <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">Från laddsession till rätt kostnad</h2>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">Från laddsession till rätt kostnad</h2>
             <p className="text-lg text-slate-600 leading-relaxed max-w-3xl mb-14">
               Grundprincipen är enkel: systemet behöver veta vem som laddar, hur mycket energi som används och vilken prismodell som gäller. Därefter kan administrationen automatiseras.
             </p>
@@ -140,9 +140,9 @@ export default function IndividualBillingGuidePage() {
         </section>
 
         <section className="py-24 bg-slate-950 text-white">
-          <div className="max-w-5xl mx-auto px-6 grid lg:grid-cols-2 gap-14">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14">
             <div>
-              <h2 className="text-4xl font-black tracking-tighter mb-6">För BRF & fastighetsbolag</h2>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter mb-6">För BRF & fastighetsbolag</h2>
               <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 Individuell debitering gör det möjligt att skilja varje boendes eller hyresgästs laddning från fastighetens övriga elförbrukning. Det ger ett tydligare underlag och minskar behovet av manuell administration.
               </p>
@@ -151,7 +151,7 @@ export default function IndividualBillingGuidePage() {
               </Link>
             </div>
             <div>
-              <h2 className="text-4xl font-black tracking-tighter mb-6">För samfällighet & företag</h2>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter mb-6">För samfällighet & företag</h2>
               <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 Samfälligheter kan separera medlemmarnas laddning och företag kan hantera olika typer av användare, till exempel anställda, tjänstebilar och besökare, i samma laddmiljö.
               </p>
@@ -168,11 +168,11 @@ export default function IndividualBillingGuidePage() {
         </section>
 
         <section className="py-24 bg-white">
-          <div className="max-w-5xl mx-auto px-6">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="bg-emerald-50 border border-emerald-100 rounded-3xl p-8 md:p-12">
               <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">Monta som betal- och driftplattform</h2>
               <p className="text-lg text-slate-600 leading-relaxed mb-8">
-                Clean Charge använder Monta för att konfigurera användare, betalning, debitering och löpande drift i många av våra anläggningar. Vilket upplägg som passar bäst beror på vilka som ska ladda och hur ni vill hantera kostnaden.
+                Clean Charge är er kontakt för betalhantering via Monta, plattformen vi använder idag. Vilket upplägg som passar bäst beror på vilka som ska ladda och hur ni vill hantera kostnaden.
               </p>
               <Link href="/monta" className="inline-flex items-center gap-2 text-[#00b182] font-black">
                 Läs om Monta & debitering <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -184,9 +184,9 @@ export default function IndividualBillingGuidePage() {
         <FaqSection entries={faqEntries} />
 
         <section className="py-24 bg-white">
-          <div className="max-w-4xl mx-auto px-6 text-center">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <Building2 className="w-10 h-10 text-[#00b182] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni slippa manuell laddadministration?</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni slippa manuell laddadministration?</h2>
             <p className="text-lg text-slate-600 mb-10">Vi hjälper er välja laddsystem, prismodell och driftupplägg utifrån anläggningens användare.</p>
             <Link href="/kontakt" className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black uppercase tracking-wider">
               Boka kostnadsfri genomgång <ArrowRight className="w-5 h-5" aria-hidden="true" />

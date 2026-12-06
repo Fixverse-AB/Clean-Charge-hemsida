@@ -17,9 +17,9 @@ export default function FaqSection({
         <div className="divide-y divide-slate-100">
           {entries.map((entry) => (
             <details key={entry.question} className="group py-6">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 <h3 className="text-lg font-bold text-slate-900">{entry.question}</h3>
-                <ChevronDown className="w-5 h-5 text-[#00b182] shrink-0 transition-transform duration-300 group-open:rotate-180" />
+                <ChevronDown aria-hidden="true" className="w-5 h-5 text-[#00b182] shrink-0 transition-transform duration-300 group-open:rotate-180" />
               </summary>
               <p className="text-slate-500 leading-relaxed mt-4">{entry.answer}</p>
             </details>

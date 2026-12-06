@@ -7,8 +7,8 @@ export const contentType = ogContentType;
 
 export default async function Image() {
   return createOgImage({
-    title: 'Laddbox för företag & fastighetsbolag.',
+    title: 'Laddutrustning för hela Sverige.',
     subtitle:
-      'Vi levererar, konfigurerar och driftar er laddinfrastruktur. Auktoriserad Zaptec & Monta-partner.',
+      'Utrustning från flera fabrikat, betalhantering via Monta och bidragshjälp.',
   });
 }

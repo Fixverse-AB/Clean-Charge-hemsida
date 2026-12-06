@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+export const SITE_URL = 'https://www.cleancharge.se';
+
 // Gemensam og-bas för sidor med eget openGraph-objekt. Next.js gör shallow
 // merge per toppfält, så en sidas openGraph ersätter layoutens helt – utan
 // denna spread tappar undersidorna og:site_name och og:locale.
@@ -10,7 +12,7 @@ export const openGraphBase = {
 } satisfies Metadata['openGraph'];
 
 const DEFAULT_OG_IMAGE_ALT =
-  'Clean Charge AB — laddboxar, installation och drift för företag och fastighetsbolag';
+  'Clean Charge AB — laddutrustning och betalhantering för organisationer i hela Sverige';
 
 export function openGraphImages(
   alt = DEFAULT_OG_IMAGE_ALT,

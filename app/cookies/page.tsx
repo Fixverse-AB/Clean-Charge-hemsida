@@ -30,9 +30,7 @@ export default function CookiesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <div className="pt-32">
-        <CookiePolicySection />
-      </div>
+      <CookiePolicySection />
       <RelatedSolutions />
     </ClientLayout>
   );

@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { MessageSquare } from 'lucide-react';
+import Link from 'next/link';
 import ClientLayout from '@/app/ClientLayout';
 import ContactSection from '@/components/ContactSection';
 import { LOCAL_BUSINESS_ID, ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd } from '@/lib/jsonld';
@@ -8,15 +8,15 @@ import { openGraphBase, openGraphImages } from '@/lib/seo';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Kontakta Oss – Offert & Rådgivning',
+  title: 'Kontakt, kundansökan och offert',
   description:
-    'Kontakta Clean Charge AB för kostnadsfri rådgivning och offert på laddboxar, laddstationer och drift. Ring 019-760 42 90 eller fyll i formuläret.',
+    'Ansök om att bli organisationskund eller fråga om laddutrustning, betalhantering och bidragshjälp. Manuell granskning; fakturakredit prövas separat.',
   alternates: { canonical: 'https://www.cleancharge.se/kontakt' },
   openGraph: {
     ...openGraphBase,
-    title: 'Kontakta Oss – Offert & Rådgivning | Clean Charge AB',
+    title: 'Kontakt, kundansökan och offert | Clean Charge AB',
     description:
-      'Kostnadsfri rådgivning och offert för laddboxar, laddstationer och drift. Ring 019-760 42 90.',
+      'Kundansökan, offert på laddutrustning och frågor om Monta och bidragshjälp.',
     url: 'https://www.cleancharge.se/kontakt',
     images: openGraphImages('Kontakta Clean Charge AB — kostnadsfri rådgivning och offert'),
   },
@@ -31,7 +31,7 @@ const contactPageJsonLd = {
   url: `${SITE_URL}/kontakt`,
   name: 'Kontakta Clean Charge AB',
   description:
-    'Kontakt, offert och rådgivning för laddboxar, DC-laddstationer och drift av laddinfrastruktur.',
+    'Kontakt och manuell kundansökan för organisationer som behöver laddutrustning, betalhantering eller bidragshjälp.',
   inLanguage: 'sv-SE',
   mainEntity: { '@id': ORGANIZATION_ID },
   about: { '@id': LOCAL_BUSINESS_ID },
@@ -57,66 +57,21 @@ export default function KontaktPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
 
-      {/* ── Page Hero (server-renderad så H1 finns i SSR) ── */}
-      <section className="relative pt-28 pb-20 sm:py-28 md:py-36 bg-slate-950 overflow-hidden font-monta">
-        {/* Green glow */}
-        <div className="absolute top-0 left-1/3 w-[700px] h-[700px] bg-cc-green/20 rounded-full blur-[200px] -translate-y-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-cc-green/10 rounded-full blur-[120px] pointer-events-none" />
-
-        {/* Dot grid */}
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none">
-          <svg width="100%" height="100%">
-            <defs>
-              <pattern id="contact-dots" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="2" fill="white" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#contact-dots)" />
-          </svg>
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 relative z-10 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
-          <div className="max-w-3xl">
-            <Breadcrumbs items={[{ name: 'Kontakt', href: '/kontakt' }]} variant="dark" />
-            <div className="inline-flex items-center space-x-3 bg-cc-green/10 text-cc-green px-5 py-2.5 rounded-full border border-cc-green/20 mb-10">
-              <MessageSquare className="w-4 h-4" />
-              <span className="text-[12px] font-black uppercase tracking-[0.3em]">Vi finns här för dig</span>
-            </div>
-            <h1 className="text-4xl sm:text-6xl md:text-[7rem] font-black text-white tracking-tighter leading-[0.88] uppercase mb-6 sm:mb-8">
-              Kom i<br />
-              <span className="text-cc-green">Kontakt.</span>
-            </h1>
-            <p className="text-base sm:text-xl text-slate-400 font-medium leading-relaxed max-w-xl">
-              Oavsett om du representerar en BRF, ett företag eller vill ladda hemma – våra experter hjälper dig hitta rätt lösning.
-            </p>
-
-            {/* Verifierbara styrkor i stället för obestyrkta statistikclaims */}
-            <div className="flex flex-wrap gap-6 sm:gap-10 mt-8 sm:mt-12 pt-8 sm:pt-10 border-t border-white/10">
-              {[
-                { label: 'Rådgivning', value: 'Personlig' },
-                { label: 'Operatör', value: 'Monta' },
-                { label: 'Leverans', value: 'Helhetsansvar' },
-              ].map((s, i) => (
-                <div key={i} className="space-y-1">
-                  <p className="text-2xl font-black text-white tracking-tighter">{s.value}</p>
-                  <p className="text-[12px] font-black uppercase tracking-[0.3em] text-slate-500">{s.label}</p>
-                </div>
-              ))}
-            </div>
+      <section className="pt-32 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 bg-white">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+          <Breadcrumbs items={[{ name: 'Kontakt', href: '/kontakt' }]} />
+          <div className="grid lg:grid-cols-[1.4fr_1fr] gap-7 lg:gap-16 items-end">
+            <div><h1 className="text-[2.5rem] sm:text-5xl lg:text-6xl font-[800] tracking-tighter leading-[1.05] mb-5">Kontakt för<br />er laddning.</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">Fråga om utrustning, betalhantering via Monta eller bidragshjälp. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag i hela Sverige.</p></div>
+            <div><p className="text-sm font-semibold text-slate-600 mb-2">Prata med oss</p><a href="tel:0197604290" className="inline-flex min-h-11 items-center text-2xl font-bold tracking-tight hover:text-brand-green-interactive">019-760 42 90</a><p className="text-sm text-slate-500 mt-1">Vardagar 09:00–17:00</p><div className="flex flex-wrap gap-x-6 gap-y-1 mt-3"><Link href="/kontakt?arende=kundansokan#kontaktformular" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Ansök om kundkonto</Link><Link href="/kontakt?arende=support#kontaktformular" className="inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Supportärende</Link></div></div>
           </div>
         </div>
       </section>
 
-      <Suspense fallback={
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white font-monta">
-          <div className="text-center space-y-4">
-            <div className="w-12 h-12 border-4 border-cc-green border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <p className="text-xs font-black uppercase tracking-widest text-slate-400">Laddar formulär...</p>
-          </div>
-        </div>
-      }>
+      <div id="kontaktformular" className="scroll-mt-28">
+      <Suspense fallback={<div className="min-h-96 bg-slate-50 py-16 px-4 text-center text-slate-600" role="status">Laddar formulär…</div>}>
         <ContactSection />
       </Suspense>
+      </div>
     </ClientLayout>
   );
 }
