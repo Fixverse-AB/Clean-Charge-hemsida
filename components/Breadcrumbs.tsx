@@ -17,14 +17,14 @@ interface BreadcrumbsProps {
 const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, variant = 'light', className = '' }) => {
   const muted = variant === 'dark' ? 'text-white/80' : 'text-slate-600';
   const separator = variant === 'dark' ? 'text-white/50' : 'text-slate-400';
-  const hover = variant === 'dark' ? 'hover:text-white' : 'hover:text-cc-green';
+  const hover = variant === 'dark' ? 'hover:text-white' : 'hover:text-brand-green-interactive';
   const current = variant === 'dark' ? 'text-white' : 'text-slate-700';
 
   return (
-    <nav aria-label="Brödsmulor" className={`mb-6 ${className}`}>
+    <nav aria-label="Brödsmulor" className={`mb-4 ${className}`}>
       <ol className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
         <li className="flex items-center gap-1.5">
-          <Link href="/" className={`${muted} ${hover} transition-colors`}>
+          <Link href="/" className={`inline-flex items-center min-h-11 ${muted} ${hover} transition-colors`}>
             Hem
           </Link>
         </li>
@@ -38,7 +38,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, variant = 'light', cla
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.href} className={`${muted} ${hover} transition-colors`}>
+                <Link href={item.href} className={`inline-flex items-center min-h-11 ${muted} ${hover} transition-colors`}>
                   {item.name}
                 </Link>
               )}

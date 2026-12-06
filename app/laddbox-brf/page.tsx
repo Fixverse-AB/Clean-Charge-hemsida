@@ -194,9 +194,9 @@ export default function LaddboxBrfPage() {
               <ShieldCheck className="w-4 h-4" />
               Guide för styrelser och fastighetsägare
             </div>
-            <h1 className="text-[clamp(2rem,9.75vw,2.375rem)] md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.05] mb-8">
+            <h1 className="font-black text-slate-900 mb-8">
               Laddbox till{' '}
-              <span className="text-[#00b182]">BRF</span>
+              <span className="text-brand-green-interactive">BRF</span>
               {' '}– lastbalansering, debitering och bidrag.
             </h1>
             <p className="text-xl text-slate-600 font-medium leading-relaxed mb-7 max-w-2xl">
@@ -206,14 +206,14 @@ export default function LaddboxBrfPage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/fastighetsbolag"
-                className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
+                className="btn btn-primary"
               >
                 Lösning för BRF & fastighet
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a
                 href="tel:0197604290"
-                className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
+                className="btn btn-secondary"
               >
                 <Phone className="w-5 h-5" />
                 019-760 42 90
@@ -225,7 +225,7 @@ export default function LaddboxBrfPage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-4">
+          <h2 className="font-black text-slate-900 mb-4">
             Fyra saker som skiljer BRF från villa
           </h2>
           <p className="text-slate-500 text-lg mb-16 max-w-xl">
@@ -239,7 +239,7 @@ export default function LaddboxBrfPage() {
                   key={item.title}
                   className="bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-[#00b182] mb-6 shadow-sm">
+                  <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-brand-green-interactive mb-6 shadow-sm">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-black text-slate-900 mb-3">{item.title}</h3>
@@ -253,9 +253,9 @@ export default function LaddboxBrfPage() {
 
       <section className="py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
+          <h2 className="font-black text-white mb-6">
             Lastbalansering är{' '}
-            <span className="text-[#00b182]">inte en extragrej.</span>
+            <span className="text-brand-green-interactive">inte en extragrej.</span>
           </h2>
           <p className="text-slate-400 text-lg leading-relaxed mb-6 max-w-3xl">
             Laddarna delar elkapacitet med fastighetens övriga förbrukning. Installatören behöver bedöma hur mycket effekt som finns tillgänglig och hur laddningen ska dimensioneras. Lastbalansering kan vara en del av lösningen.
@@ -265,7 +265,7 @@ export default function LaddboxBrfPage() {
           </p>
           <Link
             href="/basta-laddboxen"
-            className="inline-flex items-center gap-3 text-[#00b182] font-black text-sm uppercase tracking-wider hover:gap-4 transition-all"
+            className="inline-flex items-center gap-3 text-brand-green font-black text-sm uppercase tracking-wider hover:gap-4 transition-all min-h-11"
           >
             Så jämför ni laddare för anläggningen
             <ArrowRight className="w-4 h-4" />
@@ -281,7 +281,7 @@ export default function LaddboxBrfPage() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div>
-              <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
+              <h2 className="font-black text-slate-900 mb-6">
                 Individuell debitering, inte schablon
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed mb-6">
@@ -292,14 +292,14 @@ export default function LaddboxBrfPage() {
               </p>
               <Link
                 href="/monta"
-                className="inline-flex items-center gap-3 text-[#00b182] font-black text-sm uppercase tracking-wider hover:gap-4 transition-all"
+                className="inline-flex items-center gap-3 text-brand-green-interactive font-black text-sm uppercase tracking-wider hover:gap-4 transition-all min-h-11"
               >
                 Så fungerar Monta
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
             <div>
-              <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
+              <h2 className="font-black text-slate-900 mb-6">
                 Bidraget är inte samma som för villa
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed mb-6">
@@ -310,7 +310,7 @@ export default function LaddboxBrfPage() {
               </p>
               <Link
                 href="/ladda-bilen-bidrag"
-                className="inline-flex items-center gap-3 text-[#00b182] font-black text-sm uppercase tracking-wider hover:gap-4 transition-all"
+                className="inline-flex items-center gap-3 text-brand-green-interactive font-black text-sm uppercase tracking-wider hover:gap-4 transition-all min-h-11"
               >
                 Ladda bilen-bidraget 2026
                 <ArrowRight className="w-4 h-4" />
@@ -322,7 +322,7 @@ export default function LaddboxBrfPage() {
 
       <section className="py-24 bg-slate-50 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-4">
+          <h2 className="font-black text-slate-900 mb-4">
             Från garagebesök till drift
           </h2>
           <p className="text-slate-500 text-lg mb-16 max-w-xl">
@@ -334,7 +334,7 @@ export default function LaddboxBrfPage() {
                 key={step.title}
                 className="bg-white border border-slate-100 rounded-3xl p-8"
               >
-                <p className="text-[11px] font-black uppercase tracking-widest text-emerald-700 mb-4">
+                <p className="text-[13px] font-black uppercase tracking-widest text-emerald-700 mb-4">
                   Steg {index + 1}
                 </p>
                 <h3 className="text-xl font-black text-slate-900 mb-3">{step.title}</h3>
@@ -347,7 +347,7 @@ export default function LaddboxBrfPage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-4">
+          <h2 className="font-black text-slate-900 mb-4">
             Samma modell i tre storstäder
           </h2>
           <p className="text-slate-500 text-lg mb-16 max-w-xl">
@@ -358,9 +358,9 @@ export default function LaddboxBrfPage() {
               <Link
                 key={city.href}
                 href={city.href}
-                className="bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300"
+                className="block bg-slate-50 border border-slate-100 rounded-3xl p-8 hover:border-[#00b182]/30 hover:bg-emerald-50/30 transition-all duration-300"
               >
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-[#00b182] mb-6 shadow-sm">
+                <div className="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-brand-green-interactive mb-6 shadow-sm">
                   <MapPin className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-black text-slate-900 mb-3">{city.name}</h3>
@@ -398,26 +398,26 @@ export default function LaddboxBrfPage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-6">
+          <h2 className="font-black text-slate-900 mb-6">
             Behöver styrelsen ett underlag?
           </h2>
           <p className="text-slate-500 text-lg mb-10">
             Skicka adress och ungefärligt antal platser. Vi återkommer om produktval och betalhantering. Installatören bedömer elförutsättningarna.{' '}
-            <Link href="/brf" className="text-brand-green-interactive font-semibold underline">
+            <Link href="/brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
               Laddlösning för er bostadsrättsförening
             </Link>
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/kontakt"
-              className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-[#009970] transition-colors shadow-lg shadow-[#00b182]/20"
+              className="btn btn-primary"
             >
               Skicka offertförfrågan
               <ArrowRight className="w-5 h-5" />
             </Link>
             <a
               href="tel:0197604290"
-              className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-slate-50 transition-colors"
+              className="btn btn-secondary"
             >
               <Phone className="w-5 h-5" />
               Ring direkt

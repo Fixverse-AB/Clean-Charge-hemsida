@@ -9,7 +9,7 @@ export default function BrfPage() {
     { question: 'Kan varje boende betala för sin laddning?', answer: 'Vi går igenom individuell debitering via Monta. Exakt modell, identifiering, tariff, mätning och avtalsvillkor behöver verifieras för föreningens upplägg.' },
     { question: 'Får föreningen alltid bidrag?', answer: 'Nej. Vi hjälper med bedömning, underlag, ansökan och uppföljning men Naturvårdsverket beslutar. Vilka som laddar och hur verksamheten bedrivs kan påverka bedömningen. Ansökningsordningen kontrolleras före bindande köp.' },
   ]}>
-    <section className="py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6"><h2 className="text-3xl sm:text-4xl font-bold mb-8">Tre beslut att förankra i styrelsen</h2><ol className="grid md:grid-cols-3 gap-8">{[
+    <section className="py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6"><h2 className="font-bold mb-8">Tre beslut att förankra i styrelsen</h2><ol className="grid md:grid-cols-3 gap-8">{[
       ['Behov och omfattning', 'Hur många vill ladda idag? Vilka platser berörs och vad behöver förberedas för senare etapper?'],
       ['Ekonomi och betalning', 'Skilj föreningens investering från den löpande laddningen. Bestäm vilka som får ladda och hur förbrukningen ska betalas.'],
       ['Ansvar och genomförande', 'Utse beställare och kontaktperson. Installation avtalas med installatören; produktval och Monta-upplägg stäms av med Clean Charge.'],

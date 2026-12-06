@@ -193,12 +193,12 @@ const Navbar: React.FC<NavbarProps> = ({
       >
         <Link
           href="/"
-          className="flex items-center cursor-pointer shrink-0"
+          className="flex items-center min-h-11 cursor-pointer shrink-0"
           onClick={() => setIsMenuOpen(false)}
         >
           {logoError ? (
             <span className="text-lg md:text-xl font-black tracking-tight text-slate-800">
-              Clean <span className="text-brand-green">Charge</span>
+              Clean <span className="text-brand-green-interactive">Charge</span>
             </span>
           ) : (
             <Image
@@ -219,7 +219,7 @@ const Navbar: React.FC<NavbarProps> = ({
             ref={desktopHomeLinkRef}
             href={homeLink.href}
             aria-current={isActive(homeLink.href) ? 'page' : undefined}
-            className={`text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
+            className={`inline-flex items-center min-h-11 text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
               isActive(homeLink.href)
                 ? 'border border-slate-200 text-text-primary bg-slate-50/80'
                 : 'text-text-primary hover:bg-slate-50/80'
@@ -235,7 +235,7 @@ const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setSolutionsOpen((v) => !v)}
               aria-controls="solutions-navigation"
               aria-expanded={solutionsOpen}
-              className={`flex items-center gap-1.5 text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
+              className={`flex items-center min-h-11 gap-1.5 text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
                 solutionsActive
                   ? 'border border-slate-200 text-text-primary bg-slate-50/80'
                   : 'text-text-primary hover:bg-slate-50/80'
@@ -283,7 +283,7 @@ const Navbar: React.FC<NavbarProps> = ({
               key={tab.id}
               href={tab.href}
               aria-current={isActive(tab.href) ? 'page' : undefined}
-              className={`text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
+              className={`inline-flex items-center min-h-11 text-[15px] font-medium tracking-normal transition-all duration-300 px-3 xl:px-4 py-2.5 rounded-[1.25rem] ${
                 isActive(tab.href)
                   ? 'border border-slate-200 text-text-primary bg-slate-50/80'
                   : 'text-text-primary hover:bg-slate-50/80'
@@ -298,7 +298,7 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Phone number – always visible on desktop */}
           <a
             href="tel:0197604290"
-            className="hidden xl:flex shrink-0 whitespace-nowrap items-center gap-2 text-[15px] font-bold text-text-primary hover:text-brand-green-interactive transition-colors duration-300 px-3 py-2"
+            className="hidden xl:flex shrink-0 whitespace-nowrap items-center gap-2 text-[15px] font-bold text-text-primary hover:text-brand-green-interactive transition-colors duration-300 px-3 py-2 min-h-11"
             aria-label="Ring oss"
           >
             <Phone className="w-[18px] h-[18px]" />
@@ -307,7 +307,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
           <Link
             href={quoteHref}
-            className="hidden lg:inline-flex shrink-0 whitespace-nowrap items-center min-h-11 bg-brand-green-interactive hover:bg-[#00664c] text-white text-[15px] font-semibold px-5 rounded-full transition-colors"
+            className="btn btn-primary hidden lg:inline-flex shrink-0"
           >
             Begär offert
           </Link>
@@ -389,7 +389,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
           {/* Lösningar group */}
           <div className="w-full flex flex-col items-center space-y-4">
-            <span className="text-[12px] font-black uppercase tracking-[0.3em] text-slate-600">Lösningar</span>
+            <span className="text-[13px] font-black uppercase tracking-[0.3em] text-slate-600">Lösningar</span>
             {solutionLinks.filter(link => !tailLinks.some(tab => tab.href === link.href)).map((link) => (
               <Link
                 key={link.id}

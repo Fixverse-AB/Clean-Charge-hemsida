@@ -68,7 +68,7 @@ export default function Page() {
 }}>
     <section aria-labelledby="laddplatser-i-etapper" className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="max-w-3xl space-y-4 leading-relaxed text-slate-600">
-        <h2 id="laddplatser-i-etapper" className="text-3xl font-black tracking-tight text-slate-900">
+        <h2 id="laddplatser-i-etapper" className="font-black text-slate-900">
           Ska föreningen börja med några laddplatser eller förbereda fler direkt?
         </h2>
         <p>

@@ -39,7 +39,7 @@ const AboutSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row gap-10 sm:gap-16 lg:gap-24 items-center">
           <div className="w-full lg:w-1/2">
             <span className="text-brand-green-interactive font-bold tracking-wider uppercase text-sm mb-3 block">Varför Clean Charge?</span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary tracking-tight mb-4 sm:mb-6 leading-tight">
+            <h2 className="font-bold text-text-primary mb-4 sm:mb-6">
               Utrustning och kunskap för ert nästa steg.
             </h2>
             <p className="text-text-secondary text-base sm:text-lg leading-relaxed mb-6 sm:mb-8 max-w-prose">

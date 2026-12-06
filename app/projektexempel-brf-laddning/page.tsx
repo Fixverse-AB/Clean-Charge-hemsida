@@ -92,11 +92,11 @@ export default function BrfProjectExamplePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
+            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
               Illustrativt projektexempel
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
-              Så kan en BRF planera <span className="text-[#00b182]">20 laddplatser</span> utan att låsa sig från start.
+            <h1 className="font-black text-slate-900 mb-8">
+              Så kan en BRF planera <span className="text-brand-green-interactive">20 laddplatser</span> utan att låsa sig från start.
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               Det här är ett transparent projektexempel som visar hur ett typiskt BRF-upplägg kan struktureras. Det är inte ett påstående om ett namngivet, slutfört kundprojekt.
@@ -104,14 +104,14 @@ export default function BrfProjectExamplePage() {
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 href="/fastighetsbolag"
-                className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-[#009970] transition-colors"
+                className="btn btn-primary"
               >
                 Se lösningen för BRF
                 <ArrowRight className="w-5 h-5" aria-hidden="true" />
               </Link>
               <Link
                 href="/kontakt"
-                className="inline-flex items-center justify-center gap-3 bg-white border border-slate-200 text-slate-900 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-slate-50 transition-colors"
+                className="btn btn-secondary"
               >
                 Begär genomgång
               </Link>
@@ -123,7 +123,7 @@ export default function BrfProjectExamplePage() {
       <section className="py-24 bg-white" aria-labelledby="project-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mb-14">
-            <h2 id="project-heading" className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">
+            <h2 id="project-heading" className="font-black text-slate-900 mb-5">
               Från parkeringsyta till driftsatt system
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed">
@@ -135,7 +135,7 @@ export default function BrfProjectExamplePage() {
             {projectSteps.map(({ icon: Icon, title, text }) => (
               <article key={title} className="bg-slate-50 border border-slate-100 rounded-3xl p-8">
                 <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mb-6">
-                  <Icon className="w-6 h-6 text-[#00b182]" aria-hidden="true" />
+                  <Icon className="w-6 h-6 text-brand-green-interactive" aria-hidden="true" />
                 </div>
                 <h3 className="text-xl font-black text-slate-900 mb-3">{title}</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">{text}</p>
@@ -148,19 +148,19 @@ export default function BrfProjectExamplePage() {
       <section className="py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-16 items-start">
           <div>
-            <p className="text-sm font-black uppercase tracking-[0.22em] text-[#00b182] mb-5">Styrelseunderlag</p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tighter mb-6">
+            <p className="text-sm font-black uppercase tracking-[0.22em] text-brand-green mb-5">Styrelseunderlag</p>
+            <h2 className="font-black text-white mb-6">
               Sex frågor att lösa innan föreningen beställer.
             </h2>
             <p className="text-slate-400 text-lg leading-relaxed mb-8">
               Ju tydligare svaren är på de här frågorna, desto lättare blir det att jämföra offerter på samma grund och undvika att billiga initiala lösningar blir dyra vid nästa utbyggnad.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/lastbalansering-laddbox" className="text-[#00b182] font-bold hover:underline">
+              <Link href="/lastbalansering-laddbox" className="inline-flex items-center min-h-11 text-brand-green font-bold hover:underline">
                 Läs om lastbalansering
               </Link>
               <span className="text-slate-600">•</span>
-              <Link href="/individuell-debitering-laddbox" className="text-[#00b182] font-bold hover:underline">
+              <Link href="/individuell-debitering-laddbox" className="inline-flex items-center min-h-11 text-brand-green font-bold hover:underline">
                 Läs om individuell debitering
               </Link>
             </div>
@@ -168,7 +168,7 @@ export default function BrfProjectExamplePage() {
           <ul className="space-y-4">
             {decisions.map((item) => (
               <li key={item} className="flex items-start gap-4 text-slate-300 font-medium leading-relaxed">
-                <CheckCircle2 className="w-5 h-5 text-[#00b182] shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2 className="w-5 h-5 text-brand-green shrink-0 mt-0.5" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -178,7 +178,7 @@ export default function BrfProjectExamplePage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-6">
+          <h2 className="font-black text-slate-900 mb-6">
             Varför ett projektexempel är bättre än ett påhittat kundcase
           </h2>
           <p className="text-lg text-slate-600 leading-relaxed mb-6">
@@ -194,18 +194,18 @@ export default function BrfProjectExamplePage() {
 
       <section className="py-24 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-6">
+          <h2 className="font-black text-slate-900 mb-6">
             Vill ni få samma struktur för er fastighet?
           </h2>
           <p className="text-slate-500 text-lg mb-10">
             Vi hjälper med utrustning, betalhantering och bidragsunderlag. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar, som också bedömer elkapacitet och dimensionering.{' '}
-            <Link href="/brf" className="text-brand-green-interactive font-semibold underline">
+            <Link href="/brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
               Laddlösning för er bostadsrättsförening
             </Link>
           </p>
           <Link
             href="/kontakt"
-            className="inline-flex items-center justify-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-wider hover:bg-[#009970] transition-colors"
+            className="btn btn-primary"
           >
             Boka kostnadsfri genomgång
             <ArrowRight className="w-5 h-5" aria-hidden="true" />

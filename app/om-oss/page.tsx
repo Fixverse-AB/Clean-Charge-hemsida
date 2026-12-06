@@ -76,10 +76,10 @@ export default function OmOssPage() {
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="max-w-3xl">
             <Breadcrumbs items={[{ name: 'Om Oss', href: '/om-oss' }]} variant="light" />
-            <span className="text-cc-green font-black tracking-[0.3em] uppercase text-xs mb-4 block">Om Clean Charge</span>
-            <h1 className="text-[2rem] min-[360px]:text-4xl sm:text-6xl md:text-7xl font-black text-slate-900 tracking-tighter leading-[0.95] mb-6 sm:mb-8">
+            <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-xs mb-4 block">Om Clean Charge</span>
+            <h1 className="font-black text-slate-900 mb-6 sm:mb-8">
               Vi är specialisterna<br />
-              på <span className="text-cc-green">laddinfrastruktur</span>.
+              på <span className="text-brand-green-interactive">laddinfrastruktur</span>.
             </h1>
             <p className="text-lg sm:text-xl text-slate-500 font-medium leading-relaxed max-w-2xl">
               Clean Charge AB har sin bas i Örebro och arbetar rikstäckande med B2B-försäljning av laddutrustning. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med produkter, betalhantering via Monta och bidragshjälp.
@@ -95,11 +95,11 @@ export default function OmOssPage() {
             {FACTS.map((f) => (
               <div key={f.label} className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0">
-                  <f.icon className="w-5 h-5 text-cc-green" />
+                  <f.icon className="w-5 h-5 text-brand-green-interactive" />
                 </div>
                 <div className="min-w-0 [overflow-wrap:anywhere]">
                   <p className="text-xl sm:text-2xl font-black text-slate-900 tracking-tighter leading-none">{f.value}</p>
-                  <p className="text-[12px] font-black uppercase tracking-widest text-slate-400 mt-1.5">{f.label}</p>
+                  <p className="text-[13px] font-black uppercase tracking-widest text-slate-600 mt-1.5">{f.label}</p>
                 </div>
               </div>
             ))}
@@ -112,8 +112,8 @@ export default function OmOssPage() {
         <div className="container mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
             <div className="lg:col-span-4">
-              <span className="text-cc-green font-black tracking-[0.3em] uppercase text-xs mb-3 block">Vår historia</span>
-              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+              <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-xs mb-3 block">Vår historia</span>
+              <h2 className="font-black text-slate-900">
                 Från Örebro till organisationer i hela Sverige.
               </h2>
             </div>
@@ -136,15 +136,15 @@ export default function OmOssPage() {
       <section className="py-20 sm:py-28 bg-slate-50">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-12 sm:mb-16">
-            <span className="text-cc-green font-black tracking-[0.3em] uppercase text-xs mb-3 block">Det här tror vi på</span>
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-xs mb-3 block">Det här tror vi på</span>
+            <h2 className="font-black text-slate-900">
               Tre principer som styr hur vi jobbar.
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5 sm:gap-8">
             {VALUES.map((v, i) => (
               <div key={v.title} className="bg-white p-7 sm:p-10 rounded-3xl border border-slate-100 hover:border-cc-green/30 hover:shadow-xl hover:shadow-cc-green/5 transition-all">
-                <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-5">{String(i + 1).padStart(2, '0')}</p>
+                <p className="text-[13px] font-black uppercase tracking-[0.3em] text-brand-green-interactive mb-5">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-3">{v.title}</h3>
                 <p className="text-sm sm:text-base text-slate-500 font-medium leading-relaxed">{v.body}</p>
               </div>
@@ -158,8 +158,8 @@ export default function OmOssPage() {
         <div className="container mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="min-w-0 lg:col-span-5">
-              <span className="text-cc-green font-black tracking-[0.3em] uppercase text-xs mb-3 block">Möt teamet</span>
-              <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-5">
+              <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-xs mb-3 block">Möt teamet</span>
+              <h2 className="font-black text-slate-900 mb-5">
                 Du pratar direkt med beslutsfattaren.
               </h2>
               <p className="text-base sm:text-lg text-slate-500 font-medium leading-relaxed">
@@ -171,13 +171,13 @@ export default function OmOssPage() {
                 <div className="absolute top-0 right-0 w-48 h-48 bg-cc-green/20 rounded-full blur-3xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col sm:flex-row items-start gap-6 sm:gap-10">
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-cc-green/15 border border-cc-green/30 flex items-center justify-center shrink-0">
-                    <span className="text-3xl sm:text-4xl font-black text-cc-green tracking-tighter">PL</span>
+                    <span className="text-3xl sm:text-4xl font-black text-brand-green-interactive tracking-tighter">PL</span>
                   </div>
                   <div className="w-full min-w-0 flex-1">
-                    <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-2">VD & Ekonomiansvarig</p>
+                    <p className="text-[13px] font-black uppercase tracking-[0.3em] text-brand-green mb-2">VD & Ekonomiansvarig</p>
                     <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">Petra Lind</h3>
                     <div className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5">
-                      <a href="mailto:petra.lind@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
+                      <a href="mailto:petra.lind@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-brand-green transition-colors">
                         <Mail className="w-4 h-4 shrink-0" />
                         <span className="min-w-0 [overflow-wrap:anywhere]">petra.lind@cleancharge.se</span>
                       </a>
@@ -190,17 +190,17 @@ export default function OmOssPage() {
                 <div className="absolute top-0 right-0 w-48 h-48 bg-cc-green/20 rounded-full blur-3xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col sm:flex-row items-start gap-6 sm:gap-10">
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-cc-green/15 border border-cc-green/30 flex items-center justify-center shrink-0">
-                    <span className="text-3xl sm:text-4xl font-black text-cc-green tracking-tighter">RS</span>
+                    <span className="text-3xl sm:text-4xl font-black text-brand-green-interactive tracking-tighter">RS</span>
                   </div>
                   <div className="w-full min-w-0 flex-1">
-                    <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-2">Teknik & Drift</p>
+                    <p className="text-[13px] font-black uppercase tracking-[0.3em] text-brand-green mb-2">Teknik & Drift</p>
                     <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">Rávon Eric Albin Strawder</h3>
                     <div className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5">
-                      <a href="tel:0722110026" className="inline-flex items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
+                      <a href="tel:0722110026" className="inline-flex items-center min-h-11 gap-2.5 text-sm font-bold text-slate-300 hover:text-brand-green transition-colors">
                         <Phone className="w-4 h-4" />
                         072-211 00 26
                       </a>
-                      <a href="mailto:ravon.strawder@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
+                      <a href="mailto:ravon.strawder@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-brand-green transition-colors">
                         <Mail className="w-4 h-4 shrink-0" />
                         <span className="min-w-0 [overflow-wrap:anywhere]">ravon.strawder@cleancharge.se</span>
                       </a>
@@ -213,17 +213,17 @@ export default function OmOssPage() {
                 <div className="absolute top-0 right-0 w-48 h-48 bg-cc-green/20 rounded-full blur-3xl pointer-events-none" />
                 <div className="relative z-10 flex flex-col sm:flex-row items-start gap-6 sm:gap-10">
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-cc-green/15 border border-cc-green/30 flex items-center justify-center shrink-0">
-                    <span className="text-3xl sm:text-4xl font-black text-cc-green tracking-tighter">EL</span>
+                    <span className="text-3xl sm:text-4xl font-black text-brand-green-interactive tracking-tighter">EL</span>
                   </div>
                   <div className="w-full min-w-0 flex-1">
-                    <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-2">Inköp</p>
+                    <p className="text-[13px] font-black uppercase tracking-[0.3em] text-brand-green mb-2">Inköp</p>
                     <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-4">Elisabeth Lindh</h3>
                     <div className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-5">
-                      <a href="tel:019333099" className="inline-flex items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
+                      <a href="tel:019333099" className="inline-flex items-center min-h-11 gap-2.5 text-sm font-bold text-slate-300 hover:text-brand-green transition-colors">
                         <Phone className="w-4 h-4" />
                         019-33 30 99
                       </a>
-                      <a href="mailto:elisabeth.lindh@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-cc-green transition-colors">
+                      <a href="mailto:elisabeth.lindh@cleancharge.se" className="inline-flex min-w-0 max-w-full min-h-11 items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-brand-green transition-colors">
                         <Mail className="w-4 h-4 shrink-0" />
                         <span className="min-w-0 [overflow-wrap:anywhere]">elisabeth.lindh@cleancharge.se</span>
                       </a>

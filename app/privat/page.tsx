@@ -19,9 +19,9 @@ export default function PrivatPage() {
     <section className="pt-32 sm:pt-40 pb-20 bg-white">
       <div className="container mx-auto max-w-4xl px-4 sm:px-6">
         <Breadcrumbs items={[{ name: 'Ladda hemma', href: '/privat' }]} variant="light" />
-        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-6">Laddbox hemma – för dig som privatperson</h1>
+        <h1 className="font-bold mb-6">Laddbox hemma – för dig som privatperson</h1>
         <p className="text-lg text-slate-600 leading-relaxed mb-6">Clean Charges försäljning av laddutrustning riktar sig nu till företag, BRF:er, samfälligheter och fastighetsbolag. Är du befintlig privatkund hjälper vi dig vidare med frågor om din utrustning.</p>
-        <Link href="/support" className="inline-flex rounded-full bg-brand-green-interactive text-white px-7 py-4 font-bold hover:bg-brand-green-interactive/90">Kontakta support</Link>
+        <Link href="/support" className="btn btn-primary">Kontakta support</Link>
         <div className="border-t border-slate-200 mt-12 pt-10 space-y-5 text-slate-600 leading-relaxed">
           <h2 className="text-2xl font-bold text-slate-900">Produktköp och installation har olika villkor</h2>
           <p>Installation av en laddpunkt behöver bedömas och utföras av ett registrerat elinstallationsföretag. I vårt organisationsupplägg avtalas installationen direkt med installatören.</p>

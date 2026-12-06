@@ -42,10 +42,10 @@ export default function NotFound() {
     <ClientLayout>
       <section className="min-h-[80vh] flex items-center justify-center bg-white px-6 py-32">
         <div className="max-w-3xl w-full text-center">
-          <p className="text-[12px] font-black uppercase tracking-[0.3em] text-cc-green mb-6">
+          <p className="text-[13px] font-black uppercase tracking-[0.3em] text-brand-green-interactive mb-6">
             404 – Sidan kunde inte hittas
           </p>
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-black text-slate-900 tracking-tighter leading-[0.95] mb-6">
+          <h1 className="font-black text-slate-900 mb-6">
             Den här sidan finns inte.
           </h1>
           <p className="text-lg sm:text-xl text-slate-500 font-medium mb-12 max-w-xl mx-auto">
@@ -61,7 +61,7 @@ export default function NotFound() {
                 className="group flex items-center gap-4 p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-cc-green hover:bg-white hover:shadow-lg transition-all text-left"
               >
                 <div className="shrink-0 w-12 h-12 rounded-xl bg-cc-green/10 group-hover:bg-cc-green/20 flex items-center justify-center transition-colors">
-                  <Icon className="w-5 h-5 text-cc-green" />
+                  <Icon className="w-5 h-5 text-brand-green-interactive" />
                 </div>
                 <div>
                   <p className="font-black text-slate-900 text-base">{label}</p>
@@ -79,7 +79,7 @@ export default function NotFound() {
             </p>
             <a
               href="tel:0197604290"
-              className="text-2xl font-black text-slate-900 hover:text-cc-green transition-colors mt-2 inline-block"
+              className="text-2xl font-black text-slate-900 hover:text-brand-green-interactive transition-colors mt-2 inline-block"
             >
               019-760 42 90
             </a>

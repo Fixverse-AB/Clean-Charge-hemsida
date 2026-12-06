@@ -31,16 +31,16 @@ const HeroSegments: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 max-w-7xl 2xl:max-w-[1440px] 3xl:max-w-[1600px]">
         <div className="flex items-end justify-between mb-7 sm:mb-10">
           <div>
-            <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-[12px] mb-2 block">
+            <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-[13px] mb-2 block">
               Välj din väg
             </span>
-            <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-black text-slate-900 tracking-tight leading-tight">
+            <h2 className="font-black text-slate-900">
               Vad letar du efter?
             </h2>
           </div>
           <Link
             href="/produkter"
-            className="hidden sm:inline-flex min-h-[44px] items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-slate-600 hover:text-slate-900 transition-colors"
+            className="hidden sm:inline-flex min-h-[44px] items-center gap-2 text-[13px] font-black uppercase tracking-[0.2em] text-slate-600 hover:text-slate-900 transition-colors"
           >
             Alla produkter
             <ArrowRight className="w-3.5 h-3.5" />
@@ -69,7 +69,7 @@ const HeroSegments: React.FC = () => {
                   {desc}
                 </p>
 
-                <div className="mt-auto inline-flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.2em] text-slate-600 group-hover:text-brand-green-interactive transition-colors">
+                <div className="mt-auto inline-flex items-center gap-2 text-[13px] font-black uppercase tracking-[0.2em] text-slate-600 group-hover:text-brand-green-interactive transition-colors">
                   Läs mer
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

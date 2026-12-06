@@ -18,7 +18,7 @@ export default function Page() {
     { question: 'Kan vi använda befintliga laddare?', answer: 'Skicka modell, version och befintligt plattformsupplägg. Vi undersöker förutsättningarna. Vi garanterar inte att alla modeller kan anslutas eller att ett plattformsbyte går att genomföra.' },
     { question: 'Hur hanterar ni leveranser till flera adresser?', answer: 'Vi stämmer av omfattning, mottagare och leveransvillkor för varje förfrågan. Utrustningen direktlevereras från leverantör; lagersaldo och leveranstid garanteras inte i katalogen.' },
   ]}>
-    <section className="py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16"><div><h2 className="text-3xl sm:text-4xl font-bold mb-5">Inventera per fastighet. Besluta gemensamt.</h2><p className="text-slate-600 leading-relaxed">Börja med en enkel förteckning över adresserna. Den gör det lättare att skilja gemensamma inköpskrav från lokala installationsförutsättningar.</p></div><dl>{[
+    <section className="py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16"><div><h2 className="font-bold mb-5">Inventera per fastighet. Besluta gemensamt.</h2><p className="text-slate-600 leading-relaxed">Börja med en enkel förteckning över adresserna. Den gör det lättare att skilja gemensamma inköpskrav från lokala installationsförutsättningar.</p></div><dl>{[
       ['Användning', 'Boende, hyresgäster, personal och besökare – vem laddar var?'],
       ['Tekniskt nuläge', 'Befintliga modeller, elunderlag, kommunikation och installatörens bedömning.'],
       ['Utbyggnad', 'Antal platser i första etappen och behov vid kommande etapper.'],

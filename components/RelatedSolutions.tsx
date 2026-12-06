@@ -107,7 +107,7 @@ export default function RelatedSolutions({ current }: { current?: SolutionKey })
   return (
     <section className="py-24 bg-slate-50 border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tighter mb-4">
+        <h2 className="font-black text-slate-900 mb-4">
           Utforska fler lösningar
         </h2>
         <p className="text-slate-500 text-lg mb-12 max-w-xl">
@@ -124,7 +124,7 @@ export default function RelatedSolutions({ current }: { current?: SolutionKey })
               <p className="text-slate-500 text-sm leading-relaxed mb-6 flex-grow">{item.desc}</p>
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-2 text-[#00b182] font-bold text-sm uppercase tracking-wider mt-auto"
+                className="inline-flex items-center gap-2 text-brand-green-interactive font-bold text-sm uppercase tracking-wider mt-auto"
               >
                 Läs mer
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

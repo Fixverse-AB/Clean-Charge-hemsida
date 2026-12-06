@@ -10,18 +10,18 @@ export default function Hero() {
     <section id="home-hero" className="pt-32 pb-10 sm:pb-14 bg-white">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <div className="text-center mx-auto max-w-5xl">
-          <h1 className="text-[2.3rem] sm:text-6xl lg:text-[5rem] font-semibold tracking-[-0.04em] leading-[1.04] mb-5 sm:mb-4">Laddutrustning{' '}<br />och betalhantering{' '}<br />för hela Sverige</h1>
+          <h1 className="display font-semibold mb-5 sm:mb-4">Laddutrustning{' '}<br />och betalhantering{' '}<br />för hela Sverige</h1>
           <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-5 sm:mb-4">Utrustning från flera fabrikat. Betalhantering med Monta.<br className="hidden sm:block" /> För företag, BRF:er och samfälligheter.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href={quoteHref} className="inline-flex items-center justify-center min-h-12 bg-brand-green-interactive text-white px-7 py-3 rounded-full font-semibold text-base hover:bg-[#00664c] transition-colors">Begär offert</Link>
-            <Link href="/produkter" className="inline-flex items-center justify-center min-h-12 text-center border border-slate-300 px-5 py-3 rounded-full font-semibold text-sm hover:bg-slate-50 transition-colors">Se sortimentet</Link>
+            <Link href={quoteHref} className="btn btn-primary btn-lg">Begär offert</Link>
+            <Link href="/produkter" className="btn btn-secondary btn-lg">Se sortimentet</Link>
           </div>
           <p className="mt-4 text-sm text-slate-600"><span className="font-semibold text-slate-800">Zaptec-partner</span><span aria-hidden="true" className="mx-2 text-slate-300">·</span><Link href="/monta" className="font-semibold text-slate-800 underline-offset-4 hover:underline hover:text-brand-green-interactive">Monta-operatör</Link><span className="hidden sm:inline"><span aria-hidden="true" className="mx-2 text-slate-300">·</span>Huvudkontor i Örebro</span></p>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:gap-14 max-w-3xl mx-auto mt-4" aria-label="Zaptec-modellbilder">
           {models.map(product => <figure key={product.id} className="min-w-0 text-center">
             <div className="relative h-52 sm:h-72 lg:h-[280px] overflow-hidden"><Image src={product.image || product.modelImage!.src} alt={product.image ? `${product.name}, ${product.variant}` : product.modelImage!.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 639px) 44vw, 350px" className="object-contain scale-[1.2]" /></div>
-            <figcaption className="text-[11px] sm:text-xs text-slate-600 leading-relaxed max-w-xs mx-auto mt-2">{`${product.brand} ${product.model}`}</figcaption>
+            <figcaption className="text-[13px] sm:text-xs text-slate-600 leading-relaxed max-w-xs mx-auto mt-2">{`${product.brand} ${product.model}`}</figcaption>
           </figure>)}
         </div>
       </div>

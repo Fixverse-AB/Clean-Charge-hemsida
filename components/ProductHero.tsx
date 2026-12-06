@@ -8,7 +8,7 @@ export default function ProductHero() {
       <Breadcrumbs items={[{ name: 'Produkter', href: '/produkter' }]} />
       <div className="grid lg:grid-cols-[1.5fr_0.8fr] gap-5 lg:gap-16 items-end">
         <div>
-          <h1 className="text-[2.5rem] sm:text-5xl xl:text-6xl font-semibold tracking-tighter leading-[1.05] mb-4">Laddboxar och tillbehör.</h1>
+          <h1 className="font-semibold mb-4">Laddboxar och tillbehör.</h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">Sök modeller, läs produktunderlag och begär offert för er anläggning.</p>
         </div>
         <div className="lg:border-l border-slate-200 lg:pl-7">

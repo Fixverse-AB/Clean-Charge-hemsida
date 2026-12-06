@@ -15,11 +15,11 @@ const PrivacyPolicySection: React.FC = () => {
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cc-green/10 rounded-full blur-[120px]"></div>
         <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <Breadcrumbs items={[{ name: 'Integritetspolicy', href: '/integritetspolicy' }]} variant="dark" />
-          <div className="inline-flex items-center space-x-2 text-cc-green mb-6 border border-cc-green/20 bg-cc-green/10 px-4 py-2 rounded-full backdrop-blur-md">
+          <div className="inline-flex items-center space-x-2 text-brand-green mb-6 border border-cc-green/20 bg-cc-green/10 px-4 py-2 rounded-full backdrop-blur-md">
             <Shield className="w-4 h-4" />
             <span className="text-xs font-bold uppercase tracking-widest">GDPR & Säkerhet</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mb-8 tracking-tighter">Integritetspolicy</h1>
+          <h1 className="font-black mb-8">Integritetspolicy</h1>
           <p className="text-xl text-slate-400 max-w-2xl leading-relaxed">
             Vi värnar om din personliga integritet. Här beskriver vi hur Clean Charge AB samlar in, använder och skyddar dina personuppgifter.
           </p>
@@ -32,7 +32,7 @@ const PrivacyPolicySection: React.FC = () => {
             
             <div className="mb-12">
               <h2 className="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3">
-                <Lock className="w-6 h-6 text-cc-green" />
+                <Lock className="w-6 h-6 text-brand-green-interactive" />
                 1. Personuppgiftsansvarig
               </h2>
               <p className="text-slate-500">
@@ -46,7 +46,7 @@ const PrivacyPolicySection: React.FC = () => {
 
             <div className="mb-12">
               <h2 className="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3">
-                <FileText className="w-6 h-6 text-cc-green" />
+                <FileText className="w-6 h-6 text-brand-green-interactive" />
                 2. Vilka uppgifter samlar vi in?
               </h2>
               <p className="text-slate-500 mb-4">Vi behandlar uppgifter för att hantera kontakt, offert, kundansökan och support. Kundansökan skickas via vår befintliga e-posttjänst Resend till Clean Charge för manuell granskning. Detta omfattar:</p>
@@ -61,7 +61,7 @@ const PrivacyPolicySection: React.FC = () => {
 
             <div className="mb-12">
               <h2 className="text-2xl font-black text-slate-800 mb-4 flex items-center gap-3">
-                <Eye className="w-6 h-6 text-cc-green" />
+                <Eye className="w-6 h-6 text-brand-green-interactive" />
                 3. Hur vi använder dina uppgifter
               </h2>
               <p className="text-slate-500">Vi behandlar dina uppgifter för följande ändamål:</p>
@@ -86,7 +86,7 @@ const PrivacyPolicySection: React.FC = () => {
               </ul>
             </div>
 
-            <p className="text-xs text-slate-400 italic">
+            <p className="disclaimer text-slate-600 italic">
               Senast uppdaterad: 4 november 2026. Vi förbehåller oss rätten att ändra denna policy för att följa lagkrav.
             </p>
 

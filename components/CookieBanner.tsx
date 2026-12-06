@@ -84,7 +84,7 @@ export default function CookieBanner() {
                   Nödvändiga cookies för sajten, valfria för analys.{' '}
                   <Link
                     href="/cookies"
-                    className="underline font-bold text-slate-900 hover:text-brand-green"
+                    className="underline font-bold text-slate-900 hover:text-brand-green-interactive"
                   >
                     Läs mer
                   </Link>
@@ -109,7 +109,7 @@ export default function CookieBanner() {
               </button>
               <button
                 onClick={acceptAll}
-                className="inline-flex items-center justify-center min-h-[44px] px-2 py-2 rounded-full text-xs font-black text-white bg-cc-green hover:bg-cc-green/90 transition-colors shadow-lg shadow-cc-green/20"
+                className="inline-flex items-center justify-center min-h-[44px] px-2 py-2 rounded-full text-xs font-black text-white bg-brand-green-interactive hover:bg-[#006b50] transition-colors shadow-lg shadow-cc-green/20"
               >
                 Acceptera
               </button>
@@ -170,13 +170,13 @@ export default function CookieBanner() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
               <button
                 onClick={saveCustom}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-full text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 transition-colors border border-slate-200"
+                className="btn btn-secondary"
               >
                 Spara mina val
               </button>
               <button
                 onClick={acceptAll}
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-full text-sm font-black text-white bg-cc-green hover:bg-cc-green/90 transition-colors shadow-lg shadow-cc-green/20"
+                className="btn btn-primary"
               >
                 Acceptera alla
               </button>
