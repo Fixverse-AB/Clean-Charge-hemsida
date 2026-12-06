@@ -44,7 +44,7 @@ export default function HomePage() {
         <section className="py-16 sm:py-24">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex flex-wrap justify-between items-center gap-3 mb-5 sm:mb-7">
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight">Laddare och paket</h2>
+              <h2 className="font-bold">Laddare och paket</h2>
               <Link href="/produkter" className="inline-flex items-center min-h-11 font-semibold text-brand-green-interactive underline underline-offset-4">Utforska hela sortimentet</Link>
             </div>
             <div className="grid md:grid-cols-3 md:gap-8">

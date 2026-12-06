@@ -95,7 +95,7 @@ export default function Page() {
 }}>
     <section className="pb-14 sm:pb-20 bg-white" aria-labelledby="brf-kalkyl-heading">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="brf-kalkyl-heading" className="text-2xl sm:text-3xl font-bold tracking-tight mb-5">Styrelsens kalkylchecklista</h2>
+        <h2 id="brf-kalkyl-heading" className="font-bold mb-5">Styrelsens kalkylchecklista</h2>
         <p className="text-slate-600 leading-relaxed mb-5">Utgå från behovsunderlaget ovan när styrelsen jämför offerter.</p>
         <ul className="list-disc pl-5 space-y-3 text-slate-600 leading-relaxed max-w-3xl">
           <li><strong className="font-semibold text-slate-900">Utrustning:</strong> laddboxar och tillbehör för den omfattning ni planerar.</li>
@@ -103,7 +103,7 @@ export default function Page() {
           <li><strong className="font-semibold text-slate-900">Löpande kostnader:</strong> el, betalhantering, drift och administration.</li>
           <li><strong className="font-semibold text-slate-900">Eventuellt bidrag:</strong> be om en bedömning för föreningens upplägg. Myndigheten beslutar.</li>
         </ul>
-        <Link href="/brf" className="inline-flex min-h-[52px] items-center mt-6 rounded-full bg-brand-green-interactive text-white px-6 py-3 font-bold hover:bg-[#00664c]">Få offertunderlag för er BRF</Link>
+        <Link href="/brf" className="btn btn-primary mt-6">Få offertunderlag för er BRF</Link>
       </div>
     </section>
   </GuidePage>;

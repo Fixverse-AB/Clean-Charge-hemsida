@@ -123,7 +123,7 @@ export default function Page() {
   "dateModified": "2026-11-23"
 }} afterIntro={(
     <section aria-labelledby="modelljamforelse" className="mt-10">
-      <h2 id="modelljamforelse" className="scroll-mt-32 text-2xl sm:text-3xl font-bold tracking-tight mb-4">
+      <h2 id="modelljamforelse" className="scroll-mt-32 font-bold mb-4">
         Jämför tre laddboxar
       </h2>
       <p className="max-w-3xl text-slate-600 leading-relaxed mb-5">

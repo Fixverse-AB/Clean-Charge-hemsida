@@ -5,7 +5,7 @@ export default function SupplyOverview() {
   return (
     <section className="py-16 sm:py-24 bg-slate-50 border-y border-slate-100">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-10">Utrustning, betalhantering och bidragshjälp</h2>
+        <h2 className="font-bold mb-10">Utrustning, betalhantering och bidragshjälp</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {[
             { icon: Cable, title: 'Ett sortiment för era behov', text: 'AC- och DC-laddare, laddkablar och tillbehör. Modell, tillgänglighet och leverans från leverantör bekräftas i dialog.', href: '/produkter', label: 'Se sortimentet' },

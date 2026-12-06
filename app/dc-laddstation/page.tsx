@@ -47,7 +47,7 @@ export default function Page() {
 }}>
     <section className="py-14 sm:py-20 bg-slate-50" aria-labelledby="ac-eller-dc">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="ac-eller-dc" className="scroll-mt-32 text-3xl sm:text-4xl font-bold tracking-tight mb-5">
+        <h2 id="ac-eller-dc" className="scroll-mt-32 font-bold mb-5">
           När räcker AC och när behövs DC-snabbladdning?
         </h2>
         <p className="max-w-3xl text-slate-600 leading-relaxed">
@@ -83,10 +83,10 @@ export default function Page() {
     <section className="py-14 sm:py-20" aria-labelledby="evlink-pro-dc-heading">
     <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-14 items-start">
       <div>
-        <p className="text-sm font-bold uppercase tracking-widest text-cc-green mb-3">DC-laddning · offertprodukt</p>
-        <h2 id="evlink-pro-dc-heading" className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">Schneider Electric EVlink Pro DC 60 kW</h2>
+        <p className="text-sm font-bold uppercase tracking-widest text-brand-green-interactive mb-3">DC-laddning · offertprodukt</p>
+        <h2 id="evlink-pro-dc-heading" className="font-bold mb-5">Schneider Electric EVlink Pro DC 60 kW</h2>
         <p className="text-slate-600 leading-relaxed mb-5">DC-laddstation med två CCS2-anslutningar och 5 m långa kablar. Enhetens maximala totaleffekt är 60 kW. Effektfördelningen mellan anslutningarna och faktisk laddeffekt stäms av utifrån nätkapacitet och fordon.</p>
-        <a href={`/kontakt?product=${encodeURIComponent('Schneider Electric EVlink Pro DC 60 kW')}#kontaktformular`} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-cc-green px-6 py-3 font-bold text-slate-950 hover:bg-cc-green/90 transition-colors">Begär offert på EVlink Pro DC 60 kW</a>
+        <a href={`/kontakt?product=${encodeURIComponent('Schneider Electric EVlink Pro DC 60 kW')}#kontaktformular`} className="btn btn-primary">Begär offert på EVlink Pro DC 60 kW</a>
         <a href="https://www.se.com/se/sv/product-range/103807887-evlink-pro-dc-60/" className="mt-3 flex min-h-11 items-center text-sm font-semibold text-slate-700 underline underline-offset-4 hover:text-slate-950">Modellinformation hos Schneider Electric</a>
       </div>
       <div className="space-y-6">

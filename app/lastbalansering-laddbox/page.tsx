@@ -109,11 +109,11 @@ export default function LoadBalancingGuidePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
+            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
               Guide till effektstyrning
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
-              Lastbalansering för <span className="text-[#00b182]">laddbox</span> – så fungerar det.
+            <h1 className="font-black text-slate-900 mb-8">
+              Lastbalansering för <span className="text-brand-green-interactive">laddbox</span> – så fungerar det.
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               Lastbalansering gör att laddningen använder den effekt som faktiskt finns tillgänglig i fastigheten. Det är ofta nyckeln till att kunna installera fler laddpunkter utan att dimensionera allt för maximal samtidig laddning.
@@ -126,25 +126,25 @@ export default function LoadBalancingGuidePage() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1.2fr_0.8fr] gap-14 items-start">
             <div className="space-y-10 text-lg text-slate-600 leading-relaxed">
               <div>
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">Varför behövs lastbalansering?</h2>
+                <h2 className="font-black text-slate-900 mb-5">Varför behövs lastbalansering?</h2>
                 <p>
                   En laddbox kan vara en av fastighetens större laster. Om flera bilar laddar samtidigt som annan förbrukning är hög kan den totala effekten bli onödigt stor. Lastbalanseringen begränsar eller fördelar laddningen så att anläggningen håller sig inom en definierad nivå.
                 </p>
               </div>
               <div>
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">Dynamisk lastbalansering</h2>
+                <h2 className="font-black text-slate-900 mb-5">Dynamisk lastbalansering</h2>
                 <p>
                   Dynamisk styrning mäter den aktuella förbrukningen och justerar laddningen löpande. När fastigheten använder mindre el kan mer effekt gå till bilarna. När övrig förbrukning ökar sänks laddarnas effekt. Resultatet är att den befintliga elkapaciteten används mer effektivt.
                 </p>
               </div>
               <div>
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">För många laddplatser</h2>
+                <h2 className="font-black text-slate-900 mb-5">För många laddplatser</h2>
                 <p>
                   I BRF:er, samfälligheter och på arbetsplatser fördelas effekten mellan flera laddare. Eftersom bilar ofta står parkerade i flera timmar behöver alla uttag sällan leverera maximal effekt samtidigt. Systemet kan därför prioritera och fördela kapaciteten över tid.
                 </p>
               </div>
               <div>
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">När räcker inte lastbalansering?</h2>
+                <h2 className="font-black text-slate-900 mb-5">När räcker inte lastbalansering?</h2>
                 <p>
                   Om den tillgängliga effekten är mycket begränsad, om många fordon måste snabbladdas samtidigt eller om fastigheten redan ligger nära sin kapacitetsgräns kan en förstärkning ändå behövas. Därför börjar större projekt med en genomgång av elcentral, huvudsäkring, effektbehov och framtida antal laddplatser.
                 </p>
@@ -152,7 +152,7 @@ export default function LoadBalancingGuidePage() {
             </div>
 
             <aside className="lg:sticky lg:top-28 bg-slate-950 text-white rounded-3xl p-8">
-              <Gauge className="w-9 h-9 text-[#00b182] mb-6" aria-hidden="true" />
+              <Gauge className="w-9 h-9 text-brand-green mb-6" aria-hidden="true" />
               <h2 className="text-2xl font-black mb-4">Kort sagt</h2>
               <ul className="space-y-4 text-slate-300 leading-relaxed">
                 <li>• Mäter eller begränsar anläggningens effektuttag.</li>
@@ -160,7 +160,7 @@ export default function LoadBalancingGuidePage() {
                 <li>• Kan minska behovet av onödig säkringshöjning.</li>
                 <li>• Gör stegvis utbyggnad enklare i större anläggningar.</li>
               </ul>
-              <Link href="/kontakt" className="mt-8 inline-flex items-center gap-2 text-[#00b182] font-black">
+              <Link href="/kontakt" className="mt-8 inline-flex items-center gap-2 text-brand-green font-black min-h-11">
                 Få hjälp att dimensionera <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </aside>
@@ -169,14 +169,14 @@ export default function LoadBalancingGuidePage() {
 
         <section className="py-24 bg-slate-50 border-y border-slate-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tighter mb-12">Lastbalansering i olika miljöer</h2>
+            <h2 className="font-black text-slate-900 mb-12">Lastbalansering i olika miljöer</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {audiences.map(({ icon: Icon, title, text, href, link }) => (
                 <div key={href} className="bg-white border border-slate-200 rounded-3xl p-8">
-                  <Icon className="w-7 h-7 text-[#00b182] mb-6" aria-hidden="true" />
+                  <Icon className="w-7 h-7 text-brand-green-interactive mb-6" aria-hidden="true" />
                   <h3 className="text-xl font-black text-slate-900 mb-3">{title}</h3>
                   <p className="text-slate-600 leading-relaxed mb-6">{text}</p>
-                  <Link href={href} className="inline-flex items-center gap-2 text-sm font-black text-[#00b182]">
+                  <Link href={href} className="inline-flex items-center gap-2 text-sm font-black text-brand-green-interactive min-h-11">
                     {link} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -189,10 +189,10 @@ export default function LoadBalancingGuidePage() {
 
         <section className="py-24 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <Zap className="w-10 h-10 text-[#00b182] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni veta hur mycket effekt ni faktiskt behöver?</h2>
+            <Zap className="w-10 h-10 text-brand-green-interactive mx-auto mb-6" aria-hidden="true" />
+            <h2 className="font-black text-slate-900 mb-6">Vill ni veta hur mycket effekt ni faktiskt behöver?</h2>
             <p className="text-lg text-slate-600 mb-10">Vi hjälper med produktval utifrån dagens behov och planerad utbyggnad. Installatören bedömer elkapacitet och dimensionering enligt ert separata avtal.</p>
-            <Link href="/kontakt" className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black uppercase tracking-wider">
+            <Link href="/kontakt" className="btn btn-primary">
               Boka kostnadsfri genomgång <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
           </div>

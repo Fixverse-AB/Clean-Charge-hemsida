@@ -7,6 +7,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontSize: {
+        // UI-granskning dec 2026: no text below 13px.
+        xs: ['0.8125rem', { lineHeight: '1.125rem' }],
+      },
       screens: {
         '3xl': '1920px',
       },

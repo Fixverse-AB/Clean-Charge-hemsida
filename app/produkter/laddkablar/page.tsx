@@ -35,7 +35,7 @@ export default function ChargingCablesPage() {
           ]} />
           <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">Typ 2-laddkablar – välj effekt och längd</h1>
+              <h1 className="font-bold text-slate-900">Typ 2-laddkablar – välj effekt och längd</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">Jämför raka Typ 2-laddkablar för 16 A och upp till 11 kW eller 32 A och upp till 22 kW vid trefas. Här hittar ni alla längder i vårt kabelsortiment.</p>
               <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">Den faktiska laddeffekten begränsas av bilen, laddpunkten och anslutningen. En kabel för 22 kW gör inte att en bil eller laddpunkt med lägre maxeffekt laddar snabbare.</p>
               <Link href="/produkter" className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Till hela sortimentet</Link>

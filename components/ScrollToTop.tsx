@@ -34,7 +34,7 @@ const ScrollToTop: React.FC = () => {
     <button
       onClick={scrollToTop}
       aria-label="Scrolla till toppen"
-      className={`fixed bottom-6 right-6 z-[130] w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 group ${
+      className={`fixed bottom-[calc(24px+env(safe-area-inset-bottom))] right-6 z-[130] w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 group ${
         visible
           ? 'opacity-100 translate-y-0 scale-100'
           : 'opacity-0 translate-y-4 scale-75 pointer-events-none'
@@ -67,7 +67,7 @@ const ScrollToTop: React.FC = () => {
       </svg>
 
       {/* Button core */}
-      <div className="relative w-10 h-10 bg-slate-900/90 backdrop-blur-md rounded-full flex items-center justify-center border border-slate-700/50 shadow-lg group-hover:bg-cc-green group-hover:border-cc-green/50 group-hover:shadow-[0_8px_30px_rgba(0,177,130,0.3)] transition-all duration-300 group-active:scale-90">
+      <div className="relative w-10 h-10 bg-slate-900/90 backdrop-blur-md rounded-full flex items-center justify-center border border-slate-700/50 shadow-lg group-hover:bg-brand-green-interactive group-hover:border-brand-green-interactive/50 group-hover:shadow-[0_8px_30px_rgba(0,177,130,0.3)] transition-all duration-300 group-active:scale-90">
         <ArrowUp className="w-4 h-4 text-white group-hover:-translate-y-0.5 transition-transform duration-300" />
       </div>
     </button>

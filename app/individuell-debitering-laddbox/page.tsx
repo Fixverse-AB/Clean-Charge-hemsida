@@ -108,11 +108,11 @@ export default function IndividualBillingGuidePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-[#00b182] mb-6">
+            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
               Guide för BRF, samfällighet & företag
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tighter leading-[1.03] mb-8">
-              Individuell <span className="text-[#00b182]">debitering</span> av laddbox – så fungerar det.
+            <h1 className="font-black text-slate-900 mb-8">
+              Individuell <span className="text-brand-green-interactive">debitering</span> av laddbox – så fungerar det.
             </h1>
             <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
               När flera personer delar en laddanläggning behöver varje laddsession kunna kopplas till rätt användare. Med individuell debitering kan kostnaden fördelas efter faktisk användning i stället för med en generell schablon.
@@ -123,14 +123,14 @@ export default function IndividualBillingGuidePage() {
 
         <section className="py-24 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-5">Från laddsession till rätt kostnad</h2>
+            <h2 className="font-black text-slate-900 mb-5">Från laddsession till rätt kostnad</h2>
             <p className="text-lg text-slate-600 leading-relaxed max-w-3xl mb-14">
               Grundprincipen är enkel: systemet behöver veta vem som laddar, hur mycket energi som används och vilken prismodell som gäller. Därefter kan administrationen automatiseras.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               {flow.map(({ icon: Icon, title, text }) => (
                 <div key={title} className="bg-slate-50 border border-slate-100 rounded-3xl p-8">
-                  <Icon className="w-7 h-7 text-[#00b182] mb-5" aria-hidden="true" />
+                  <Icon className="w-7 h-7 text-brand-green-interactive mb-5" aria-hidden="true" />
                   <h3 className="text-xl font-black text-slate-900 mb-3">{title}</h3>
                   <p className="text-slate-600 leading-relaxed">{text}</p>
                 </div>
@@ -142,24 +142,24 @@ export default function IndividualBillingGuidePage() {
         <section className="py-24 bg-slate-950 text-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-14">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter mb-6">För BRF & fastighetsbolag</h2>
+              <h2 className="font-black mb-6">För BRF & fastighetsbolag</h2>
               <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 Individuell debitering gör det möjligt att skilja varje boendes eller hyresgästs laddning från fastighetens övriga elförbrukning. Det ger ett tydligare underlag och minskar behovet av manuell administration.
               </p>
-              <Link href="/fastighetsbolag" className="inline-flex items-center gap-2 text-[#00b182] font-black">
+              <Link href="/fastighetsbolag" className="inline-flex items-center gap-2 text-brand-green font-black min-h-11">
                 Se lösningen för BRF & fastighet <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
             <div>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tighter mb-6">För samfällighet & företag</h2>
+              <h2 className="font-black mb-6">För samfällighet & företag</h2>
               <p className="text-slate-300 text-lg leading-relaxed mb-8">
                 Samfälligheter kan separera medlemmarnas laddning och företag kan hantera olika typer av användare, till exempel anställda, tjänstebilar och besökare, i samma laddmiljö.
               </p>
               <div className="flex flex-col gap-3">
-                <Link href="/samfallighet" className="inline-flex items-center gap-2 text-[#00b182] font-black">
+                <Link href="/samfallighet" className="inline-flex items-center gap-2 text-brand-green font-black min-h-11">
                   Laddning för samfällighet <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                <Link href="/foretag" className="inline-flex items-center gap-2 text-[#00b182] font-black">
+                <Link href="/foretag" className="inline-flex items-center gap-2 text-brand-green font-black min-h-11">
                   Laddbox för företag <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -170,11 +170,11 @@ export default function IndividualBillingGuidePage() {
         <section className="py-24 bg-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="bg-emerald-50 border border-emerald-100 rounded-3xl p-8 md:p-12">
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-5">Monta som betal- och driftplattform</h2>
+              <h2 className="font-black text-slate-900 mb-5">Monta som betal- och driftplattform</h2>
               <p className="text-lg text-slate-600 leading-relaxed mb-8">
                 Clean Charge är er kontakt för betalhantering via Monta, plattformen vi använder idag. Vilket upplägg som passar bäst beror på vilka som ska ladda och hur ni vill hantera kostnaden.
               </p>
-              <Link href="/monta" className="inline-flex items-center gap-2 text-[#00b182] font-black">
+              <Link href="/monta" className="inline-flex items-center gap-2 text-brand-green-interactive font-black min-h-11">
                 Läs om Monta & debitering <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -185,10 +185,10 @@ export default function IndividualBillingGuidePage() {
 
         <section className="py-24 bg-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <Building2 className="w-10 h-10 text-[#00b182] mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tighter mb-6">Vill ni slippa manuell laddadministration?</h2>
+            <Building2 className="w-10 h-10 text-brand-green-interactive mx-auto mb-6" aria-hidden="true" />
+            <h2 className="font-black text-slate-900 mb-6">Vill ni slippa manuell laddadministration?</h2>
             <p className="text-lg text-slate-600 mb-10">Vi hjälper er välja laddsystem, prismodell och driftupplägg utifrån anläggningens användare.</p>
-            <Link href="/kontakt" className="inline-flex items-center gap-3 bg-[#00b182] text-white px-8 py-4 rounded-2xl font-black uppercase tracking-wider">
+            <Link href="/kontakt" className="btn btn-primary">
               Boka kostnadsfri genomgång <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
           </div>

@@ -17,14 +17,14 @@ const CookiePolicySection: React.FC = () => {
             <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm text-slate-900">
                 <Cookie className="w-8 h-8" />
             </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-slate-800 mb-6 tracking-tight">Om Cookies</h1>
+          <h1 className="font-black text-slate-800 mb-6">Om Cookies</h1>
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed mb-8">
             Vi använder cookies för att ge dig en bättre upplevelse, analysera trafik och anpassa innehåll. Här förklarar vi hur det fungerar.
           </p>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('cc-open-consent'))}
-            className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-full text-sm font-black text-white bg-brand-green-interactive hover:bg-[#00664c] transition-colors shadow-lg shadow-cc-green/20"
+            className="btn btn-primary"
           >
             Hantera samtycke
           </button>
@@ -45,7 +45,7 @@ const CookiePolicySection: React.FC = () => {
             <h2 className="text-2xl font-black text-slate-800">Typer av cookies vi använder</h2>
             
             <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex gap-4">
-                <div className="mt-1 text-cc-green"><Settings className="w-6 h-6" /></div>
+                <div className="mt-1 text-brand-green-interactive"><Settings className="w-6 h-6" /></div>
                 <div>
                     <h3 className="font-bold text-slate-800 mb-2">Nödvändiga cookies</h3>
                     <p className="text-sm text-slate-500">Dessa cookies är absolut nödvändiga för att webbplatsen ska fungera korrekt. De säkerställer grundläggande funktioner och säkerhetsfunktioner på webbplatsen, anonymt.</p>

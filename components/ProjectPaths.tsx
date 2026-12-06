@@ -6,7 +6,7 @@ export default function ProjectPaths() {
   return <section id="laddprojekt" className="py-16 sm:py-24 scroll-mt-28 bg-white">
     <div className="container mx-auto max-w-7xl px-4 sm:px-6">
       <div className="grid md:grid-cols-[1.2fr_1fr] gap-5 md:gap-14 items-end mb-8 sm:mb-12">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.08] max-w-xl">Utrustningen är början.<br />Platsen avgör resten.</h2>
+        <h2 className="max-w-xl">Utrustningen är början.<br />Platsen avgör resten.</h2>
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-lg">Vi hjälper er att knyta ihop utrustning, betalhantering och bidragsfrågor. Börja med förutsättningarna för er organisation.</p>
       </div>
       <figure className="mb-9 sm:mb-12"><div className="relative aspect-[4/3] sm:aspect-[2.2/1] overflow-hidden rounded-[28px]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Laddmiljö med ansluten elbil, laddkabel och laddstolpe vid en byggnad" fill sizes="(max-width: 1279px) 95vw, 1232px" className="object-cover object-[50%_75%]" /></div></figure>

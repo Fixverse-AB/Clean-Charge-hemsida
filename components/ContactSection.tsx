@@ -82,12 +82,12 @@ export default function ContactSection() {
     <div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-16 items-start">
       <div className="min-w-0 rounded-[28px] border border-slate-200 bg-white p-5 sm:p-8 lg:p-10">
         {submitted ? <div role="status" className="py-12 space-y-5">
-          <h2 className="text-3xl font-bold">{isApplication ? 'Tack för er kundansökan!' : productId && !isApplication ? 'Tack för er offertförfrågan!' : 'Tack för ditt meddelande!'}</h2>
+          <h2 className="font-bold">{isApplication ? 'Tack för er kundansökan!' : productId && !isApplication ? 'Tack för er offertförfrågan!' : 'Tack för ditt meddelande!'}</h2>
           <p className="text-slate-600 leading-relaxed">{isApplication ? 'Vi har tagit emot ansökan och återkommer efter manuell granskning av organisationen. Detta är inte ett godkänt kundkonto eller ett beslut om fakturakredit.' : productId && !isApplication ? 'Vi har tagit emot er förfrågan och återkommer med ett förslag. Detta är ingen bekräftad beställning.' : 'Vi har tagit emot ditt meddelande och återkommer under kontorstid.'}</p>
           <a href="tel:0197604290" className="inline-flex min-h-11 items-center font-bold text-brand-green-interactive underline">Ring 019-760 42 90</a>
         </div> : <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-6" aria-busy={submitting}>
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{isApplication ? 'Ansök om kundkonto' : 'Kontakta oss'}</h2>
+            <h2 className="font-bold mb-3">{isApplication ? 'Ansök om kundkonto' : 'Kontakta oss'}</h2>
             <p className="text-slate-600 leading-relaxed">{isApplication ? 'Ansökan gäller organisationskunder och handläggs manuellt. Vi återkommer personligen efter granskning. Fakturakredit prövas separat.' : 'Skicka en offertförfrågan, fråga om betalhantering eller välj kundansökan. Vi hanterar ärendet personligen.'}</p>
             <p className="text-sm text-slate-500 mt-3">Fält markerade med * behöver fyllas i.</p>
           </div>
@@ -123,12 +123,12 @@ export default function ContactSection() {
             <a href="/integritetspolicy" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-brand-green-interactive font-semibold underline">Läs integritetspolicyn (öppnas i ny flik)</a>
           </div>
           {error && <p id="contact-error" role="alert" tabIndex={-1} className="rounded-xl bg-red-50 border border-red-200 text-red-800 p-4">{error.message}</p>}
-          <button disabled={submitting} type="submit" className="w-full min-h-[52px] rounded-full px-6 py-4 bg-brand-green-interactive text-white font-bold hover:bg-brand-green-interactive/90 disabled:opacity-60 disabled:cursor-wait">{submitting ? 'Skickar…' : isApplication ? 'Skicka kundansökan' : productId ? 'Skicka offertförfrågan' : 'Skicka meddelande'}</button>
+          <button disabled={submitting} type="submit" className="btn btn-primary w-full">{submitting ? 'Skickar…' : isApplication ? 'Skicka kundansökan' : productId ? 'Skicka offertförfrågan' : 'Skicka meddelande'}</button>
           <p aria-live="polite" className="sr-only">{submitting ? 'Ditt ärende skickas.' : ''}</p>
         </form>}
       </div>
       <aside className="min-w-0 lg:pt-6">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">Vad händer sedan?</h2>
+        <h2 className="font-bold mb-6">Vad händer sedan?</h2>
         <ol className="space-y-0">{[
           ['Vi går igenom ert behov', 'En person hos Clean Charge läser ert ärende och stämmer av vad ni behöver hjälp med.'],
           ['Vi återkommer till er', 'Produktval, betalupplägg och leveransvillkor bekräftas i dialog. En förfrågan är ingen beställning.'],

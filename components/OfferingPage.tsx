@@ -32,17 +32,17 @@ export default function OfferingPage({ path, title, heading, intro, cards, links
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ name: title, href: path }]} variant="light" />
           <p className="text-brand-green-interactive font-semibold mb-5">Laddutrustning för organisationer i hela Sverige</p>
-          <h1 className="text-4xl max-[359px]:text-[2rem] sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-4xl text-balance mb-6">{heading}</h1>
+          <h1 className="font-bold max-w-4xl text-balance mb-6">{heading}</h1>
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mb-8">{intro}</p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Link href={primaryLink.href} className="inline-flex items-center justify-center rounded-full bg-brand-green-interactive text-white px-7 py-4 font-bold hover:bg-brand-green-interactive/90">{primaryLink.label}</Link>
-            <Link href={applicationHref} className="inline-flex items-center justify-center rounded-full border border-slate-300 px-7 py-4 font-bold hover:bg-slate-50">Ansök om kundkonto</Link>
+            <Link href={primaryLink.href} className="btn btn-primary">{primaryLink.label}</Link>
+            <Link href={applicationHref} className="btn btn-secondary">Ansök om kundkonto</Link>
           </div>
         </div>
       </section>
       <section className="bg-slate-50 border-y border-slate-100 py-16 sm:py-20">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-3xl font-bold tracking-tight mb-10">Utgå från era förutsättningar</h2>
+          <h2 className="font-bold mb-10">Utgå från era förutsättningar</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {cards.map((card) => <article key={card.title} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200">
               <h3 className="text-xl font-bold mb-4">{card.title}</h3>
