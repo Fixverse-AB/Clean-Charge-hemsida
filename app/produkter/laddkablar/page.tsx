@@ -27,16 +27,16 @@ export default function ChargingCablesPage() {
   return (
     <ClientLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <section className="bg-white pt-32 pb-14 sm:pt-36 sm:pb-20">
+      <section className="hero">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[
             { name: 'Produkter', href: '/produkter' },
             { name: 'Typ 2-laddkablar', href: '/produkter/laddkablar' },
           ]} />
-          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div className="hero-split">
             <div>
               <h1 className="font-bold text-slate-900">Typ 2-laddkablar – välj effekt och längd</h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">Jämför raka Typ 2-laddkablar för 16 A och upp till 11 kW eller 32 A och upp till 22 kW vid trefas. Här hittar ni alla längder i vårt kabelsortiment.</p>
+              <p className="hero-lead mt-6 !mb-0">Jämför raka Typ 2-laddkablar för 16 A och upp till 11 kW eller 32 A och upp till 22 kW vid trefas. Här hittar ni alla längder i vårt kabelsortiment.</p>
               <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">Den faktiska laddeffekten begränsas av bilen, laddpunkten och anslutningen. En kabel för 22 kW gör inte att en bil eller laddpunkt med lägre maxeffekt laddar snabbare.</p>
               <Link href="/produkter" className="mt-5 inline-flex min-h-11 items-center font-semibold text-brand-green-interactive underline underline-offset-4">Till hela sortimentet</Link>
             </div>

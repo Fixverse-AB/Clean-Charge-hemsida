@@ -71,38 +71,29 @@ export default function OmOssPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
       {/* Hero */}
-      <section className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 bg-white overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cc-green/5 rounded-full blur-[140px] -translate-y-1/3 translate-x-1/4 pointer-events-none" />
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="max-w-3xl">
-            <Breadcrumbs items={[{ name: 'Om Oss', href: '/om-oss' }]} variant="light" />
-            <span className="text-brand-green-interactive font-black tracking-[0.3em] uppercase text-xs mb-4 block">Om Clean Charge</span>
-            <h1 className="font-black text-slate-900 mb-6 sm:mb-8">
-              Vi är specialisterna<br />
-              på <span className="text-brand-green-interactive">laddinfrastruktur</span>.
-            </h1>
-            <p className="text-lg sm:text-xl text-slate-500 font-medium leading-relaxed max-w-2xl">
-              Clean Charge AB har sin bas i Örebro och arbetar rikstäckande med B2B-försäljning av laddutrustning. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med produkter, betalhantering via Monta och bidragshjälp.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick facts strip */}
-      <section className="border-y border-slate-100 bg-slate-50/50">
-        <div className="container mx-auto px-4 sm:px-6 py-10 sm:py-14">
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-10">
-            {FACTS.map((f) => (
-              <div key={f.label} className="flex min-w-0 items-center gap-3 sm:gap-4">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-100 flex items-center justify-center shrink-0">
-                  <f.icon className="w-5 h-5 text-brand-green-interactive" />
+      <section className="hero">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="hero-split">
+            <div>
+              <Breadcrumbs items={[{ name: 'Om Oss', href: '/om-oss' }]} variant="light" />
+              <p className="eyebrow mb-4">Om Clean Charge</p>
+              <h1 className="font-black text-slate-900 mb-6 sm:mb-8">
+                Vi är specialisterna<br />
+                på <span className="text-brand-green-interactive">laddinfrastruktur</span>.
+              </h1>
+              <p className="hero-lead">
+                Clean Charge AB har sin bas i Örebro och arbetar rikstäckande med B2B-försäljning av laddutrustning. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med produkter, betalhantering via Monta och bidragshjälp.
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Clean Charge i korthet">
+              {FACTS.map((f) => (
+                <div key={f.label} className="flex flex-col min-w-0 rounded-[20px] bg-[#f5f5f7] p-5 sm:p-6 [overflow-wrap:anywhere]">
+                  <f.icon className="w-5 h-5 text-brand-green-interactive mb-4" aria-hidden="true" />
+                  <dt className="order-last caption font-bold uppercase tracking-widest text-slate-600 mt-1.5">{f.label}</dt>
+                  <dd className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">{f.value}</dd>
                 </div>
-                <div className="min-w-0 [overflow-wrap:anywhere]">
-                  <p className="text-xl sm:text-2xl font-black text-slate-900 tracking-tighter leading-none">{f.value}</p>
-                  <p className="text-[13px] font-black uppercase tracking-widest text-slate-600 mt-1.5">{f.label}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </section>

@@ -11,10 +11,10 @@ export default function AudiencePage({ path, title, heading, intro, image, image
   const schemas = [breadcrumbJsonLd([{ name: title, path }]), serviceJsonLd({ name: title, path, description: intro, serviceType: 'Laddutrustning och betalhantering' }), faqJsonLd(faq)];
   return <ClientLayout>
     {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
-    <section className="pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20 bg-white"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
+    <section className="hero"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
       <Breadcrumbs items={[{ name: title, href: path }]} />
       <div className="grid items-center gap-9 sm:gap-12">
-        <div className="max-w-4xl mx-auto text-center"><h1 className="font-[800] mb-6">{heading}</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6 max-w-2xl mx-auto">{intro}</p><div className="flex flex-wrap justify-center gap-x-6 gap-y-2"><Link href="/kontakt?arende=projekt#kontaktformular" className="btn btn-primary">Planera laddprojektet med oss</Link><a href="#planera" className="inline-flex items-center min-h-12 text-brand-green-interactive font-semibold underline underline-offset-4">Se beslutsunderlaget</a></div></div>
+        <div className="hero-center"><h1 className="font-[800] mb-6">{heading}</h1><p className="hero-lead !mb-6">{intro}</p><div className="flex flex-wrap justify-center gap-x-6 gap-y-2"><Link href="/kontakt?arende=projekt#kontaktformular" className="btn btn-primary">Planera laddprojektet med oss</Link><a href="#planera" className="inline-flex items-center min-h-12 text-brand-green-interactive font-semibold underline underline-offset-4">Se beslutsunderlaget</a></div></div>
         <figure className="min-w-0"><div className="relative aspect-[4/3] lg:aspect-[2.2/1] overflow-hidden rounded-[28px]"><Image src={image} alt={imageAlt} fill sizes="(max-width: 1023px) 95vw, 1232px" priority className={`object-cover ${imagePositionClassName}`} /></div>{imageCaption && <figcaption className="text-xs text-slate-500 mt-2">{imageCaption}</figcaption>}</figure>
       </div>
     </div></section>

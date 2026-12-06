@@ -9,7 +9,7 @@ export default function Hero() {
   return <>
     <section id="home-hero" className="pt-32 pb-10 sm:pb-14 bg-white">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="text-center mx-auto max-w-5xl">
+        <div className="hero-center !max-w-5xl">
           <h1 className="display font-semibold mb-5 sm:mb-4">Laddutrustning{' '}<br />och betalhantering{' '}<br />för hela Sverige</h1>
           <p className="text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-5 sm:mb-4">Utrustning från flera fabrikat. Betalhantering med Monta.<br className="hidden sm:block" /> För företag, BRF:er och samfälligheter.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

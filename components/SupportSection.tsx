@@ -5,11 +5,11 @@ import { installationResponsibility } from '@/lib/offering';
 
 export default function SupportSection() {
   return <div className="bg-white">
-    <section className="pt-32 sm:pt-36 lg:pt-40 pb-12 sm:pb-20">
+    <section className="hero">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={[{ name: 'Support', href: '/support' }]} />
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-8 lg:gap-14 items-center">
-          <div><h1 className="font-[800] mb-6">Support för laddutrustning och betalhantering.</h1><p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-6">Beskriv vad som händer och vilken utrustning ni har. Vi hjälper er vidare med produkt- och Monta-frågor.</p><Link href="/kontakt?arende=support#kontaktformular" className="btn btn-primary">Skicka supportärende</Link><a href="#garanti" className="inline-flex min-h-11 items-center ml-0 sm:ml-6 mt-3 sm:mt-0 font-semibold text-brand-green-interactive underline underline-offset-4">Garanti på laddaren</a></div>
+        <div className="hero-split">
+          <div><h1 className="font-[800] mb-6">Support för laddutrustning och betalhantering.</h1><p className="hero-lead">Beskriv vad som händer och vilken utrustning ni har. Vi hjälper er vidare med produkt- och Monta-frågor.</p><Link href="/kontakt?arende=support#kontaktformular" className="btn btn-primary">Skicka supportärende</Link><a href="#garanti" className="inline-flex min-h-11 items-center ml-0 sm:ml-6 mt-3 sm:mt-0 font-semibold text-brand-green-interactive underline underline-offset-4">Garanti på laddaren</a></div>
           <figure className="min-w-0"><div className="relative aspect-[4/3] lg:aspect-[6/5] overflow-hidden rounded-[28px]"><Image src="/images/hero/juice-YX-BmnafcJE-unsplash.jpg" alt="Miljöbild med ansluten elbil, laddkabel och laddstolpe" fill priority sizes="(max-width: 1023px) 95vw, 48vw" className="object-cover object-[45%_50%]" /></div></figure>
         </div>
       </div>

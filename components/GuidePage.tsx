@@ -32,13 +32,15 @@ export default function GuidePage({ path, title, intro, sections, sources = [], 
   ];
   return <ClientLayout>
     {schemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}
-    <section className="pt-32 sm:pt-36 lg:pt-40 pb-10 sm:pb-14 bg-white">
+    <section className="hero">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="hero-split"><div>
         <Breadcrumbs items={[{ name: title, href: path }]} variant="light" />
-        <h1 className="font-[800] mb-6 text-balance max-w-4xl">{title}</h1>
-        <p className="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mb-6">{intro}</p>
+        <h1 className="font-[800] mb-6">{title}</h1>
+        <p className="hero-lead">{intro}</p>
         <ArticleMeta published={datePublished} modified={dateModified} reviewed={reviewed} />
         {isGrant && <Link href={contactHref} className="btn btn-primary">Få hjälp med bidragsansökan</Link>}
+        </div></div>
       </div>
     </section>
     {afterIntro && <div className="bg-white pb-10 sm:pb-14"><div className="container mx-auto max-w-7xl px-4 sm:px-6">{afterIntro}</div></div>}

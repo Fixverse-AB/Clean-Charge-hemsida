@@ -81,10 +81,9 @@ export default function BrfProjectExamplePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }} />
 
-      <section className="relative bg-white pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-4xl">
+      <section className="hero">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="hero-split"><div>
             <Breadcrumbs
               items={[
                 { name: 'Kunskapsbank', href: '/kunskap' },
@@ -92,13 +91,13 @@ export default function BrfProjectExamplePage() {
               ]}
               variant="light"
             />
-            <p className="text-sm font-black uppercase tracking-[0.25em] text-brand-green-interactive mb-6">
+            <p className="eyebrow mb-4">
               Illustrativt projektexempel
             </p>
             <h1 className="font-black text-slate-900 mb-8">
               Så kan en BRF planera <span className="text-brand-green-interactive">20 laddplatser</span> utan att låsa sig från start.
             </h1>
-            <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed max-w-3xl mb-8">
+            <p className="hero-lead">
               Det här är ett transparent projektexempel som visar hur ett typiskt BRF-upplägg kan struktureras. Det är inte ett påstående om ett namngivet, slutfört kundprojekt.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -116,7 +115,7 @@ export default function BrfProjectExamplePage() {
                 Begär genomgång
               </Link>
             </div>
-          </div>
+          </div></div>
         </div>
       </section>
 

@@ -110,6 +110,17 @@ h2 {
 .btn-secondary-dark:hover { border-color: #fff; }
 @media (max-width: 479px) { .btn { white-space: normal; text-align: center; height: auto; min-height: 48px; padding-block: 12px; } .btn-lg { min-height: 56px; } }
 
+/* Two hero templates: .hero-center (segment pages) and .hero-split (content pages). */
+.hero { background: #fff; padding-top: 8rem; padding-bottom: 3rem; }
+@media (min-width: 640px) { .hero { padding-top: 9rem; padding-bottom: 5rem; } }
+@media (min-width: 1024px) { .hero { padding-top: 10rem; } }
+.hero-center { max-width: 56rem; margin-inline: auto; text-align: center; }
+.hero-center .hero-lead { margin-inline: auto; }
+.hero-split { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; } }
+.hero-lead { font-size: 1.125rem; line-height: 1.6; color: #475569; max-width: 40rem; margin-bottom: 2rem; }
+@media (min-width: 640px) { .hero-lead { font-size: 1.25rem; } }
+
 /* Small text never below 13px. */
 .caption, .disclaimer, .eyebrow { font-size: 13px; line-height: 1.5; }
 .disclaimer { max-width: 65ch; }
