@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import MontaPrice from '@/components/MontaPrice';
 
 export default function MontaHubSection() {
   return <div className="bg-white">
@@ -57,6 +58,7 @@ export default function MontaHubSection() {
         </a>
       </div>
     </section>
+    <MontaPrice showMontaLink={false} />
     <section className="bg-[#f5f5f7] py-14 sm:py-20"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-[0.9fr_1.1fr] gap-9 lg:gap-20">
       <div><h2 className="font-bold mb-6">Har ni redan laddare?</h2><p className="text-slate-600 leading-relaxed max-w-lg mb-5">Skicka exakt modell, version och ert nuvarande upplägg. Vi undersöker vad som är möjligt innan vi bekräftar kompatibilitet eller ett plattformsbyte.</p><Link href="/kontakt?arende=monta#kontaktformular" className="btn btn-primary">Gå igenom er anläggning</Link></div>
       <div className="border-t border-slate-300 pt-6 lg:pt-0 lg:border-t-0"><h3 className="text-xl font-bold mb-4">Ta med till samtalet</h3><ul className="space-y-0">{['Fabrikat, modell, version och antal laddpunkter.', 'Vilka som ska få ladda och önskat betalningsansvar.', 'Befintlig operatör, kommunikation och kontaktperson.'].map(item => <li key={item} className="border-b border-slate-300 py-4 text-slate-700 leading-relaxed">{item}</li>)}</ul></div>

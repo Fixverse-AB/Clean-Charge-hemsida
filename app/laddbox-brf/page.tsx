@@ -19,6 +19,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleMeta from '@/components/ArticleMeta';
 import EditorialSources from '@/components/EditorialSources';
 import { ProjectChecklist } from '@/components/AudiencePage';
+import MontaPrice from '@/components/MontaPrice';
 
 const PUBLISHED_DATE = '2026-08-17';
 const MODIFIED_DATE = '2026-12-07';
@@ -387,6 +388,8 @@ export default function LaddboxBrfPage() {
           />
         </div>
       </section>
+
+      <MontaPrice />
 
       <ProjectChecklist
         title="Underlag inför föreningens nästa möte"
