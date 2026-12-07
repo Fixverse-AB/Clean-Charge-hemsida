@@ -17,7 +17,7 @@ export default function BusinessProcess() {
             ['Installation och betalhantering', `${installationResponsibility} Vi stämmer av betalhantering via Monta för kompatibel utrustning enligt överenskommelse.`],
           ].map(([title, text], index) => (
             <li key={title} className="border-t border-slate-700 pt-6">
-              <span aria-hidden="true" className="text-brand-green-interactive font-bold">0{index + 1}</span>
+              <span aria-hidden="true" className="text-cc-green font-bold">0{index + 1}</span>
               <h3 className="text-xl font-bold mt-3 mb-3">{title}</h3>
               <p className="text-slate-300 text-sm leading-relaxed">{text}</p>
             </li>

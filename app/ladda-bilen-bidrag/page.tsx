@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   "alternates": {
     "canonical": "https://www.cleancharge.se/ladda-bilen-bidrag"
   },
-  openGraph: { ...openGraphBase, type: 'article', title: "Ladda bilen-bidraget 2026 – företag, BRF och ansökan", description: "Vem kan söka, när ska ansökan lämnas och vilka underlag behövs? Guide för företag, BRF:er, samfälligheter och fastighetsbolag. Naturvårdsverket beslutar om stöd.", url: "https://www.cleancharge.se/ladda-bilen-bidrag", images: openGraphImages(undefined, "/ladda-bilen-bidrag/opengraph-image"), publishedTime: '2026-07-03', modifiedTime: '2026-11-23', authors: ['Clean Charge AB'] },
+  openGraph: { ...openGraphBase, type: 'article', title: "Ladda bilen-bidraget 2026 – företag, BRF och ansökan", description: "Vem kan söka, när ska ansökan lämnas och vilka underlag behövs? Guide för företag, BRF:er, samfälligheter och fastighetsbolag. Naturvårdsverket beslutar om stöd.", url: "https://www.cleancharge.se/ladda-bilen-bidrag", images: openGraphImages(undefined, "/ladda-bilen-bidrag/opengraph-image"), publishedTime: '2026-07-03', modifiedTime: '2026-12-07', authors: ['Clean Charge AB'] },
 };
 
 export default function Page() {
@@ -23,6 +23,16 @@ export default function Page() {
       "Aktiebolag, handelsbolag, kommanditbolag, enskilda firmor, stora fastighetsbolag och ekonomiska föreningar med affärsverksamhet kan söka. Företagets eller koncernens storlek kan påverka villkoren.",
       "Laddning för anställda, verksamhets- och tjänstebilar, hyresgäster samt gäster eller besökare kan omfattas. Beskriv användarna och skilj icke-publik laddning från publik laddning; samma regler gäller inte för alla upplägg.",
       "Ladda bilen gäller nya laddpunkter för personbilar och lätta lastbilar, inte utbyte av befintliga laddpunkter. Stödet är öppet året runt."
+    ]
+  },
+  {
+    "title": "Hur mycket bidrag kan ni få?",
+    "paragraphs": [
+      "Taket är 15 000 kronor per ny laddpunkt. Hur stor andel av de stödberättigande kostnaderna som täcks beror på vem som ska ladda och, för företag, på företagets eller koncernens storlek.",
+      "Laddning för anställda, tjänstebilar och hyresgäster: små företag kan få 50 procent, medelstora 40 procent och stora 20 procent, högst 15 000 kronor per laddpunkt. Storleken räknas på hela koncernen, inklusive partner- och anknutna företag.",
+      "Gästparkering, till exempel för kunder eller hotellgäster: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt. Stödet räknas som stöd av mindre betydelse.",
+      "Boende och medlemmar i BRF eller samfällighet: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt.",
+      "Exempel: en förening med 20 nya laddpunkter och 400 000 kronor i stödberättigande kostnader kan som mest få 200 000 kronor (50 procent). Kostar samma projekt 800 000 kronor blir taket avgörande: 20 × 15 000 = 300 000 kronor. Siffrorna följer Naturvårdsverkets vägledning i december 2026, och myndigheten beslutar i varje enskilt fall."
     ]
   },
   {
@@ -60,6 +70,10 @@ export default function Page() {
 ],
   "faq": [
     {
+      "question": "Hur mycket bidrag kan man få per laddbox?",
+      "answer": "Högst 15 000 kronor per ny laddpunkt. För BRF- och samfällighetsmedlemmar och för gästparkering täcks upp till 50 procent av kostnaderna. För laddning åt anställda, tjänstebilar och hyresgäster beror andelen på företagets storlek: 50, 40 eller 20 procent."
+    },
+    {
       "question": "Garanterar ni att vi får bidrag?",
       "answer": "Nej. Clean Charge hjälper med bedömning, underlag, ansökan och uppföljning. Naturvårdsverket prövar ansökan och beslutar om stöd."
     },
@@ -69,6 +83,7 @@ export default function Page() {
     }
   ],
   "sources": [
+    { "label": "Naturvårdsverket – villkor för föreningar och boendeorganisationer", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-foreningar-och-boendeorganisationer/" },
     { "label": "Naturvårdsverket – villkor för företag och fastighetsbolag", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-fastighetsbolag-och-foretag/" },
     { "label": "Naturvårdsverket – förbered ansökan och bilagorna", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-fastighetsbolag-och-foretag/forbered-och-skicka-in-ansokan-for-fastighetsbolag-och-foretag/" },
     {
@@ -96,7 +111,7 @@ export default function Page() {
     }
   ],
   "datePublished": "2026-07-03",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-12-07",
   "path": "/ladda-bilen-bidrag"
 }} />;
 }

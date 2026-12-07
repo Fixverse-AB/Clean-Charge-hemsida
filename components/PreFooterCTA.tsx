@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { applicationHref, installationShort, quoteHref } from '@/lib/offering';
 
 export default function PreFooterCTA() {
-  return <section className="mx-3 sm:mx-6 lg:mx-10 mb-12 rounded-[28px] bg-[#1d1d1f] text-white py-12 sm:py-20">
+  return <section aria-labelledby="prefooter-cta-heading" className="mx-3 sm:mx-6 lg:mx-10 mb-12 rounded-[28px] bg-[#1d1d1f] text-white py-12 sm:py-20">
     <div className="container mx-auto max-w-7xl px-5 sm:px-10 grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
       <div>
-        <h2 className="font-semibold mb-5">Rätt laddutrustning börjar med era behov.</h2>
+        <h2 id="prefooter-cta-heading" className="font-semibold mb-5">Rätt laddutrustning börjar med era behov.</h2>
         <p className="text-slate-300 leading-relaxed max-w-xl mb-8">Beskriv organisationen och anläggningen. Vi hjälper er med utrustning, betalhantering via Monta och bidragsunderlag för hela Sverige.</p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link href={quoteHref} className="btn btn-primary">Begär offert</Link>

@@ -12,11 +12,16 @@ import { SITE_URL, openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return PRODUCTS.map(p => ({ slug: p.id })); }
+// Keep titles near 60 characters with the " | Clean Charge AB" suffix: drop the variant when the name already carries it.
+function productTitle(name: string, variant: string) {
+  const full = `${name} – ${variant}`;
+  return full.length <= 42 ? full : name;
+}
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = getProduct((await params).slug);
   if (!product) notFound();
-  return { title: `${product.name} – ${product.variant}`, description: product.description, alternates: { canonical: `${SITE_URL}/produkter/${product.id}` }, openGraph: { ...openGraphBase, title: product.name, description: product.description, url: `${SITE_URL}/produkter/${product.id}`, images: openGraphImages() } };
+  return { title: productTitle(product.name, product.variant), description: product.description, alternates: { canonical: `${SITE_URL}/produkter/${product.id}` }, openGraph: { ...openGraphBase, title: product.name, description: product.description, url: `${SITE_URL}/produkter/${product.id}`, images: openGraphImages() } };
 }
 export default async function ProductPage({ params }: Props) {
   const product = getProduct((await params).slug);
