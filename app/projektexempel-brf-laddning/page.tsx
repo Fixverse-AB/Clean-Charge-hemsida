@@ -8,13 +8,13 @@ import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Projektexempel: Laddbox för BRF med 20 Platser',
+  title: 'Projektexempel: laddbox för BRF med 20 platser',
   description:
     'Se hur ett typiskt BRF-projekt med 20 parkeringsplatser kan planeras med lastbalansering, individuell debitering och skalbar laddinfrastruktur.',
   alternates: { canonical: 'https://www.cleancharge.se/projektexempel-brf-laddning' },
   openGraph: {
     ...openGraphBase,
-    title: 'Projektexempel: Laddbox för BRF med 20 platser | Clean Charge AB',
+    title: 'Projektexempel: laddbox för BRF med 20 platser | Clean Charge',
     description:
       'Ett transparent projektexempel som visar hur elkapacitet, lastbalansering, laddboxar och individuell debitering kan hänga ihop i en BRF.',
     url: 'https://www.cleancharge.se/projektexempel-brf-laddning',
@@ -198,7 +198,7 @@ export default function BrfProjectExamplePage() {
           </h2>
           <p className="text-slate-500 text-lg mb-10">
             Vi hjälper med utrustning, betalhantering och bidragsunderlag. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar, som också bedömer elkapacitet och dimensionering.{' '}
-            <Link href="/brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
+            <Link href="/laddbox-brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
               Laddlösning för er bostadsrättsförening
             </Link>
           </p>

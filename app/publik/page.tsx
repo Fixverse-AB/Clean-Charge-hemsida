@@ -3,8 +3,8 @@ import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Publik laddstation för företag och parkeringar",
-  "description": "Laddutrustning och betalhantering för parkeringar, handelsplatser och besöksmål.",
+  "title": "Publik laddstation för företag och parkering",
+  "description": "Publik laddning för parkeringar, handelsplatser, hotell och besöksmål: laddutrustning, betalning via Monta och stöd för laddpunkter på gästparkering.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/publik"
   },

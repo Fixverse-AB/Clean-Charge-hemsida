@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import GuidePage from '@/components/GuidePage';
+import { formatSek, productPrice } from '@/lib/prices';
+
+const p = (id: string) => formatSek(productPrice(id) ?? 0);
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Vad kostar en laddbox? Underlag för er kalkyl 2026",
+  "title": "Vad kostar en laddbox? Kalkylunderlag 2026",
   "description": "Kostnaden för laddning består av utrustning, installation och löpande tjänster. Här beskriver vi vad organisationen behöver ta med i kalkylen och hur ni får ett relevant offertunderlag.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/vad-kostar-laddbox"
@@ -20,7 +23,7 @@ export default function Page() {
     {
       "title": "Håll isär utrustning och installation",
       "paragraphs": [
-        "Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Priser publiceras inte på den öppna webbplatsen. Ansök om kundkonto och beskriv behovet så återkommer vi personligen med nästa steg.",
+        `Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Laddboxarna i sortimentet har pris per styck exkl. moms på produktsidan: Zaptec Go ${p('zaptec-go')}, Easee Charge Core ${p('easee-charge-core')}, Zaptec Pro MID med bakplatta ${p('zaptec-pro-mid')}, Easee Charge Pro ${p('easee-charge-pro')} och Charge Amps Aura RCD ${p('charge-amps-aura-rcd')}. Frakt tillkommer. Stolpar, fundament, kablar och övriga tillbehör prissätts i offert.`,
         "Installation ingår inte i ett allmänt produktpris. Ni använder egen installatör eller ber oss förmedla en kontakt och tecknar installationsavtalet direkt med dem."
       ]
     },
@@ -34,7 +37,7 @@ export default function Page() {
     {
       "title": "Räkna med betalhantering och förvaltning",
       "paragraphs": [
-        "Betalhantering via Monta är skild från inköpet av utrustning. Be om bekräftade villkor för plattform, debitering, administration och eventuell support. Funktionerna behöver stämmas av för exakt laddarmodell.",
+        "Betalhantering via Monta är skild från inköpet av utrustning. Den kostar 69 kr per laddpunkt och månad, allt inkluderat, plus 8 procent av laddintäkten exkl. moms (5 procent från 50 laddpunkter), utan bindningstid. Funktionerna behöver stämmas av för exakt laddarmodell.",
         "Räkna även på anläggningens elförbrukning och era egna kostnader för drift och förvaltning. Vi lovar ingen viss besparing eller intäkt."
       ]
     },
@@ -55,8 +58,8 @@ export default function Page() {
   ],
   "faq": [
     {
-      "question": "Varför visar ni inga produktpriser?",
-      "answer": "Produktpriser lämnas till godkända organisationskunder. Ansök om kundkonto eller kontakta oss om en offert. Vi granskar organisationen manuellt och återkommer personligen."
+      "question": "Visar ni priser på laddboxarna?",
+      "answer": `Ja. Laddboxarna har pris per styck exkl. moms på respektive produktsida, från ${p('zaptec-go')} för Zaptec Go. Frakt och installation tillkommer. Stolpar, fundament, kablar och tillbehör prissätts i offert.`
     },
     {
       "question": "Ingår installation i utrustningen?",
@@ -103,7 +106,7 @@ export default function Page() {
           <li><strong className="font-semibold text-slate-900">Löpande kostnader:</strong> el, betalhantering, drift och administration.</li>
           <li><strong className="font-semibold text-slate-900">Eventuellt bidrag:</strong> be om en bedömning för föreningens upplägg. Myndigheten beslutar.</li>
         </ul>
-        <Link href="/brf" className="btn btn-primary mt-6">Få offertunderlag för er BRF</Link>
+        <Link href="/laddbox-brf" className="btn btn-primary mt-6">Få offertunderlag för er BRF</Link>
       </div>
     </section>
   </GuidePage>;

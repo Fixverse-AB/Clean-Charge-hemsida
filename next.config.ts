@@ -70,6 +70,9 @@ const nextConfig: NextConfig = {
       // CDX + Googles index 2026-07-13). Relansen till Next.js släppte alla
       // gamla paths till 404 — dessa behåller länkkraft och fångar besökare
       // från gamla SERP-träffar. Specifika regler före wildcard (första träff vinner).
+      // /brf slogs ihop med /laddbox-brf 2026-12-07 (två BRF-sidor konkurrerade
+      // om samma sökningar och /brf indexerades aldrig).
+      { source: '/brf', destination: '/laddbox-brf', permanent: true },
       { source: '/kommersiellt', destination: '/foretag', permanent: true },
       { source: '/kopvillkor', destination: '/villkor', permanent: true },
       { source: '/gdpr', destination: '/integritetspolicy', permanent: true },
@@ -85,6 +88,9 @@ const nextConfig: NextConfig = {
       { source: '/varukorg', destination: '/produkter', permanent: true },
       // Siemens-produkterna var DC-laddare; övriga produkt-URL:er → /produkter.
       { source: '/produkt/siemens-:slug', destination: '/dc-laddstation', permanent: true },
+      // Gamla produkt-URL:er som har en direkt motsvarighet i dagens katalog.
+      { source: '/produkt/zaptec-go-hemladdare', destination: '/produkter/zaptec-go', permanent: true },
+      { source: '/produkt/zaptec-pro-foretag', destination: '/produkter/zaptec-pro-mid', permanent: true },
       { source: '/produkt/:slug*', destination: '/produkter', permanent: true },
       { source: '/produkt-kategori/snabbladdare', destination: '/dc-laddstation', permanent: true },
       { source: '/produkt-kategori/:slug*', destination: '/produkter', permanent: true },

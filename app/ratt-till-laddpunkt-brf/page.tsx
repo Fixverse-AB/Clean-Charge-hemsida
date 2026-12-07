@@ -3,7 +3,7 @@ import GuidePage from '@/components/GuidePage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 const path = '/ratt-till-laddpunkt-brf';
-const title = 'Rätt till laddpunkt i BRF – checklista för styrelsen';
+const title = 'Rätt till laddpunkt i BRF – checklista';
 const description = 'Har en boende begärt en laddpunkt? Checklista för BRF-styrelsen om avtal, tekniskt underlag, kostnadsansvar och beslut enligt reglerna från 29 maj 2026.';
 const published = '2026-11-09';
 
@@ -66,7 +66,7 @@ export default function Page() {
       },
     ]}
     links={[
-      { label: 'Få offertunderlag för er BRF', href: '/brf' },
+      { label: 'Få offertunderlag för er BRF', href: '/laddbox-brf' },
       { label: 'Kalkylchecklista: vad kostar en laddbox?', href: '/vad-kostar-laddbox' },
       { label: 'Laddbox till BRF – teknik och planering', href: '/laddbox-brf' },
     ]}

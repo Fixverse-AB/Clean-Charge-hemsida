@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
-const searchTitle = 'Laddlösning för BRF i Göteborg – så väljer ni rätt | Clean Charge AB';
+const searchTitle = 'Laddbox och laddlösning för BRF i Göteborg | Clean Charge';
 const searchDescription = 'Ska er BRF i Göteborg börja med några laddplatser eller förbereda fler direkt? Jämför alternativen utifrån garaget, elkapaciteten och hur de boende betalar.';
 
 export const metadata: Metadata = {
@@ -43,6 +43,10 @@ export default function Page() {
     {
       "label": "BRF och fastighetsbolag",
       "href": "/fastighetsbolag"
+    },
+    {
+      "label": "Laddbox för BRF",
+      "href": "/laddbox-brf"
     },
     {
       "label": "Samfälligheter",

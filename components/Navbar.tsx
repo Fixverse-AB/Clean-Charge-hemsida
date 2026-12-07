@@ -32,7 +32,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const solutionLinks = [
     { id: 'bidrag', label: 'Bidragshjälp', href: '/ladda-bilen-bidrag' },
     { id: 'foretag', label: 'Företag', href: '/foretag' },
-    { id: 'brf', label: 'BRF', href: '/brf' },
+    { id: 'brf', label: 'BRF', href: '/laddbox-brf' },
     { id: 'fastighet', label: 'Fastighetsbolag', href: '/fastighetsbolag' },
     { id: 'samfallighet', label: 'Samfällighet', href: '/samfallighet' },
     { id: 'publik', label: 'Publik Laddning', href: '/publik' },

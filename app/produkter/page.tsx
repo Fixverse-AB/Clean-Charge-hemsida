@@ -22,7 +22,9 @@ export default async function ProdukterPage({ searchParams }: { searchParams: Se
   const q = value('q'); const category = value('category'); const brand = value('brand');
   const products = filterProducts({ q, category, brand });
   const availableProducts = getAvailableProducts();
-  const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: availableProducts.map((product, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'Product', '@id': `${SITE_URL}/produkter/${product.id}`, name: product.name, description: product.description, url: `${SITE_URL}/produkter/${product.id}`, ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}) } })) };
+  const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', // Sammanfattningssida: bara position + url. Produktdatan finns på respektive
+  // produktsida, så listan dubblerar inte Product-objekt utan pris (offers).
+  itemListElement: availableProducts.map((product, index) => ({ '@type': 'ListItem', position: index + 1, url: `${SITE_URL}/produkter/${product.id}`, name: product.name })) };
   const brands = [...new Set(availableProducts.map(product => product.brand).filter(Boolean))];
   const field = 'w-full min-h-12 rounded-xl border border-slate-300 bg-white text-slate-900 px-3 py-3';
   return <ClientLayout>

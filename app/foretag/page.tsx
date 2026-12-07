@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import AudiencePage, { DecisionTable, ProjectChecklist } from '@/components/AudiencePage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
+import MontaPrice from '@/components/MontaPrice';
 
 export const metadata: Metadata = {
-  "title": "Laddbox för företag",
-  "description": "Laddutrustning för arbetsplatser, verksamhetsfordon och besökare i hela Sverige.",
+  "title": "Laddbox för företag – laddstolpar och bidrag",
+  "description": "Laddbox och laddstolpar för företag: utrustning för personal, verksamhetsfordon och besökare, betalning via Monta och hjälp med Ladda bilen-bidraget.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/foretag"
   },
@@ -25,5 +26,7 @@ export default function Page() {
     ]} />
     <ProjectChecklist title="Samla ett användbart projektunderlag" intro="Ett gemensamt underlag förenklar dialogen med oss och er installatör. Bidragsfrågan behöver bedömas för just er verksamhet innan ni binder er till ett köp." items={['Adresser, antal parkeringsplatser och vilka användargrupper som ska ladda.', 'Fordonens parkeringstid, laddbehov och planerad utbyggnad.', 'Tillgängliga elunderlag och kontaktperson hos er installatör.', 'Önskat betalningsansvar, uppföljning och beslutsansvar inom företaget.']} source={{ label: 'Naturvårdsverket – fastighetsbolag och företag', url: 'https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-fastighetsbolag-och-foretag/' }} />
     <section className="py-12 sm:py-16"><div className="container mx-auto max-w-7xl px-4 sm:px-6"><h2 className="text-2xl font-bold mb-4">Planera effekt och utbyggnad tillsammans.</h2><p className="text-slate-600 leading-relaxed max-w-3xl">Lastbalansering kan fördela tillgänglig effekt men ersätter inte en bedömning av elanslutningen. Er installatör utreder kapacitet och dimensionering. Vi stämmer av laddare, mätning och tillbehör mot underlaget.</p><Link href="/lastbalansering-laddbox" className="inline-flex min-h-11 items-center mt-4 font-semibold text-brand-green-interactive underline">Läs om lastbalansering</Link><Link href="/dc-laddstation#ac-eller-dc" className="flex w-fit min-h-11 items-center font-semibold text-brand-green-interactive underline">Jämför AC och DC för företagets fordon</Link></div></section>
+    <MontaPrice />
+    <section className="py-12 sm:py-16 border-t border-slate-200"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8"><div><h2 className="font-bold mb-4">Läs vidare inför beslutet</h2><p className="text-slate-600 leading-relaxed">Kostnad, bidrag och laddtyp hänger ihop. Här finns underlagen som brukar behövas innan företaget begär offert.</p></div><ul className="flex flex-col items-start">{[['Vad kostar en laddbox? Kalkylunderlag','/vad-kostar-laddbox'],['Ladda bilen-bidraget för företag','/ladda-bilen-bidrag'],['DC-laddstation för företag','/dc-laddstation'],['Publik laddning för besökare och gäster','/publik']].map(([label, href]) => <li key={href}><Link href={href} className="inline-flex items-center min-h-11 font-semibold text-brand-green-interactive underline">{label}</Link></li>)}</ul></div></section>
   </AudiencePage>;
 }

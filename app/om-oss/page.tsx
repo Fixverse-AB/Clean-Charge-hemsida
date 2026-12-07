@@ -23,7 +23,7 @@ const aboutPageJsonLd = {
 };
 
 export const metadata: Metadata = {
-  title: 'Om Oss – Laddexperter i Örebro',
+  title: 'Om oss – laddexperter i Örebro',
   description:
     'Clean Charge AB grundades 2021 i Örebro. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med laddutrustning, betalhantering och bidragshjälp.',
   alternates: { canonical: 'https://www.cleancharge.se/om-oss' },
@@ -82,7 +82,7 @@ export default function OmOssPage() {
                 på <span className="text-brand-green-interactive">laddinfrastruktur</span>.
               </h1>
               <p className="hero-lead">
-                Clean Charge AB har sin bas i Örebro och arbetar rikstäckande med B2B-försäljning av laddutrustning. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med produkter, betalhantering via Monta och bidragshjälp.
+                Clean Charge AB har sin bas i <Link href="/laddbox-orebro" className="text-brand-green-interactive font-semibold underline underline-offset-4">Örebro</Link> och arbetar rikstäckande med B2B-försäljning av laddutrustning. Vi hjälper företag, BRF:er, samfälligheter och fastighetsbolag med produkter, betalhantering via Monta och bidragshjälp.
               </p>
             </div>
             <dl className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Clean Charge i korthet">

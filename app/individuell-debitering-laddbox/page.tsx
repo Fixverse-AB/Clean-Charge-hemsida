@@ -8,13 +8,13 @@ import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Individuell Debitering av Laddbox – Så Fungerar Det',
+  title: 'Individuell debitering av laddbox – guide',
   description:
     'Guide till individuell debitering av laddbox för BRF, samfällighet och företag. Se hur användare identifieras, hur kWh mäts och hur betalning kan automatiseras via Monta.',
   alternates: { canonical: 'https://www.cleancharge.se/individuell-debitering-laddbox' },
   openGraph: {
     ...openGraphBase,
-    title: 'Individuell debitering av laddbox – Guide | Clean Charge AB',
+    title: 'Individuell debitering av laddbox – guide | Clean Charge',
     description:
       'Så fungerar mätning, prissättning och automatisk debitering av elbilsladdning för BRF, samfällighet och företag.',
     url: 'https://www.cleancharge.se/individuell-debitering-laddbox',
