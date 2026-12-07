@@ -30,7 +30,7 @@ export default function Page() {
     "paragraphs": [
       "Taket är 15 000 kronor per ny laddpunkt. Hur stor andel av de stödberättigande kostnaderna som täcks beror på vem som ska ladda och, för företag, på företagets eller koncernens storlek.",
       "Laddning för anställda, tjänstebilar och hyresgäster: små företag kan få 50 procent, medelstora 40 procent och stora 20 procent, högst 15 000 kronor per laddpunkt. Storleken räknas på hela koncernen, inklusive partner- och anknutna företag.",
-      "Gästparkering, till exempel för kunder eller hotellgäster: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt. Stödet räknas som stöd av mindre betydelse.",
+      "Gästparkering, till exempel för kunder eller hotellgäster: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt. Stödet räknas som stöd av mindre betydelse. Söker företaget samtidigt stöd för laddning åt anställda, tjänstebilar eller hyresgäster beror andelen för gästparkeringen i stället på företagets storlek.",
       "Boende och medlemmar i BRF eller samfällighet: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt.",
       "Exempel: en förening med 20 nya laddpunkter och 400 000 kronor i stödberättigande kostnader kan som mest få 200 000 kronor (50 procent). Kostar samma projekt 800 000 kronor blir taket avgörande: 20 × 15 000 = 300 000 kronor. Siffrorna följer Naturvårdsverkets vägledning i december 2026, och myndigheten beslutar i varje enskilt fall."
     ]
@@ -71,7 +71,7 @@ export default function Page() {
   "faq": [
     {
       "question": "Hur mycket bidrag kan man få per laddbox?",
-      "answer": "Högst 15 000 kronor per ny laddpunkt. För BRF- och samfällighetsmedlemmar och för gästparkering täcks upp till 50 procent av kostnaderna. För laddning åt anställda, tjänstebilar och hyresgäster beror andelen på företagets storlek: 50, 40 eller 20 procent."
+      "answer": "Högst 15 000 kronor per ny laddpunkt. För BRF- och samfällighetsmedlemmar och för gästparkering täcks upp till 50 procent av kostnaderna. För laddning åt anställda, tjänstebilar och hyresgäster beror andelen på företagets storlek: 50, 40 eller 20 procent. Det gäller även gästparkeringen om den söks samtidigt med sådan laddning."
     },
     {
       "question": "Garanterar ni att vi får bidrag?",
