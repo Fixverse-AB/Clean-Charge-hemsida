@@ -20,7 +20,7 @@ export default function Page() {
     {
       "title": "Håll isär utrustning och installation",
       "paragraphs": [
-        "Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Priser publiceras inte på den öppna webbplatsen. Ansök om kundkonto och beskriv behovet så återkommer vi personligen med nästa steg.",
+        "Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Laddboxarna i sortimentet har pris per styck exkl. moms på produktsidan: Zaptec Go 5 412 kr, Easee Charge Core 7 530 kr, Zaptec Pro MID med bakplatta 9 442 kr, Easee Charge Pro 9 878 kr och Charge Amps Aura RCD 13 525 kr. Frakt tillkommer. Stolpar, fundament, kablar och övriga tillbehör prissätts i offert.",
         "Installation ingår inte i ett allmänt produktpris. Ni använder egen installatör eller ber oss förmedla en kontakt och tecknar installationsavtalet direkt med dem."
       ]
     },
@@ -34,7 +34,7 @@ export default function Page() {
     {
       "title": "Räkna med betalhantering och förvaltning",
       "paragraphs": [
-        "Betalhantering via Monta är skild från inköpet av utrustning. Be om bekräftade villkor för plattform, debitering, administration och eventuell support. Funktionerna behöver stämmas av för exakt laddarmodell.",
+        "Betalhantering via Monta är skild från inköpet av utrustning. Den kostar 69 kr per laddpunkt och månad, allt inkluderat, plus 8 procent av laddintäkten exkl. moms (5 procent från 50 laddpunkter), utan bindningstid. Funktionerna behöver stämmas av för exakt laddarmodell.",
         "Räkna även på anläggningens elförbrukning och era egna kostnader för drift och förvaltning. Vi lovar ingen viss besparing eller intäkt."
       ]
     },
@@ -55,8 +55,8 @@ export default function Page() {
   ],
   "faq": [
     {
-      "question": "Varför visar ni inga produktpriser?",
-      "answer": "Produktpriser lämnas till godkända organisationskunder. Ansök om kundkonto eller kontakta oss om en offert. Vi granskar organisationen manuellt och återkommer personligen."
+      "question": "Visar ni priser på laddboxarna?",
+      "answer": "Ja. Laddboxarna har pris per styck exkl. moms på respektive produktsida, från 5 412 kr för Zaptec Go. Frakt och installation tillkommer. Stolpar, fundament, kablar och tillbehör prissätts i offert."
     },
     {
       "question": "Ingår installation i utrustningen?",

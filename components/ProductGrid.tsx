@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PRODUCTS, quoteHref } from '@/lib/catalog';
 import type { Product } from '@/types';
+import { formatSek, productPrice } from '@/lib/prices';
 
 export default function ProductGrid({ products = PRODUCTS, limit }: { products?: Product[]; limit?: number }) {
   const visible = limit ? products.slice(0, limit) : products;
@@ -18,6 +19,7 @@ export default function ProductGrid({ products = PRODUCTS, limit }: { products?:
           <p className="text-xs sm:text-sm font-medium text-slate-600 mb-2">{product.brand || 'Montage'}{product.kind === 'paket' ? ' · Paket' : ''}</p>
           <h3 className="text-base sm:text-2xl tracking-tight leading-tight"><Link href={`/produkter/${product.id}`} className={`group-hover:text-brand-green-interactive ${charger ? 'after:absolute after:inset-0' : 'inline-flex min-h-11 items-center'}`}>{product.name}</Link></h3>
           <p className="text-sm text-slate-600 leading-relaxed mt-2">{product.variant}</p>
+          {productPrice(product.id) && <p className="mt-2 text-sm sm:text-base font-semibold tabular-nums">{formatSek(productPrice(product.id)!)} <span className="font-normal text-slate-600">exkl. moms</span></p>}
         </div>
         <div className={`min-w-0 ${charger ? 'mt-5 hidden sm:block' : ''}`}><p className="text-sm text-slate-600 leading-relaxed max-w-lg">{product.description}</p><ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium mt-3">{product.features.map(feature => <li key={feature}>{feature}</li>)}</ul></div>
         <div className={`${charger ? 'relative z-10 mt-auto pt-2 sm:pt-4' : 'sm:col-span-2 xl:col-span-1 xl:self-center xl:flex-col'} flex flex-wrap gap-x-6 gap-y-1 items-start`}>

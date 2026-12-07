@@ -7,7 +7,8 @@ import ClientLayout from '@/app/ClientLayout';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ProductVisual from '@/components/ProductVisual';
 import { PRODUCTS, CATEGORIES, getProduct } from '@/lib/catalog';
-import { breadcrumbJsonLd } from '@/lib/jsonld';
+import { LOCAL_BUSINESS_ID, breadcrumbJsonLd } from '@/lib/jsonld';
+import { PRICE_VALID_UNTIL, formatSek, productPrice } from '@/lib/prices';
 import { SITE_URL, openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -28,7 +29,9 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
   const category = CATEGORIES.find(c => c.id === product.category)!;
   const productImage = product.image || product.modelImage?.src;
-  const schemas = [breadcrumbJsonLd([{ name: 'Produkter', path: '/produkter' }, { name: product.name, path: `/produkter/${product.id}` }]), { '@context': 'https://schema.org', '@type': 'Product', '@id': `${SITE_URL}/produkter/${product.id}`, name: product.name, description: product.description, model: product.model, ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}), category: category.name, additionalProperty: product.specifications.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value })), ...(productImage ? { image: `${SITE_URL}${productImage}` } : {}) }];
+  const price = productPrice(product.id);
+  const offers = price ? { offers: { '@type': 'Offer', url: `${SITE_URL}/produkter/${product.id}`, price, priceCurrency: 'SEK', priceValidUntil: PRICE_VALID_UNTIL, itemCondition: 'https://schema.org/NewCondition', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'SEK', valueAddedTaxIncluded: false }, seller: { '@id': LOCAL_BUSINESS_ID } } } : {};
+  const schemas = [breadcrumbJsonLd([{ name: 'Produkter', path: '/produkter' }, { name: product.name, path: `/produkter/${product.id}` }]), { '@context': 'https://schema.org', '@type': 'Product', '@id': `${SITE_URL}/produkter/${product.id}`, name: product.name, description: product.description, model: product.model, ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}), category: category.name, additionalProperty: product.specifications.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value })), ...(productImage ? { image: `${SITE_URL}${productImage}` } : {}), ...offers }];
   const verifiedDate = product.verifiedAt ? new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(product.verifiedAt)) : '4 november 2026';
   const sensorVariants = product.brand === 'Perific' ? PRODUCTS.filter(candidate => candidate.brand === 'Perific') : [];
   return <ClientLayout>
@@ -49,6 +52,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">{product.description}</p>
           {product.manufacturerWarranty && <a href="#garanti" className="inline-flex items-center gap-2 min-h-11 mb-4 text-sm font-semibold text-brand-green-interactive underline underline-offset-4"><ShieldCheck aria-hidden="true" className="w-5 h-5 shrink-0" />{product.manufacturerWarranty.summary}</a>}
           <ul className="flex flex-wrap gap-x-6 gap-y-3 border-y border-slate-200 py-5 mb-7">{product.features.map(feature => <li key={feature} className="text-sm font-semibold">{feature}</li>)}</ul>
+          {price && <div className="mb-7"><p className="tabular-nums"><span className="text-3xl sm:text-4xl font-[800] tracking-tight">{formatSek(price)}</span> <span className="text-base text-slate-600">exkl. moms</span></p><p className="text-sm text-slate-600 leading-relaxed mt-2">Pris per {product.kind === 'paket' ? 'paket' : 'st'}. Frakt och installation tillkommer. Installationen görs av en behörig elektriker, er egen eller en som vi förmedlar.</p></div>}
           {sensorVariants.length > 0 && <nav aria-label="Välj sensorvariant" className="mb-7"><p className="text-sm font-semibold mb-3">Strömsensorernas öppning</p><div className="flex flex-wrap gap-3">{sensorVariants.map(candidate => <Link key={candidate.id} href={`/produkter/${candidate.id}`} aria-current={candidate.id === product.id ? 'page' : undefined} className={`inline-flex min-h-12 items-center px-5 py-3 rounded-full text-sm font-semibold border ${candidate.id === product.id ? 'border-brand-green-interactive bg-[#f5f5f7] text-brand-green-interactive' : 'border-slate-300 hover:border-brand-green-interactive'}`}>{candidate.features[0]} sensorer</Link>)}</div></nav>}
           <form action="/kontakt#kontaktformular" method="get" className="rounded-[28px] bg-[#f5f5f7] p-6 sm:p-8">
             <input type="hidden" name="productId" value={product.id} />
