@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import GuidePage from '@/components/GuidePage';
+import { formatSek, productPrice } from '@/lib/prices';
+
+const p = (id: string) => formatSek(productPrice(id) ?? 0);
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -20,7 +23,7 @@ export default function Page() {
     {
       "title": "Håll isär utrustning och installation",
       "paragraphs": [
-        "Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Laddboxarna i sortimentet har pris per styck exkl. moms på produktsidan: Zaptec Go 5 412 kr, Easee Charge Core 7 530 kr, Zaptec Pro MID med bakplatta 9 442 kr, Easee Charge Pro 9 878 kr och Charge Amps Aura RCD 13 525 kr. Frakt tillkommer. Stolpar, fundament, kablar och övriga tillbehör prissätts i offert.",
+        `Antal laddpunkter, laddarmodell och tillbehör påverkar utrustningskostnaden. Laddboxarna i sortimentet har pris per styck exkl. moms på produktsidan: Zaptec Go ${p('zaptec-go')}, Easee Charge Core ${p('easee-charge-core')}, Zaptec Pro MID med bakplatta ${p('zaptec-pro-mid')}, Easee Charge Pro ${p('easee-charge-pro')} och Charge Amps Aura RCD ${p('charge-amps-aura-rcd')}. Frakt tillkommer. Stolpar, fundament, kablar och övriga tillbehör prissätts i offert.`,
         "Installation ingår inte i ett allmänt produktpris. Ni använder egen installatör eller ber oss förmedla en kontakt och tecknar installationsavtalet direkt med dem."
       ]
     },
@@ -56,7 +59,7 @@ export default function Page() {
   "faq": [
     {
       "question": "Visar ni priser på laddboxarna?",
-      "answer": "Ja. Laddboxarna har pris per styck exkl. moms på respektive produktsida, från 5 412 kr för Zaptec Go. Frakt och installation tillkommer. Stolpar, fundament, kablar och tillbehör prissätts i offert."
+      "answer": `Ja. Laddboxarna har pris per styck exkl. moms på respektive produktsida, från ${p('zaptec-go')} för Zaptec Go. Frakt och installation tillkommer. Stolpar, fundament, kablar och tillbehör prissätts i offert.`
     },
     {
       "question": "Ingår installation i utrustningen?",

@@ -3,9 +3,9 @@
 // inköpspriser, marginaler, leverantörer eller artikelnummer i repot.
 // Produkter utan pris här visas som "pris i offert" och saknar offers i JSON-LD.
 export const PRODUCT_PRICES: Record<string, number> = {
-  'zaptec-go': 5412,
-  'zaptec-pro-mid': 9442,
-  'easee-charge-core': 7530,
+  'zaptec-go': 5413,
+  'zaptec-pro-mid': 9527,
+  'easee-charge-core': 7060,
   'easee-charge-pro': 9878,
   'charge-amps-aura-rcd': 13525,
 };
