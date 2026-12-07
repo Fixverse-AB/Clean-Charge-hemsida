@@ -18,14 +18,15 @@ import FaqSection from '@/components/FaqSection';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleMeta from '@/components/ArticleMeta';
 import EditorialSources from '@/components/EditorialSources';
+import { ProjectChecklist } from '@/components/AudiencePage';
 
 const PUBLISHED_DATE = '2026-08-17';
-const MODIFIED_DATE = '2026-11-04';
+const MODIFIED_DATE = '2026-12-07';
 
 export const metadata: Metadata = {
-  title: 'Laddbox till BRF – Lastbalansering & Debitering',
+  title: 'Laddbox för BRF – el, debitering och bidrag',
   description:
-    'Guide till laddbox i bostadsrättsförening: lastbalansering i garaget, individuell debitering via Monta och Ladda bilen-bidraget. Från styrelseunderlag till drift.',
+    'Laddbox för BRF: underlag för styrelsen, lastbalansering i garaget, individuell debitering via Monta och Ladda bilen-bidraget. Från beslut till drift.',
   keywords: [
     'laddbox brf',
     'laddbox bostadsrättsförening',
@@ -387,6 +388,45 @@ export default function LaddboxBrfPage() {
         </div>
       </section>
 
+      <ProjectChecklist
+        title="Underlag inför föreningens nästa möte"
+        intro="Vi hjälper er att samla produktinformation och bidragsunderlag. Föreningen fattar sina beslut och myndigheten prövar stödansökan. Stäm av ansökningsordningen innan bindande köp."
+        items={[
+          'Antal befintliga och planerade laddplatser samt vilka som ska använda dem.',
+          'Uppgifter om garage, mark, elanslutning och befintlig laddutrustning.',
+          'Önskad modell för betalning, åtkomst och löpande kontakt.',
+          'Installatörens tekniska bedömning och tydligt avgränsade offerter.',
+        ]}
+        source={{ label: 'Naturvårdsverket – föreningar och boendeorganisationer', url: 'https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-foreningar-och-boendeorganisationer/' }}
+      />
+
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+          <div>
+            <h2 className="font-black text-slate-900 mb-4">Fördjupning för styrelsen</h2>
+            <p className="text-slate-600 leading-relaxed">
+              Guider om de frågor som brukar avgöra beslutet: medlemmars rätt till laddpunkt, elkapacitet, debitering och hur ett färdigt projekt kan se ut.
+            </p>
+          </div>
+          <ul className="flex flex-col items-start">
+            {[
+              ['Rätt till laddpunkt i BRF – checklista för styrelsen', '/ratt-till-laddpunkt-brf'],
+              ['Projektexempel: laddbox för BRF med 20 platser', '/projektexempel-brf-laddning'],
+              ['Lastbalansering för laddbox – så fungerar det', '/lastbalansering-laddbox'],
+              ['Individuell debitering av laddbox', '/individuell-debitering-laddbox'],
+              ['Ladda bilen-bidraget för BRF och samfällighet', '/ladda-bilen-bidrag'],
+              ['Vad kostar en laddbox?', '/vad-kostar-laddbox'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="inline-flex items-center min-h-11 font-semibold text-brand-green-interactive underline">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <FaqSection entries={faqEntries} />
 
       <RelatedSolutions current="fastighetsbolag" />
@@ -398,8 +438,8 @@ export default function LaddboxBrfPage() {
           </h2>
           <p className="text-slate-500 text-lg mb-10">
             Skicka adress och ungefärligt antal platser. Vi återkommer om produktval och betalhantering. Installatören bedömer elförutsättningarna.{' '}
-            <Link href="/brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
-              Laddlösning för er bostadsrättsförening
+            <Link href="/ratt-till-laddpunkt-brf" className="inline-flex items-center min-h-11 text-brand-green-interactive font-semibold underline">
+              Checklista: rätt till laddpunkt i BRF
             </Link>
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

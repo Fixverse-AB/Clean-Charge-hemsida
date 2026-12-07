@@ -8,7 +8,7 @@ import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 const description = 'Information om laddbox hemma. Clean Charges försäljning riktar sig till organisationer; befintliga privatkunder kan kontakta oss för support.';
 export const metadata: Metadata = {
-  title: 'Laddbox hemma – information för privatpersoner', description,
+  title: 'Laddbox hemma – för privatpersoner', description,
   alternates: { canonical: 'https://www.cleancharge.se/privat' },
   openGraph: { ...openGraphBase, title: 'Laddbox hemma – information och support', description, url: 'https://www.cleancharge.se/privat', images: openGraphImages() },
 };

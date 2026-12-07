@@ -7,7 +7,7 @@ import { PRODUCTS } from '@/lib/catalog';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
 
 export const metadata: Metadata = {
-  title: 'Typ 2-laddkablar – jämför 11 och 22 kW samt längder',
+  title: 'Typ 2-laddkablar – 11 eller 22 kW och längder',
   description: 'Jämför raka Typ 2-laddkablar för 16 A och upp till 11 kW eller 32 A och upp till 22 kW vid trefas. Hitta rätt längd från 3 till 20 meter.',
   alternates: { canonical: 'https://www.cleancharge.se/produkter/laddkablar' },
 };

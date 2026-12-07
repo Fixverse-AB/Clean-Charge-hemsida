@@ -3,7 +3,7 @@ import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Laddbox för BRF i Malmö och Lund",
+  "title": "Laddbox för BRF i Malmö, Lund och Skåne",
   "description": "Laddutrustning och betalhantering för BRF:er och fastighetsbolag i Malmö, Lund och Öresundsregionen. Befintlig förberedelse för laddning behöver granskas innan ni väljer utrustning.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/fastighetsbolag/malmo"
@@ -40,6 +40,10 @@ export default function Page() {
     {
       "label": "BRF och fastighetsbolag",
       "href": "/fastighetsbolag"
+    },
+    {
+      "label": "Laddbox för BRF",
+      "href": "/laddbox-brf"
     },
     {
       "label": "Samfälligheter",

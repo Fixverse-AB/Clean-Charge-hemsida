@@ -3,7 +3,7 @@ import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Laddstation för BRF i Stockholm",
+  "title": "Laddbox och laddstation för BRF i Stockholm",
   "description": "För föreningsgarage i Stockholm behöver befintlig elkapacitet, kabelvägar och användarhantering bedömas tillsammans. Clean Charge hjälper med utrustning från flera fabrikat, betalhantering via Monta och bidragsunderlag.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/fastighetsbolag/stockholm"
@@ -45,6 +45,10 @@ export default function Page() {
     {
       "label": "BRF och fastighetsbolag",
       "href": "/fastighetsbolag"
+    },
+    {
+      "label": "Laddbox för BRF",
+      "href": "/laddbox-brf"
     },
     {
       "label": "Samfälligheter",

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.cleancharge.se'),
   title: {
     default: 'Clean Charge AB | Laddbox för Företag & Fastighetsbolag',
-    template: '%s | Clean Charge AB',
+    template: '%s | Clean Charge',
   },
   description:
     'Laddutrustning, betalhantering via Monta och bidragshjälp för företag, BRF:er, samfälligheter och fastighetsbolag i hela Sverige.',

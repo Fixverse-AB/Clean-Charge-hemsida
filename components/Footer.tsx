@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
               {[
                 { label: 'Kundansökan', href: '/kontakt?arende=kundansokan' },
                 { label: 'För Företag', href: '/foretag' },
-                { label: 'För BRF', href: '/brf' },
+                { label: 'För BRF', href: '/laddbox-brf' },
                 { label: 'För Samfällighet', href: '/samfallighet' },
                 { label: 'Publik Laddning', href: '/publik' },
                 { label: 'Snabbladdning (DC)', href: '/dc-laddstation' },
@@ -89,7 +89,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-1">
               {[
                 { label: 'Kunskapsbank', href: '/kunskap' },
-                { label: 'Laddbox till BRF', href: '/laddbox-brf' },
+                { label: 'Rätt till laddpunkt i BRF', href: '/ratt-till-laddpunkt-brf' },
                 { label: 'Support & Manualer', href: '/support' },
                 { label: 'Installation och ansvar', href: '/support#installation' },
                 { label: 'Monta Hjälpcenter', href: 'https://monta.com/help' },

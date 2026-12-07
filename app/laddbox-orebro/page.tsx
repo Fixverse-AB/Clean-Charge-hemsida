@@ -3,8 +3,8 @@ import OfferingPage from '@/components/OfferingPage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Laddbox i Örebro – utrustning för organisationer",
-  "description": "Clean Charge har sitt huvudkontor på Mogatan 11A, 702 13 Örebro och hjälper organisationer med laddutrustning i hela Sverige. För företag och föreningar i Örebro gäller samma modell: utrustning och betalhantering från oss, separat avtal med installatören.",
+  "title": "Laddbox Örebro – företag, BRF och föreningar",
+  "description": "Laddbox i Örebro för företag, BRF och samfälligheter. Laddutrustning, betalning via Monta och hjälp med Ladda bilen-bidraget från vårt kontor på Mogatan 11A.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/laddbox-orebro"
   },
@@ -40,6 +40,10 @@ export default function Page() {
     {
       "label": "BRF och fastighetsbolag",
       "href": "/fastighetsbolag"
+    },
+    {
+      "label": "Laddbox för BRF",
+      "href": "/laddbox-brf"
     },
     {
       "label": "Samfälligheter",

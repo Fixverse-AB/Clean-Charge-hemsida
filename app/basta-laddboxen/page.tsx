@@ -28,8 +28,8 @@ const models = [
 ];
 
 export const metadata: Metadata = {
-  "title": "Bästa laddboxen 2026 – välj efter anläggningens behov",
-  "description": "Den bästa laddboxen beror på fordon, antal användare, elförutsättningar och betalhantering. Jämför funktioner som faktiskt behövs i er organisation före ett produktval.",
+  "title": "Bästa laddboxen 2026 – jämför Zaptec och Easee",
+  "description": "Vilken laddbox är bäst 2026? Vi jämför Zaptec Go, Zaptec Pro MID och Easee Charge Pro: mätning, identifiering och betalning för BRF och företag.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/basta-laddboxen"
   },

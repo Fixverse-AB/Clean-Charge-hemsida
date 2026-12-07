@@ -8,13 +8,13 @@ import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Lastbalansering för Laddbox – Så Fungerar Det',
+  title: 'Lastbalansering för laddbox – så fungerar det',
   description:
     'Så fungerar lastbalansering för laddbox i villa, BRF och företag. Lär dig skillnaden mellan dynamisk och statisk styrning och när elanslutningen kan behöva förstärkas.',
   alternates: { canonical: 'https://www.cleancharge.se/lastbalansering-laddbox' },
   openGraph: {
     ...openGraphBase,
-    title: 'Lastbalansering för laddbox – Guide | Clean Charge AB',
+    title: 'Lastbalansering för laddbox – guide | Clean Charge',
     description:
       'En praktisk guide till dynamisk lastbalansering för laddboxar i villa, BRF, samfällighet och företag.',
     url: 'https://www.cleancharge.se/lastbalansering-laddbox',

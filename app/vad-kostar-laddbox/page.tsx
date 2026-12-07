@@ -4,7 +4,7 @@ import GuidePage from '@/components/GuidePage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Vad kostar en laddbox? Underlag för er kalkyl 2026",
+  "title": "Vad kostar en laddbox? Kalkylunderlag 2026",
   "description": "Kostnaden för laddning består av utrustning, installation och löpande tjänster. Här beskriver vi vad organisationen behöver ta med i kalkylen och hur ni får ett relevant offertunderlag.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/vad-kostar-laddbox"
@@ -103,7 +103,7 @@ export default function Page() {
           <li><strong className="font-semibold text-slate-900">Löpande kostnader:</strong> el, betalhantering, drift och administration.</li>
           <li><strong className="font-semibold text-slate-900">Eventuellt bidrag:</strong> be om en bedömning för föreningens upplägg. Myndigheten beslutar.</li>
         </ul>
-        <Link href="/brf" className="btn btn-primary mt-6">Få offertunderlag för er BRF</Link>
+        <Link href="/laddbox-brf" className="btn btn-primary mt-6">Få offertunderlag för er BRF</Link>
       </div>
     </section>
   </GuidePage>;

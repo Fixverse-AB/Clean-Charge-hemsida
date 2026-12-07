@@ -3,7 +3,7 @@ import GuidePage from '@/components/GuidePage';
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Ladda bilen-bidraget 2026 – företag, BRF och ansökan",
+  "title": "Ladda bilen-bidraget 2026 för företag och BRF",
   "description": "Vem kan söka, när ska ansökan lämnas och vilka underlag behövs? Guide för företag, BRF:er, samfälligheter och fastighetsbolag. Naturvårdsverket beslutar om stöd.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/ladda-bilen-bidrag"
@@ -33,6 +33,15 @@ export default function Page() {
       "Gästparkering, till exempel för kunder eller hotellgäster: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt. Stödet räknas som stöd av mindre betydelse. Söker företaget samtidigt stöd för laddning åt anställda, tjänstebilar eller hyresgäster beror andelen för gästparkeringen i stället på företagets storlek.",
       "Boende och medlemmar i BRF eller samfällighet: 50 procent av kostnaderna, högst 15 000 kronor per laddpunkt.",
       "Exempel: en förening med 20 nya laddpunkter och 400 000 kronor i stödberättigande kostnader kan som mest få 200 000 kronor (50 procent). Kostar samma projekt 800 000 kronor blir taket avgörande: 20 × 15 000 = 300 000 kronor. Siffrorna följer Naturvårdsverkets vägledning i december 2026, och myndigheten beslutar i varje enskilt fall."
+    ]
+  },
+  {
+    "title": "Vad ändrades 1 februari 2026?",
+    "paragraphs": [
+      "En ny förordning gäller för ansökningar som kommer in från 1 februari 2026. Ansökningar som kom in tidigare prövas enligt de gamla reglerna. Söker ni på uppgifter om bidraget från 2020 eller 2023 kan villkoren alltså ha ändrats.",
+      "Taket på 300 000 euro per koncern under en treårsperiod har tagits bort. Det gör att större fastighetsbolag och företag kan söka stöd för fler laddpunkter och högre belopp än tidigare. Andelen som täcks beror i stället på företagets eller koncernens storlek.",
+      "Två nya användningar kan få stöd: laddpunkter på gästparkeringar, till exempel för besökare på handelsplatser eller hotell, och laddning av verksamhetsfordon på företagets egen mark, till exempel för budfirmor, omsorgsföretag och taxi.",
+      "För BRF och samfälligheter gäller samma regler och ansökningsprocess som tidigare när laddpunkterna är till för boende och medlemmar. Installerar föreningen laddpunkter åt kommersiella hyresgäster räknas den i den delen som ett företag och omfattas av de nya reglerna."
     ]
   },
   {
@@ -74,6 +83,10 @@ export default function Page() {
       "answer": "Högst 15 000 kronor per ny laddpunkt. För BRF- och samfällighetsmedlemmar och för gästparkering täcks upp till 50 procent av kostnaderna. För laddning åt anställda, tjänstebilar och hyresgäster beror andelen på företagets storlek: 50, 40 eller 20 procent. Det gäller även gästparkeringen om den söks samtidigt med sådan laddning."
     },
     {
+      "question": "Gäller reglerna från 2023 fortfarande?",
+      "answer": "Nej, inte för nya ansökningar. Ansökningar som kommer in från 1 februari 2026 prövas enligt den nya förordningen. Den tar bort det tidigare taket per koncern, ger stöd efter företagets storlek och öppnar för gästparkering och verksamhetsfordon. För boende och medlemmar i BRF och samfälligheter gäller samma regler som tidigare."
+    },
+    {
       "question": "Garanterar ni att vi får bidrag?",
       "answer": "Nej. Clean Charge hjälper med bedömning, underlag, ansökan och uppföljning. Naturvårdsverket prövar ansökan och beslutar om stöd."
     },
@@ -83,6 +96,7 @@ export default function Page() {
     }
   ],
   "sources": [
+    { "label": "Naturvårdsverket – förändringar i Ladda bilen-bidraget", "href": "https://naturvardsverket.se/bidrag/ladda-bilen/forandringar-i-ladda-bilen-bidraget/" },
     { "label": "Naturvårdsverket – villkor för föreningar och boendeorganisationer", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-foreningar-och-boendeorganisationer/" },
     { "label": "Naturvårdsverket – villkor för företag och fastighetsbolag", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-fastighetsbolag-och-foretag/" },
     { "label": "Naturvårdsverket – förbered ansökan och bilagorna", "href": "https://www.naturvardsverket.se/amnesomraden/klimatomstallningen/ladda-bilen/ladda-bilen-for-fastighetsbolag-och-foretag/forbered-och-skicka-in-ansokan-for-fastighetsbolag-och-foretag/" },
@@ -96,7 +110,7 @@ export default function Page() {
     }
   ],
   "links": [
-    { "label": "Laddlösning för er BRF", "href": "/brf" },
+    { "label": "Laddlösning för er BRF", "href": "/laddbox-brf" },
     {
       "label": "BRF och fastighetsbolag",
       "href": "/fastighetsbolag"

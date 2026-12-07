@@ -16,7 +16,7 @@ export default function Hero() {
             <Link href={quoteHref} className="btn btn-primary btn-lg">Begär offert</Link>
             <Link href="/produkter" className="btn btn-secondary btn-lg">Se sortimentet</Link>
           </div>
-          <p className="mt-4 text-sm text-slate-600"><span className="font-semibold text-slate-800">Zaptec-partner</span><span aria-hidden="true" className="mx-2 text-slate-300">·</span><Link href="/monta" className="inline-block py-1 -my-1 font-semibold text-slate-800 underline-offset-4 hover:underline hover:text-brand-green-interactive">Monta-operatör</Link><span className="hidden sm:inline"><span aria-hidden="true" className="mx-2 text-slate-300">·</span>Huvudkontor i Örebro</span></p>
+          <p className="mt-4 text-sm text-slate-600"><span className="font-semibold text-slate-800">Zaptec-partner</span><span aria-hidden="true" className="mx-2 text-slate-300">·</span><Link href="/monta" className="inline-block py-1 -my-1 font-semibold text-slate-800 underline-offset-4 hover:underline hover:text-brand-green-interactive">Monta-operatör</Link><span className="hidden sm:inline"><span aria-hidden="true" className="mx-2 text-slate-300">·</span><Link href="/laddbox-orebro" className="inline-block py-1 -my-1 font-semibold text-slate-800 underline-offset-4 hover:underline hover:text-brand-green-interactive">Huvudkontor i Örebro</Link></span></p>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:gap-14 max-w-3xl mx-auto mt-4" aria-label="Zaptec-modellbilder">
           {models.map(product => <figure key={product.id} className="min-w-0 text-center">

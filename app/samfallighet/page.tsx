@@ -4,8 +4,8 @@ import AudiencePage, { DecisionTable, ProjectChecklist } from '@/components/Audi
 import { openGraphBase, openGraphImages } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  "title": "Laddstolpar för samfällighet",
-  "description": "Laddutrustning för gemensamma parkeringar, med stöd i produktval, bidragsfrågor och betalhantering via Monta.",
+  "title": "Laddstolpar i samfällighet – beslut och bidrag",
+  "description": "Laddstolpar för samfällighet: vad som behöver beslutas, laddutrustning för gemensam parkering, debitering via Monta och Ladda bilen-bidraget för medlemmar.",
   "alternates": {
     "canonical": "https://www.cleancharge.se/samfallighet"
   },
@@ -25,5 +25,6 @@ export default function Page() {
       ['Användningen', 'Föreningen behöver bestämma åtkomst och principer för betalning.', 'Vi hjälper med Monta-upplägget och verifierar stöd för önskade funktioner.'],
     ]} />
     <section className="py-12 sm:py-16 border-t border-slate-200"><div className="container mx-auto max-w-7xl px-4 sm:px-6"><h2 className="text-2xl font-bold mb-4">Från förankrat beslut till tydlig förfrågan</h2><p className="text-slate-600 leading-relaxed max-w-3xl">När mandat och förutsättningar är utredda kan vi ta fram produktunderlag och offert. Om bidrag är aktuellt stämmer vi av ansökningsordningen innan bindande köp. Leveranstid och omfattning bekräftas i dialog.</p><Link href="/individuell-debitering-laddbox" className="inline-flex min-h-11 items-center mt-4 font-semibold text-brand-green-interactive underline">Fördjupa er i individuell debitering</Link></div></section>
+    <section className="py-12 sm:py-16 border-t border-slate-200"><div className="container mx-auto max-w-7xl px-4 sm:px-6 grid md:grid-cols-2 gap-8"><div><h2 className="font-bold mb-4">Läs vidare inför stämman</h2><p className="text-slate-600 leading-relaxed">Underlag om bidrag, kostnader och debitering som styrelsen kan ta med till föreningens beslut.</p></div><ul className="flex flex-col items-start">{[['Ladda bilen-bidraget för samfälligheter','/ladda-bilen-bidrag'],['Vad kostar en laddbox? Kalkylunderlag','/vad-kostar-laddbox'],['Individuell debitering av laddbox','/individuell-debitering-laddbox'],['Lastbalansering för laddbox','/lastbalansering-laddbox'],['Projektexempel: 20 laddplatser i en förening','/projektexempel-brf-laddning']].map(([label, href]) => <li key={href}><Link href={href} className="inline-flex items-center min-h-11 font-semibold text-brand-green-interactive underline">{label}</Link></li>)}</ul></div></section>
   </AudiencePage>;
 }
