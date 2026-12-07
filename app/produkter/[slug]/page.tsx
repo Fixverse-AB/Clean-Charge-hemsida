@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Props) {
     </div></section>
     {product.packageImage && <section className="pb-10 sm:pb-14"><div className="container mx-auto max-w-7xl px-4 sm:px-6">
       <figure className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-        <div className="relative h-40 w-40 shrink-0 rounded-2xl bg-slate-50"><Image src={product.packageImage.src} alt={product.packageImage.alt} fill sizes="160px" className="object-contain p-3" /></div>
+        <div className="relative h-64 w-64 sm:h-72 sm:w-72 shrink-0 rounded-2xl bg-slate-50"><Image src={product.packageImage.src} alt={product.packageImage.alt} fill sizes="288px" className="object-contain p-4" /></div>
         <figcaption><h2 className="text-xl font-bold">{product.packageImage.caption}</h2><p className="text-sm text-slate-600 mt-2">Produktbild: {product.packageImage.credit}.</p></figcaption>
       </figure>
     </div></section>}
