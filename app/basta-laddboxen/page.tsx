@@ -135,7 +135,7 @@ export default function Page() {
       <p className="mb-2 text-sm text-slate-600 lg:hidden">
         På smala skärmar kan ni rulla tabellen i sidled för att läsa alla kolumner.
       </p>
-      <div role="region" aria-labelledby="modelljamforelse" tabIndex={0}
+      <div role="region" aria-label="Jämförelsetabell för laddboxar" tabIndex={0}
         className="overflow-x-auto rounded-2xl border border-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
         <table className="w-full min-w-[42rem] border-collapse text-left text-sm leading-relaxed">
           <caption className="px-4 py-3 text-left font-semibold text-slate-800">

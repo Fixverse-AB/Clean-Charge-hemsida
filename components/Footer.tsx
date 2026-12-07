@@ -61,7 +61,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-brand-green-interactive">Lösningar</h4>
+            <h2 className="font-sans text-sm leading-normal tracking-normal font-semibold mb-4 text-brand-green-interactive">Lösningar</h2>
             <ul className="space-y-1">
               {[
                 { label: 'Kundansökan', href: '/kontakt?arende=kundansokan' },
@@ -85,7 +85,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold mb-4 text-brand-green-interactive">Support</h4>
+            <h2 className="font-sans text-sm leading-normal tracking-normal font-semibold mb-4 text-brand-green-interactive">Support</h2>
             <ul className="space-y-1">
               {[
                 { label: 'Kunskapsbank', href: '/kunskap' },
@@ -108,7 +108,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="col-span-2 lg:col-span-1 min-w-0">
-            <h4 className="text-sm font-semibold mb-4 text-brand-green-interactive">Kontakt</h4>
+            <h2 className="font-sans text-sm leading-normal tracking-normal font-semibold mb-4 text-brand-green-interactive">Kontakt</h2>
             <ul className="space-y-1">
               <li><Link href="/om-oss" className="text-sm font-bold text-slate-600 hover:text-brand-green-interactive transition-colors inline-flex items-center min-h-[44px]">Om oss</Link></li>
               <li><span className="text-sm font-bold text-slate-600">Mogatan 11A, 702 13 Örebro</span></li>

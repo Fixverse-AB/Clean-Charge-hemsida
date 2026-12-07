@@ -86,7 +86,7 @@ export default function CookieBanner() {
                     href="/cookies"
                     className="underline font-bold text-slate-900 hover:text-brand-green-interactive"
                   >
-                    Läs mer
+                    Läs mer om cookies
                   </Link>
                   .
                 </p>
