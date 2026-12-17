@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { url: '/', priority: 1.0, changeFrequency: 'weekly' as const, lastModified: '2026-11-06' },
     ...getAvailableProducts().map(product => ({ url: `/produkter/${product.id}`, priority: 0.8, changeFrequency: 'monthly' as const, lastModified: productPrice(product.id) ? '2026-12-07' : product.verifiedAt ?? (['zaptec-go', 'zaptec-pro-mid'].includes(product.id) ? '2026-11-06' : product.manufacturerWarranty ? '2026-11-05' : '2026-11-04') })),
-    { url: '/foretag', priority: 0.9, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
+    { url: '/foretag', priority: 0.9, changeFrequency: 'monthly' as const, lastModified: '2026-12-17' },
     { url: '/hela-sverige', priority: 0.9, changeFrequency: 'monthly' as const, lastModified: '2026-11-05' },
     { url: '/fastighetsbolag', priority: 0.9, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
     { url: '/fastighetsbolag/stockholm', priority: 0.85, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/projektexempel-brf-laddning', priority: 0.78, changeFrequency: 'monthly' as const, lastModified: '2026-11-04' },
     { url: '/lastbalansering-laddbox', priority: 0.75, changeFrequency: 'monthly' as const, lastModified: '2026-11-04' },
     { url: '/individuell-debitering-laddbox', priority: 0.75, changeFrequency: 'monthly' as const, lastModified: '2026-11-04' },
-    { url: '/ladda-bilen-bidrag', priority: 0.65, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
+    { url: '/ladda-bilen-bidrag', priority: 0.65, changeFrequency: 'monthly' as const, lastModified: '2026-12-17' },
     { url: '/samfallighet', priority: 0.8, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
     { url: '/vad-kostar-laddbox', priority: 0.65, changeFrequency: 'monthly' as const, lastModified: '2026-12-07' },
     { url: '/basta-laddboxen', priority: 0.65, changeFrequency: 'monthly' as const, lastModified: '2026-11-23' },
