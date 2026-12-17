@@ -96,6 +96,9 @@ const Footer: React.FC = () => {
                 { label: 'Ladda bilen-bidraget 2026', href: '/ladda-bilen-bidrag' },
                 { label: 'Vad kostar laddbox?', href: '/vad-kostar-laddbox' },
                 { label: 'Bästa laddboxen 2026', href: '/basta-laddboxen' },
+                { label: 'Lastbalansering för laddbox', href: '/lastbalansering-laddbox' },
+                { label: 'Individuell debitering', href: '/individuell-debitering-laddbox' },
+                { label: 'Projektexempel: BRF med 20 platser', href: '/projektexempel-brf-laddning' },
                 { label: 'Felanmälan', href: '/kontakt' },
               ].map((item) => (
                 <li key={item.label}>
